@@ -16,3 +16,7 @@ You never have to open the code to understand the system, but every claim on the
 ## Status
 
 An idea being explored. How it's built is still open: a crawler that reads the code and its tests, a Claude skill, or both.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
