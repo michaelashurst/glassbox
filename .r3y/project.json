@@ -1,0 +1,18 @@
+{
+  "needs": [
+    {
+      "name": "Node 22",
+      "check": ["node", "--version"],
+      "min": "22.13",
+      "winget": "OpenJS.NodeJS.LTS",
+      "brew": "node@22"
+    },
+    {
+      "name": "pnpm",
+      "check": ["pnpm", "--version"],
+      "min": "10",
+      "winget": "pnpm.pnpm",
+      "brew": "pnpm"
+    }
+  ]
+}
