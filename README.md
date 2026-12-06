@@ -15,11 +15,12 @@ You never have to open the code to understand the system, but every claim on the
 
 ## Status
 
-An idea being explored. How it's built is still open: a crawler that reads the code and its tests, a Claude skill, or both.
+An idea being explored. The recommendation is **both**: a crawler for the facts (structure, calls, types, which code each test runs), Claude for the meaning (components and behaviours in plain words), and a generator that only writes claims it can cite. Its cost and time figures are estimates until the crawler and Claude trials land.
 
 Design notes so far:
 
 - [The map as a file](docs/recommendation/map-file.md): its format, evidence links, regeneration on pull requests, map-level diffs and an MCP server for agents.
+- [Recommendation](docs/recommendation/decision.md): crawler, Claude skill or both, cost and speed per run, main risks, and the first goals to build.
 
 ## Licence
 
