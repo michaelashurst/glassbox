@@ -17,6 +17,8 @@ You never have to open the code to understand the system, but every claim on the
 
 An idea being explored. How it's built is still open: a crawler that reads the code and its tests, a Claude skill, or both.
 
+- [How glassbox builds its map](docs/recommendation/map-approach.md): a recommendation in progress. It starts with what the map must show, who reads it, and the checks the approach is judged against.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
