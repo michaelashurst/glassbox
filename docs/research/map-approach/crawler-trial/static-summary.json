@@ -28,11 +28,11 @@
   "testCallSites": 56,
   "compilerDiagnostics": 17,
   "timingsMs": {
-    "load": 649,
-    "compilerApi": 2628,
-    "callGraph": 127,
-    "boundaryTypes": 38,
-    "testsStatic": 28
+    "load": 272,
+    "compilerApi": 1227,
+    "callGraph": 57,
+    "boundaryTypes": 18,
+    "testsStatic": 13
   },
   "outputHashes": {
     "modules.json": "5715f0971709679f",

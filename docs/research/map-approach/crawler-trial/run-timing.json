@@ -13,13 +13,14 @@
   "node": "v22.23.4",
   "platform": "win32-x64",
   "timingsMs": {
-    "static": 7091,
-    "coverage": 1065,
+    "static": 2056,
+    "coverage": 1247,
     "perTest": 1176,
-    "report": 83,
-    "total": 9415
+    "report": 94,
+    "total": 4572
   },
   "outputHashes": {
+    "README.md": "eecd6934efbf4592",
     "boundary.json": "c4d8f1c33ba12aa4",
     "call-graph.json": "44c2bdc5b2788716",
     "checks.json": "d0f45a2c6c387778",
