@@ -1,0 +1,222 @@
+{
+  "tests": {
+    "runtime": 489,
+    "passed": 489,
+    "failed": 0,
+    "staticCallSites": 56,
+    "staticCallSitesGenerated": 42,
+    "staticCallSitesWithLiteralName": 15,
+    "staticTestFiles": 14,
+    "typeOnlyTestFilesNotRun": [
+      "test/types.test-d.ts"
+    ],
+    "perTestRecords": 489,
+    "joinedToReporter": 489,
+    "duplicateFullNames": 2,
+    "duplicateFullNameExamples": [
+      {
+        "test": "test/query.test.ts › withQuery › /?test with {}",
+        "times": 2
+      },
+      {
+        "test": "test/utilities.test.ts › stringifyParsedURL › [object Object]",
+        "times": 2
+      }
+    ]
+  },
+  "perTestCoverage": {
+    "declarations": 71,
+    "declarationsRunByAtLeastOneTest": 69,
+    "declarationsNeverRun": [
+      "src/punycode.ts#s",
+      "src/url.ts#createURL"
+    ],
+    "medianDeclarationsRunPerTest": 3,
+    "maxDeclarationsRunPerTest": 34,
+    "testsWhereAnImportedSymbolRan": 489,
+    "unmappedV8Names": {
+      "src/encoding.ts#(anonymous)": 177,
+      "src/parse.ts#(anonymous)": 193,
+      "src/punycode.ts#(anonymous)": 91,
+      "src/query.ts#(anonymous)": 102,
+      "src/url.ts#(anonymous)": 6,
+      "src/url.ts#<instance_members_initializer>": 6,
+      "src/utils.ts#(anonymous)": 383
+    },
+    "testsPerDeclaration": {
+      "src/utils.ts#hasProtocol": 217,
+      "src/parse.ts#parsePath": 184,
+      "src/parse.ts#parseURL": 177,
+      "src/encoding.ts#encode": 140,
+      "src/parse.ts#stringifyParsedURL": 122,
+      "src/encoding.ts#decode": 116,
+      "src/utils.ts#hasTrailingSlash": 104,
+      "src/query.ts#parseQuery": 102,
+      "src/utils.ts#withoutTrailingSlash": 95,
+      "src/query.ts#stringifyQuery": 94,
+      "src/punycode.ts#toASCII": 91,
+      "src/encoding.ts#encodePath": 84,
+      "src/encoding.ts#encodeHash": 79,
+      "src/encoding.ts#decodePath": 68,
+      "src/encoding.ts#encodeHost": 67,
+      "src/utils.ts#normalizeURL": 65,
+      "src/encoding.ts#encodeQueryValue": 51,
+      "src/utils.ts#withTrailingSlash": 46,
+      "src/encoding.ts#decodeQueryKey": 45,
+      "src/encoding.ts#encodeQueryKey": 43,
+      "src/encoding.ts#decodeQueryValue": 39,
+      "src/query.ts#encodeQueryItem": 39,
+      "src/parse.ts#parseFilename": 38,
+      "src/utils.ts#isEmptyURL": 36,
+      "src/utils.ts#joinRelativeURL": 29,
+      "src/utils.ts#withProtocol": 29,
+      "src/utils.ts#isNonEmptyURL": 24,
+      "src/utils.ts#withQuery": 24,
+      "src/utils.ts#withoutBase": 22,
+      "src/utils.ts#joinURL": 21,
+      "src/punycode.ts#c": 20,
+      "src/punycode.ts#u": 20,
+      "src/utils.ts#withBase": 14,
+      "src/utils.ts#hasLeadingSlash": 13,
+      "src/utils.ts#resolveURL": 12,
+      "src/utils.ts#withoutProtocol": 9,
+      "src/encoding.ts#encodeParam": 7,
+      "src/utils.ts#getQuery": 7,
+      "src/utils.ts#isEqual": 7,
+      "src/utils.ts#withFragment": 7,
+      "src/utils.ts#withoutLeadingSlash": 7,
+      "src/url.ts#$URL.constructor": 6,
+      "src/utils.ts#isScriptProtocol": 6,
+      "src/utils.ts#withLeadingSlash": 6,
+      "src/utils.ts#cleanDoubleSlashes": 5,
+      "src/utils.ts#isSamePath": 5,
+      "src/utils.ts#withHttp": 5,
+      "src/utils.ts#withHttps": 5,
+      "src/utils.ts#withoutFragment": 5,
+      "src/utils.ts#withoutHost": 5,
+      "src/utils.ts#isRelative": 4,
+      "src/parse.ts#parseHost": 3,
+      "src/url.ts#$URL.hasProtocol": 3,
+      "src/utils.ts#filterQuery": 3,
+      "src/parse.ts#parseAuth": 2,
+      "src/url.ts#$URL.append": 2,
+      "src/url.ts#$URL.encodedAuth": 2,
+      "src/url.ts#$URL.fullpath": 2,
+      "src/url.ts#$URL.href": 2,
+      "src/url.ts#$URL.isAbsolute": 2,
+      "src/url.ts#$URL.search": 2,
+      "src/url.ts#$URL.toString": 2,
+      "src/url.ts#$URL.hostname": 1,
+      "src/url.ts#$URL.origin": 1,
+      "src/url.ts#$URL.password": 1,
+      "src/url.ts#$URL.port": 1,
+      "src/url.ts#$URL.searchParams": 1,
+      "src/url.ts#$URL.toJSON": 1,
+      "src/url.ts#$URL.username": 1,
+      "src/punycode.ts#s": 0,
+      "src/url.ts#createURL": 0
+    }
+  },
+  "callGraphAgainstRuntime": {
+    "note": "A declaration a test ran but that is not reachable in the static call graph from the symbols its file imports is a call-graph miss.",
+    "ranLinks": 2498,
+    "ranButNotStaticallyReachable": 0,
+    "misses": {},
+    "perTestFile": {
+      "test/base.test.ts": {
+        "importedDeclarations": 2,
+        "staticallyReachable": 9,
+        "ranByItsTests": 9
+      },
+      "test/double-slash.test.ts": {
+        "importedDeclarations": 1,
+        "staticallyReachable": 1,
+        "ranByItsTests": 1
+      },
+      "test/encoding.test.ts": {
+        "importedDeclarations": 8,
+        "staticallyReachable": 8,
+        "ranByItsTests": 8
+      },
+      "test/is-same.test.ts": {
+        "importedDeclarations": 1,
+        "staticallyReachable": 4,
+        "ranByItsTests": 4
+      },
+      "test/join.test.ts": {
+        "importedDeclarations": 2,
+        "staticallyReachable": 6,
+        "ranByItsTests": 5
+      },
+      "test/normalize.test.ts": {
+        "importedDeclarations": 2,
+        "staticallyReachable": 27,
+        "ranByItsTests": 23
+      },
+      "test/parse.test.ts": {
+        "importedDeclarations": 3,
+        "staticallyReachable": 6,
+        "ranByItsTests": 6
+      },
+      "test/punycode.test.ts": {
+        "importedDeclarations": 1,
+        "staticallyReachable": 7,
+        "ranByItsTests": 3
+      },
+      "test/query.test.ts": {
+        "importedDeclarations": 3,
+        "staticallyReachable": 17,
+        "ranByItsTests": 16
+      },
+      "test/resolve.test.ts": {
+        "importedDeclarations": 1,
+        "staticallyReachable": 19,
+        "ranByItsTests": 18
+      },
+      "test/trailing-slash.test.ts": {
+        "importedDeclarations": 2,
+        "staticallyReachable": 3,
+        "ranByItsTests": 3
+      },
+      "test/url.test.ts": {
+        "importedDeclarations": 16,
+        "staticallyReachable": 45,
+        "ranByItsTests": 38
+      },
+      "test/utilities.test.ts": {
+        "importedDeclarations": 13,
+        "staticallyReachable": 21,
+        "ranByItsTests": 20
+      }
+    }
+  },
+  "wholeSuiteCoverage": {
+    "tool": "@vitest/coverage-v8 (Istanbul JSON)",
+    "filesInReport": [
+      "src/encoding.ts",
+      "src/index.ts",
+      "src/parse.ts",
+      "src/punycode.ts",
+      "src/query.ts",
+      "src/url.ts",
+      "src/utils.ts"
+    ],
+    "functionsInReport": 84,
+    "functionsRun": 82,
+    "anonymousFunctionsInReport": 15,
+    "namedFunctionsRunButMissingFromPerTest": [],
+    "functionsNeverRun": [
+      "src/punycode.ts:13 s",
+      "src/url.ts:146 createURL"
+    ],
+    "perFileFunctions": {
+      "src/encoding.ts": 11,
+      "src/parse.ts": 6,
+      "src/punycode.ts": 9,
+      "src/query.ts": 6,
+      "src/url.ts": 17,
+      "src/utils.ts": 35
+    }
+  },
+  "outputHash": "0942904ea70f96c5"
+}

@@ -75,3 +75,132 @@ How each later section uses them:
 | Recommendation | All six, plus cost and time per run |
 
 The scope is TypeScript only, tried on our own repositories. Building the product and any screens are out of scope for this goal.
+
+## 2. Hard facts a crawler can extract
+
+This section reports a trial: a small crawler run on one public TypeScript repository, with its output checked by hand. It says which facts static analysis and per-test coverage get reliably, what each tool's output looked like, and what they got wrong or missed. The raw output is saved so that the Claude trial and the decision can reuse it without running anything again.
+
+### The trial
+
+| | |
+|---|---|
+| Repository | [unjs/ufo](https://github.com/unjs/ufo), URL utilities |
+| Commit | `f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6` (`main`, cloned 2026-12-06), package version 1.6.4 |
+| Licence | MIT |
+| Size | 7 source files, 1,578 lines; 13 test files with 489 tests, plus 1 type-only test file |
+| Its own tests | vitest; `@vitest/coverage-v8` is already a dev dependency. All 489 pass. |
+| Tools | TypeScript compiler API (TypeScript 6.0, as bundled in ts-morph 28.0.0); ts-morph 28.0.0; vitest 5.1.2 with `@vitest/coverage-v8` 5.1.2; V8's own profiler through `node:inspector`; Node 22.23.4 on Windows x64 |
+| Time | 4.0 to 9.4 s for the whole pipeline over five runs, usually about 4 s. Static facts took 1.8 to 7.1 s (loading and type-checking was most of it), whole-suite coverage about 1.1 s, per-test coverage about 1.1 s, and joining 0.1 s. The tests alone take 0.55 to 0.8 s. |
+| Repeatable | Two full runs of the final scripts gave byte-identical output in every file except the ones that hold durations (hashes in `run-timing.json`). |
+
+glassbox has no TypeScript code of its own yet, so the trial used a small public repository instead of one of ours. ufo was picked because it is MIT-licensed, has a real test suite that runs with coverage, and is small enough to check by hand.
+
+TypeScript 7 (the native port, now the `typescript` package's latest) no longer ships the classic JavaScript compiler API: it only has an `unstable/` API that drives a native binary. ts-morph bundles TypeScript 6.0 with the classic API, so the "compiler API" here is that bundled `ts`. Any crawler we build should expect this split.
+
+**Raw output** is in [`docs/research/map-approach/crawler-trial/`](../research/map-approach/crawler-trial/). The scripts that made it are in [`tools/crawler-trial/`](../../tools/crawler-trial/). To run it again, clone ufo into `.trial/ufo` and run `pnpm run trial`.
+
+| File | What it holds | Tool |
+|---|---|---|
+| `modules.json` | Every file: its imports (resolved to a file) and its exports (resolved through `export *` to where they are declared) | Compiler API |
+| `call-graph.json` | 71 declarations, and 277 call edges, each with its call site | ts-morph |
+| `boundary.json` | The 60 public exports of `src/index.ts`: signatures, types, defaults, docs, `throw`s | ts-morph |
+| `tests-static.json` | Test files, their `describe`/`test` calls, and what each test file imports from `src/` | ts-morph |
+| `vitest-results.json` | All 489 tests by full name, with pass or fail | vitest JSON reporter |
+| `coverage/` | Whole-suite coverage in Istanbul's JSON format | `@vitest/coverage-v8` |
+| `per-test/*.json` | For each test, the functions it ran, how many times, and how many blocks inside each it didn't reach | V8 profiler, one snapshot per test |
+| `test-links.json` | The join: every test, its result, and the declarations it ran, as `file#symbol` | `report.mjs` |
+| `checks.json` | The numbers quoted below | `report.mjs` |
+| `run-timing.json` | Commit, tool versions, step timings, and output hashes | `run.mjs` |
+
+### What each fact looked like, and how far it can be trusted
+
+**Modules and imports: reliable.** The compiler API resolves every relative import to a file and every export to the file and line that declares it, even through `index.ts`'s five `export *` lines. From `modules.json`:
+
+```json
+{ "kind": "import", "specifier": "./query", "resolved": "src/query.ts",
+  "names": ["QueryObject", "parseQuery", "stringifyQuery"], "typeOnly": false, "at": "src/url.ts:2" }
+{ "name": "withQuery", "kind": "function", "declaredAt": "src/utils.ts:348", "reExported": true }
+```
+
+Missed: an import is marked type-only only when it is written `import type`. Here `QueryObject` is only a type, but it shares an import with two functions, so the edge doesn't say that part of it is type-only. Running the compiler over the test files gave 17 type errors (the repo's `tsconfig` checks only `src/`). They don't affect the facts, but a crawler must not stop on type errors.
+
+**Exports and the types at the boundary: reliable for what is declared.** ufo exports 60 symbols: 51 functions, 1 class, 4 interfaces and 4 type aliases. For each one, ts-morph gave the declaration site, every overload, each parameter's written and resolved type, defaults, optional and rest parameters, the return type (declared or inferred), the first paragraph of its doc comment, its doc tags (such as `@deprecated`), and the `throw` statements in its body. From `boundary.json`:
+
+```json
+{ "name": "resolveURL", "declaredAt": "src/utils.ts:618",
+  "summary": "Resolves multiple URL segments into a single URL.",
+  "signatures": [{ "params": [
+      { "name": "base", "declared": null, "type": "string", "optional": true, "default": "\"\"" },
+      { "name": "inputs", "declared": "string[]", "type": "string[]", "rest": true }],
+    "returns": { "declared": "string", "type": "string" } }],
+  "throws": [{ "what": "new TypeError", "at": "src/utils.ts:620" }] }
+```
+
+Missed or weak:
+- **Types are not the runtime boundary.** `new $URL(input = "")` is typed `string`, but the constructor checks for other types and throws, and three tests pass it `null`, `123` and an object. The types say nothing about that behaviour; only the code and the tests do.
+- **Throws are only the ones written in the body.** Errors thrown by callees (such as punycode's `RangeError` through `encodeHost`) are not followed. That would need the call graph.
+- **Docs are uneven.** 10 of the 60 exports have no doc summary, mostly the interfaces and types. Docs are input for Claude, not facts.
+- **No runtime schemas.** ufo uses none (no zod or similar), so schema extraction wasn't tested. The crawler records imports of known schema libraries, and found none.
+- My first version read docs and `throw`s from the first overload of `hasProtocol`, which has no body, so it showed no docs. I found this while checking the output by hand and fixed it. A crawler has to read the implementation signature.
+
+**Call graph: complete on this repo, with known blind spots.** ts-morph's type checker resolves each callee to its declaration. That includes calls through imports, `new`, and property reads that run a getter (10 of them in `$URL`, such as `this.href` → `encodedAuth`). From `call-graph.json`:
+
+```json
+{ "from": "src/url.ts#$URL.href", "to": "src/url.ts#$URL.encodedAuth", "kind": "getter", "at": "src/url.ts:107" }
+{ "from": "src/encoding.ts#encodeHost", "to": "src/punycode.ts#toASCII", "kind": "call", "at": "src/encoding.ts:175" }
+```
+
+There were 277 edges: 133 between ufo's own declarations, 135 into the standard library (such as `Array.filter`), and 9 unresolved. **Checked against what actually ran, nothing was missing.** For each test file, I took the symbols it imports and followed the static graph from them. Of the 2,498 test-to-declaration links that coverage recorded, every one was reachable that way. Static reach is wider than what ran, as it should be: `url.test.ts` can reach 45 declarations and its tests ran 38.
+
+Wrong or missed:
+- All **9 unresolved calls** are in `punycode.ts`, a minified, `@ts-nocheck` copy of punycode: immediately-invoked anonymous functions and calls on untyped values.
+- **11 edges point at something that is not a function**: two consts holding library functions (`const e = Math.floor`, `const r = String.fromCharCode`) and two callback parameters (`t` in punycode, `predicate` in `filterQuery`). The crawler can't say what runs there.
+- **Functions passed as values** would show as `reference` edges. ufo has none, so this part wasn't tested.
+- Anonymous functions and nested functions are folded into the named declaration they sit in. That suits a map, but it means callbacks inside a function have no identity of their own.
+- My first version cited every call in a multi-line chain (`Object.keys(q).filter().map().join()`) at the chain's first line. It now cites the line of each method name.
+
+**Tests, read statically: names unreliable.** Reading the test files finds 56 `test(...)` call sites, but 42 of them sit inside loops over tables of cases, and only 15 have a literal name. At runtime they become 489 tests, named by expressions like `JSON.stringify(t.base) + " + " + JSON.stringify(t.input)`. **Test names have to come from running the tests (the reporter), not from reading them.**
+
+Even runtime names are not unique: 2 full names occur twice (`query.test.ts › withQuery › /?test with {}` and `utilities.test.ts › stringifyParsedURL › [object Object]`). A citation by file and full name (check 1) is ambiguous for those. It needs the case's position as well. The type-only test file (`types.test-d.ts`) doesn't run under a normal `vitest run`, so it has no results to cite.
+
+**Which code each test runs, from per-test coverage: reliable for named functions.** vitest's coverage gives one total for the whole suite, so the crawler takes its own V8 coverage snapshot around every test through `node:inspector`. It resets the counters before each test and reads them after. Each test then gets the functions it ran, with call counts. From `per-test/test__url.test.ts.json`, the test `$URL › constructor errors › null throw`:
+
+```json
+"ran": [ { "file": "src/url.ts", "name": "$URL", "calls": 1, "blocksNotRun": 1 },
+         { "file": "src/url.ts", "name": "(anonymous)", "calls": 1, "blocksNotRun": null },
+         { "file": "src/url.ts", "name": "<instance_members_initializer>", "calls": 1, "blocksNotRun": 0 } ]
+```
+
+Joined to the static declarations in `test-links.json`, each test lists the `file#symbol`s it ran:
+
+```json
+{ "file": "test/base.test.ts", "test": "withBase › \"/\" + \"/\"", "status": "passed",
+  "imports": ["src/utils.ts#withBase", "src/utils.ts#withoutBase"],
+  "ran": [ { "key": "src/utils.ts#isEmptyURL", "calls": 1, "blocksNotRun": 0 },
+           { "key": "src/utils.ts#withBase",   "calls": 1, "blocksNotRun": 2 } ] }
+```
+
+That is right: `withBase("/", "/")` returns as soon as `isEmptyURL` says the base is empty.
+
+How it held up:
+- All 489 per-test records joined to the reporter's results by file and full name.
+- 69 of the 71 declarations ran in at least one test. The 2 that never ran (punycode's overflow handler `s`, and the deprecated `createURL`) are the same 2 that `@vitest/coverage-v8` reports as never run. Every named function that whole-suite coverage saw run also appears in some test's per-test record.
+- A typical test runs 3 declarations (median). The most is 34, in `$URL › getters`.
+- Per-test coverage cost about the same wall time as whole-suite coverage (about 1.1 s each).
+
+Missed or misleading:
+- **Anonymous functions can't be named.** V8 reports offsets in the code Vite produced, not in the `.ts` file, so without source maps an anonymous function can't be placed. Some of the "(anonymous)" counts aren't ufo's code at all. In the `null throw` test above, the constructor throws before any callback could run, so that anonymous function must come from Vite's module wrapping (most likely its export getter for `$URL`). Without source maps, Vite's functions and ufo's callbacks can't be told apart. ufo is mostly named functions, so little was lost here. A codebase built from arrow callbacks would need the source-map step that `@vitest/coverage-v8` already does.
+- **Ran is not verified.** Coverage says what a test ran, not what it checked. `$URL › getters` runs 34 declarations, among them the punycode encoder, though its URL has no non-ASCII host. Deciding which ran code a test actually verifies is a judgement, so it belongs to the next section.
+- **Module top-level code** runs once per file, before the first test, so it is left out of every test's list.
+- `blocksNotRun` counts branches a test didn't take, but without source maps they can't be placed on lines.
+
+### Against the checks
+
+| Check | What the crawler gives | Gaps |
+|---|---|---|
+| 1. Every claim cites its evidence | File and line for every import, export, declaration, call site and `throw`. File and full name for every test, with its result. `file#symbol` for every test-to-code link. The commit and runner are in `run-timing.json`. | Duplicate test names (2 here) need a case index. Calls into callbacks and aliased library functions (11) have no declaration to cite. |
+| 3. Citations resolve | Every key is built from a declaration the compiler found at the commit, so it resolves by construction. Machine-checkable. | Anonymous functions have no key, by design. |
+| 4. Nothing silently left out | Every source file is in `modules.json`. Every runtime test is in `test-links.json`. The 2 declarations no test runs are listed by name. | Static test discovery misses 433 of the 489 tests (they are generated), so only the runtime list is complete. Type-only tests have no runtime result. |
+| 6. Facts are repeatable | Byte-identical output across two full runs. Line endings are normalised so a Windows and a Linux checkout give the same text. | Timings vary (4.0 to 9.4 s), so they are kept out of the hashed files. |
+
+**What this section settles:** a crawler can reliably supply the structure (files, imports, exports and where they are declared), the declared inputs and outputs of the public API, a call graph that missed nothing that ran on this repo, the full list of tests with results, and, for every test, the named functions it ran. It can't supply runtime-only input rules, errors thrown deeper in the call chain, which of the code a test ran it actually checks, or stable names for generated tests. Those either need Claude's reading of the code and tests, or a different citation (a case index). The Claude trial should start from `test-links.json`, `boundary.json` and `call-graph.json`.

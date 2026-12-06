@@ -1,0 +1,229 @@
+{
+  "testFile": "test/is-same.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts",
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "isSamePath",
+        "/foo == /foo"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isSamePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "isSamePath",
+        "/foo == /foo/"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isSamePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "isSamePath",
+        "/ == "
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isSamePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "isSamePath",
+        "/%D1%82%D0%B5%D1%81%D1%82 == /тест"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isSamePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "isSamePath",
+        "/foo != /bar"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isSamePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 7
+        }
+      ]
+    }
+  ]
+}

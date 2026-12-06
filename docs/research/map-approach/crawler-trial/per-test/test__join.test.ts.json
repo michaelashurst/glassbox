@@ -1,0 +1,1130 @@
+{
+  "testFile": "test/join.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "joinURL",
+        "joinURL() === \"\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\") === \"/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(, \"./\") === \"./\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"./\", \"a\") === \"./a\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"./a\", \"./b\") === \"./a/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/a\") === \"/a\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"a\", \"b\") === \"a/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\", \"/b\") === \"/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"a\", \"b/\", \"c\") === \"a/b/c\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"a\", \"b/\", \"/c\") === \"a/b/c\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\", \"./\") === \"/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\", \"./foo\") === \"/foo\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\", \"./foo/\") === \"/foo/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinURL",
+        "joinURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL() === \"\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 11
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\") === \"/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(, \"./\") === \"./\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"./\", \"a\") === \"./a\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 9
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"./a\", \"./b\") === \"./a/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a\") === \"/a\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"a\", \"b\") === \"a/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 12
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\", \"/b\") === \"/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"a\", \"b/\", \"c\") === \"a/b/c\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 11
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"a\", \"b/\", \"/c\") === \"a/b/c\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 10
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\", \"./\") === \"/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\", \"./foo\") === \"/foo\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\", \"./foo/\") === \"/foo/\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 9
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 9
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a\", \"../b\") === \"/b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a/b/c\", \"../../d\") === \"/a/d\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 9
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a\", \"../../d\") === \"/d\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a\", \".././../d\") === \"/d\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a\", \"../../../d\") === \"../d\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"/a/b\", \"../../../d\") === \"/d\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a\", \"../b\") === \"b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 12
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a\", \"./../b\") === \"b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 11
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a\", \"./../../b\") === \"../b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a\", \"../../../b\") === \"../../b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a\", \"../../../../b\") === \"../../../b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"../a/\", \"../b\") === \"b\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 11
+        }
+      ]
+    },
+    {
+      "name": [
+        "joinRelativeURL",
+        "joinRelativeURL(\"https://google.com/\", \"../foo\") === \"https://google.com/foo\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "joinRelativeURL",
+          "calls": 1,
+          "blocksNotRun": 9
+        }
+      ]
+    }
+  ]
+}
