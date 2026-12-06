@@ -1,0 +1,676 @@
+{
+  "testFile": "test/url.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts",
+    "file:///<repo>/src/parse.ts",
+    "file:///<repo>/src/punycode.ts",
+    "file:///<repo>/src/query.ts",
+    "file:///<repo>/src/url.ts",
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "$URL",
+        "getters"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 9,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 37,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryValue",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 68,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 7,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHost",
+          "calls": 7,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 7,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 27,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 54,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseAuth",
+          "calls": 11,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseHost",
+          "calls": 4,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 7,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/query.ts",
+          "name": "(anonymous)",
+          "calls": 5,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/query.ts",
+          "name": "encodeQueryItem",
+          "calls": 18,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/query.ts",
+          "name": "parseQuery",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/query.ts",
+          "name": "stringifyQuery",
+          "calls": 9,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get encodedAuth",
+          "calls": 7,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get fullpath",
+          "calls": 7,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get hasProtocol",
+          "calls": 14,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get hostname",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get href",
+          "calls": 5,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get isAbsolute",
+          "calls": 7,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get origin",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get password",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get port",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get search",
+          "calls": 9,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get searchParams",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get username",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "toJSON",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "toString",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "$URL",
+        "append"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 9,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 16,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodePath",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryValue",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 6,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHost",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 4,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseAuth",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 2,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/query.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/query.ts",
+          "name": "encodeQueryItem",
+          "calls": 2,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/query.ts",
+          "name": "parseQuery",
+          "calls": 2,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/query.ts",
+          "name": "stringifyQuery",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "append",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get encodedAuth",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get fullpath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get hasProtocol",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get href",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get isAbsolute",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get search",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "toString",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 2,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "$URL",
+        "throws error if appending with another url with protocol"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 5,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/query.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/query.ts",
+          "name": "parseQuery",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/url.ts",
+          "name": "append",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "get hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "$URL",
+        "constructor errors",
+        "null throw"
+      ],
+      "ran": [
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "$URL",
+        "constructor errors",
+        "123 throw"
+      ],
+      "ran": [
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "$URL",
+        "constructor errors",
+        "[object Object] throw"
+      ],
+      "ran": [
+        {
+          "file": "src/url.ts",
+          "name": "$URL",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/url.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/url.ts",
+          "name": "<instance_members_initializer>",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2894 @@
+{
+  "testFile": "test/utilities.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts",
+    "file:///<repo>/src/parse.ts",
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "hasProtocol",
+        "//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "///"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "C:/test"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "/test"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "custom:/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "https://"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "https://test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "https:\\/foo.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "tel:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "javascript:alert(true)"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        " javascript:alert(true)"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "\u0000javascript:alert(true)"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "\u0000https://"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "tel:123456"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "mailto:support@example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "//test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "///test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "/\t//test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "/\\/test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "hasProtocol",
+        "/\\localhost//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 4,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "blob:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "data:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "javascript:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "javaScript:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "vbscript:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isScriptProtocol",
+        "\u0000vbscript:"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isScriptProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isRelative",
+        "/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isRelative",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isRelative",
+        ".//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isRelative",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isRelative",
+        "../test"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isRelative",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isRelative",
+        "https://"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isRelative",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        ".#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        ".?foo=123"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "./?foo=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "/%c"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "/%"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "//test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "http://foo.com/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "http://localhost:3000"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "http://my_email%40gmail.com:password@www.my_site.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "/test?query=123,123#hash, test"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "[object Object]"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "stringifyParsedURL",
+        "[object Object]"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttp",
+        "https://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttp",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttp",
+        "ftp://example.com/test?foo"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttp",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttp",
+        "https://foo.com/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttp",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttp",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttp",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttp",
+        "foo.bar.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttp",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttps",
+        "http://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttps",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttps",
+        "ftp://example.com/test?foo"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttps",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttps",
+        "http://foo.com/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttps",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttps",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttps",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withHttps",
+        "foo.bar.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withHttps",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "//example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "http://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "https://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "ftp://example.com/test?foo"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "http://foo.com/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "tel:1234567890"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withProtocol",
+        "tel://+1234567890"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "http://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "https://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "ftp://example.com/test?foo"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "http://foo.com/test?query=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "tel:1234567890"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "mailto:support@example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "skype:1234567890"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutProtocol",
+        "callto://+1234567890"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withProtocol",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutProtocol",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "/foo == /foo/ "
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "foo == /foo "
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "foo == /foo/ "
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "/foo%20bar/ == /foo bar "
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "foo == /foo {\"leadingSlash\":true}"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "foo == foo/ {\"trailingSlash\":true}"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "isEqual",
+        "/foo%20bar/ == /foo bar {\"encoding\":true}"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isEqual",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com\" + \"foo\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com#bar\" + \"foo\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com\" + \"\""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com#bar\" + \"0\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com#bar\" + \"foo bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com#bar\" + \"foo/bar\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withFragment",
+        "\"https://example.com?foo=bar\" + \"baz\""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 8
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withFragment",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutFragment",
+        "https://example.com#foo"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutFragment",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutFragment",
+        "https://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutFragment",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutFragment",
+        "/foo#bar"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutFragment",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutFragment",
+        "/foo/#bar"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutFragment",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutFragment",
+        "/foo?bar#baz"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutFragment",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutHost",
+        "https://example.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutHost",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutHost",
+        "?foo=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutHost",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutHost",
+        "?"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutHost",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutHost",
+        "https://example.com/test?foo=123#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutHost",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutHost",
+        "http://localhost:8000/media/search/movie?query=drive"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutHost",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    }
+  ]
+}

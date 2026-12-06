@@ -1,0 +1,45 @@
+{
+  "target": {
+    "repo": "https://github.com/unjs/ufo",
+    "commit": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "licence": "MIT"
+  },
+  "tools": {
+    "ts-morph": "28.0.0",
+    "typescript (bundled in ts-morph)": "6.0",
+    "vitest": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2"
+  },
+  "node": "v22.23.4",
+  "platform": "win32-x64",
+  "timingsMs": {
+    "static": 7091,
+    "coverage": 1065,
+    "perTest": 1176,
+    "report": 83,
+    "total": 9415
+  },
+  "outputHashes": {
+    "boundary.json": "c4d8f1c33ba12aa4",
+    "call-graph.json": "44c2bdc5b2788716",
+    "checks.json": "d0f45a2c6c387778",
+    "coverage/coverage-final.json": "7a4e68e021b9b4ca",
+    "coverage/coverage-summary.json": "4ce17f6405bd4557",
+    "modules.json": "5715f0971709679f",
+    "per-test/test__base.test.ts.json": "81a7bae97f451bcb",
+    "per-test/test__double-slash.test.ts.json": "d706405e1812f375",
+    "per-test/test__encoding.test.ts.json": "4f145fff5128646b",
+    "per-test/test__is-same.test.ts.json": "186ad3644cc9948c",
+    "per-test/test__join.test.ts.json": "d8ed0bf1646a026b",
+    "per-test/test__normalize.test.ts.json": "9653d94d7810abda",
+    "per-test/test__parse.test.ts.json": "1e13eb2fd99da117",
+    "per-test/test__punycode.test.ts.json": "dd6341ed4ce535bf",
+    "per-test/test__query.test.ts.json": "ff4171a183413c0e",
+    "per-test/test__resolve.test.ts.json": "b703ada6468f3c5d",
+    "per-test/test__trailing-slash.test.ts.json": "78e119cc2440d1fb",
+    "per-test/test__url.test.ts.json": "38cb8c9710002a06",
+    "per-test/test__utilities.test.ts.json": "63b17470b35cefbd",
+    "test-links.json": "f9b506c56bd6234e",
+    "tests-static.json": "0ddca4c71b8bf3f4"
+  }
+}

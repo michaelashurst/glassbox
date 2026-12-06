@@ -1,0 +1,1540 @@
+{
+  "tool": "TypeScript compiler API 6.0.2 (bundled in ts-morph)",
+  "files": [
+    {
+      "file": "src/encoding.ts",
+      "lines": 177,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "./punycode",
+          "resolved": "src/punycode.ts",
+          "external": false,
+          "names": [
+            "toASCII"
+          ],
+          "typeOnly": false,
+          "at": "src/encoding.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "./query",
+          "resolved": "src/query.ts",
+          "external": false,
+          "names": [
+            "QueryValue"
+          ],
+          "typeOnly": false,
+          "at": "src/encoding.ts:2"
+        }
+      ],
+      "exports": [
+        {
+          "name": "decode",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:125",
+          "reExported": false
+        },
+        {
+          "name": "decodePath",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:141",
+          "reExported": false
+        },
+        {
+          "name": "decodeQueryKey",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:153",
+          "reExported": false
+        },
+        {
+          "name": "decodeQueryValue",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:165",
+          "reExported": false
+        },
+        {
+          "name": "encode",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:31",
+          "reExported": false
+        },
+        {
+          "name": "encodeHash",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:43",
+          "reExported": false
+        },
+        {
+          "name": "encodeHost",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:174",
+          "reExported": false
+        },
+        {
+          "name": "encodeParam",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:112",
+          "reExported": false
+        },
+        {
+          "name": "encodePath",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:93",
+          "reExported": false
+        },
+        {
+          "name": "encodeQueryKey",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:81",
+          "reExported": false
+        },
+        {
+          "name": "encodeQueryValue",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:59",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "src/index.ts",
+      "lines": 6,
+      "imports": [
+        {
+          "kind": "re-export",
+          "specifier": "./encoding",
+          "resolved": "src/encoding.ts",
+          "external": false,
+          "names": [
+            "*"
+          ],
+          "typeOnly": false,
+          "at": "src/index.ts:1"
+        },
+        {
+          "kind": "re-export",
+          "specifier": "./parse",
+          "resolved": "src/parse.ts",
+          "external": false,
+          "names": [
+            "*"
+          ],
+          "typeOnly": false,
+          "at": "src/index.ts:2"
+        },
+        {
+          "kind": "re-export",
+          "specifier": "./query",
+          "resolved": "src/query.ts",
+          "external": false,
+          "names": [
+            "*"
+          ],
+          "typeOnly": false,
+          "at": "src/index.ts:3"
+        },
+        {
+          "kind": "re-export",
+          "specifier": "./url",
+          "resolved": "src/url.ts",
+          "external": false,
+          "names": [
+            "*"
+          ],
+          "typeOnly": false,
+          "at": "src/index.ts:4"
+        },
+        {
+          "kind": "re-export",
+          "specifier": "./utils",
+          "resolved": "src/utils.ts",
+          "external": false,
+          "names": [
+            "*"
+          ],
+          "typeOnly": false,
+          "at": "src/index.ts:5"
+        }
+      ],
+      "exports": [
+        {
+          "name": "$URL",
+          "kind": "class",
+          "declaredAt": "src/url.ts:15",
+          "reExported": true
+        },
+        {
+          "name": "HasProtocolOptions",
+          "kind": "interface",
+          "declaredAt": "src/utils.ts:32",
+          "reExported": true
+        },
+        {
+          "name": "ParsedAuth",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:19",
+          "reExported": true
+        },
+        {
+          "name": "ParsedHost",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:24",
+          "reExported": true
+        },
+        {
+          "name": "ParsedPath",
+          "kind": "type",
+          "declaredAt": "src/parse.ts:17",
+          "reExported": true
+        },
+        {
+          "name": "ParsedQuery",
+          "kind": "type",
+          "declaredAt": "src/query.ts:19",
+          "reExported": true
+        },
+        {
+          "name": "ParsedURL",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:6",
+          "reExported": true
+        },
+        {
+          "name": "QueryObject",
+          "kind": "type",
+          "declaredAt": "src/query.ts:17",
+          "reExported": true
+        },
+        {
+          "name": "QueryValue",
+          "kind": "type",
+          "declaredAt": "src/query.ts:8",
+          "reExported": true
+        },
+        {
+          "name": "cleanDoubleSlashes",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:268",
+          "reExported": true
+        },
+        {
+          "name": "createURL",
+          "kind": "function",
+          "declaredAt": "src/url.ts:146",
+          "reExported": true
+        },
+        {
+          "name": "decode",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:125",
+          "reExported": true
+        },
+        {
+          "name": "decodePath",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:141",
+          "reExported": true
+        },
+        {
+          "name": "decodeQueryKey",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:153",
+          "reExported": true
+        },
+        {
+          "name": "decodeQueryValue",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:165",
+          "reExported": true
+        },
+        {
+          "name": "encode",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:31",
+          "reExported": true
+        },
+        {
+          "name": "encodeHash",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:43",
+          "reExported": true
+        },
+        {
+          "name": "encodeHost",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:174",
+          "reExported": true
+        },
+        {
+          "name": "encodeParam",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:112",
+          "reExported": true
+        },
+        {
+          "name": "encodePath",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:93",
+          "reExported": true
+        },
+        {
+          "name": "encodeQueryItem",
+          "kind": "function",
+          "declaredAt": "src/query.ts:94",
+          "reExported": true
+        },
+        {
+          "name": "encodeQueryKey",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:81",
+          "reExported": true
+        },
+        {
+          "name": "encodeQueryValue",
+          "kind": "function",
+          "declaredAt": "src/encoding.ts:59",
+          "reExported": true
+        },
+        {
+          "name": "filterQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:366",
+          "reExported": true
+        },
+        {
+          "name": "getQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:394",
+          "reExported": true
+        },
+        {
+          "name": "hasLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:220",
+          "reExported": true
+        },
+        {
+          "name": "hasProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:37",
+          "reExported": true
+        },
+        {
+          "name": "hasTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:127",
+          "reExported": true
+        },
+        {
+          "name": "isEmptyURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:405",
+          "reExported": true
+        },
+        {
+          "name": "isEqual",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:707",
+          "reExported": true
+        },
+        {
+          "name": "isNonEmptyURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:414",
+          "reExported": true
+        },
+        {
+          "name": "isRelative",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:28",
+          "reExported": true
+        },
+        {
+          "name": "isSamePath",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:675",
+          "reExported": true
+        },
+        {
+          "name": "isScriptProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:106",
+          "reExported": true
+        },
+        {
+          "name": "joinRelativeURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:456",
+          "reExported": true
+        },
+        {
+          "name": "joinURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:429",
+          "reExported": true
+        },
+        {
+          "name": "normalizeURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:597",
+          "reExported": true
+        },
+        {
+          "name": "parseAuth",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:133",
+          "reExported": true
+        },
+        {
+          "name": "parseFilename",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:220",
+          "reExported": true
+        },
+        {
+          "name": "parseHost",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:157",
+          "reExported": true
+        },
+        {
+          "name": "parsePath",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:112",
+          "reExported": true
+        },
+        {
+          "name": "parseQuery",
+          "kind": "function",
+          "declaredAt": "src/query.ts:47",
+          "reExported": true
+        },
+        {
+          "name": "parseURL",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:51",
+          "reExported": true
+        },
+        {
+          "name": "resolveURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:618",
+          "reExported": true
+        },
+        {
+          "name": "stringifyParsedURL",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:182",
+          "reExported": true
+        },
+        {
+          "name": "stringifyQuery",
+          "kind": "function",
+          "declaredAt": "src/query.ts:132",
+          "reExported": true
+        },
+        {
+          "name": "withBase",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:290",
+          "reExported": true
+        },
+        {
+          "name": "withFragment",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:736",
+          "reExported": true
+        },
+        {
+          "name": "withHttp",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:526",
+          "reExported": true
+        },
+        {
+          "name": "withHttps",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:541",
+          "reExported": true
+        },
+        {
+          "name": "withLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:250",
+          "reExported": true
+        },
+        {
+          "name": "withProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:567",
+          "reExported": true
+        },
+        {
+          "name": "withQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:348",
+          "reExported": true
+        },
+        {
+          "name": "withTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:191",
+          "reExported": true
+        },
+        {
+          "name": "withoutBase",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:318",
+          "reExported": true
+        },
+        {
+          "name": "withoutFragment",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:757",
+          "reExported": true
+        },
+        {
+          "name": "withoutHost",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:772",
+          "reExported": true
+        },
+        {
+          "name": "withoutLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:235",
+          "reExported": true
+        },
+        {
+          "name": "withoutProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:553",
+          "reExported": true
+        },
+        {
+          "name": "withoutTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:152",
+          "reExported": true
+        }
+      ]
+    },
+    {
+      "file": "src/parse.ts",
+      "lines": 230,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "./encoding",
+          "resolved": "src/encoding.ts",
+          "external": false,
+          "names": [
+            "decode"
+          ],
+          "typeOnly": false,
+          "at": "src/parse.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "./utils",
+          "resolved": "src/utils.ts",
+          "external": false,
+          "names": [
+            "hasProtocol"
+          ],
+          "typeOnly": false,
+          "at": "src/parse.ts:2"
+        }
+      ],
+      "exports": [
+        {
+          "name": "ParsedAuth",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:19",
+          "reExported": false
+        },
+        {
+          "name": "ParsedHost",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:24",
+          "reExported": false
+        },
+        {
+          "name": "ParsedPath",
+          "kind": "type",
+          "declaredAt": "src/parse.ts:17",
+          "reExported": false
+        },
+        {
+          "name": "ParsedURL",
+          "kind": "interface",
+          "declaredAt": "src/parse.ts:6",
+          "reExported": false
+        },
+        {
+          "name": "parseAuth",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:133",
+          "reExported": false
+        },
+        {
+          "name": "parseFilename",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:220",
+          "reExported": false
+        },
+        {
+          "name": "parseHost",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:157",
+          "reExported": false
+        },
+        {
+          "name": "parsePath",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:112",
+          "reExported": false
+        },
+        {
+          "name": "parseURL",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:51",
+          "reExported": false
+        },
+        {
+          "name": "stringifyParsedURL",
+          "kind": "function",
+          "declaredAt": "src/parse.ts:182",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "src/punycode.ts",
+      "lines": 101,
+      "imports": [],
+      "exports": [
+        {
+          "name": "toASCII",
+          "kind": "function",
+          "declaredAt": "src/punycode.ts:26",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "src/query.ts",
+      "lines": 139,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "./encoding",
+          "resolved": "src/encoding.ts",
+          "external": false,
+          "names": [
+            "decodeQueryKey",
+            "decodeQueryValue",
+            "encodeQueryKey",
+            "encodeQueryValue"
+          ],
+          "typeOnly": false,
+          "at": "src/query.ts:1"
+        }
+      ],
+      "exports": [
+        {
+          "name": "ParsedQuery",
+          "kind": "type",
+          "declaredAt": "src/query.ts:19",
+          "reExported": false
+        },
+        {
+          "name": "QueryObject",
+          "kind": "type",
+          "declaredAt": "src/query.ts:17",
+          "reExported": false
+        },
+        {
+          "name": "QueryValue",
+          "kind": "type",
+          "declaredAt": "src/query.ts:8",
+          "reExported": false
+        },
+        {
+          "name": "encodeQueryItem",
+          "kind": "function",
+          "declaredAt": "src/query.ts:94",
+          "reExported": false
+        },
+        {
+          "name": "parseQuery",
+          "kind": "function",
+          "declaredAt": "src/query.ts:47",
+          "reExported": false
+        },
+        {
+          "name": "stringifyQuery",
+          "kind": "function",
+          "declaredAt": "src/query.ts:132",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "src/url.ts",
+      "lines": 149,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "./parse",
+          "resolved": "src/parse.ts",
+          "external": false,
+          "names": [
+            "parseURL",
+            "parseAuth",
+            "parseHost"
+          ],
+          "typeOnly": false,
+          "at": "src/url.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "./query",
+          "resolved": "src/query.ts",
+          "external": false,
+          "names": [
+            "QueryObject",
+            "parseQuery",
+            "stringifyQuery"
+          ],
+          "typeOnly": false,
+          "at": "src/url.ts:2"
+        },
+        {
+          "kind": "import",
+          "specifier": "./utils",
+          "resolved": "src/utils.ts",
+          "external": false,
+          "names": [
+            "withoutLeadingSlash",
+            "withTrailingSlash"
+          ],
+          "typeOnly": false,
+          "at": "src/url.ts:3"
+        },
+        {
+          "kind": "import",
+          "specifier": "./encoding",
+          "resolved": "src/encoding.ts",
+          "external": false,
+          "names": [
+            "encodeHash",
+            "encodePath",
+            "decodePath",
+            "decode",
+            "encodeHost"
+          ],
+          "typeOnly": false,
+          "at": "src/url.ts:4"
+        }
+      ],
+      "exports": [
+        {
+          "name": "$URL",
+          "kind": "class",
+          "declaredAt": "src/url.ts:15",
+          "reExported": false
+        },
+        {
+          "name": "createURL",
+          "kind": "function",
+          "declaredAt": "src/url.ts:146",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "src/utils.ts",
+      "lines": 776,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "./parse",
+          "resolved": "src/parse.ts",
+          "external": false,
+          "names": [
+            "parseURL",
+            "stringifyParsedURL"
+          ],
+          "typeOnly": false,
+          "at": "src/utils.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "./query",
+          "resolved": "src/query.ts",
+          "external": false,
+          "names": [
+            "QueryObject",
+            "parseQuery",
+            "stringifyQuery",
+            "ParsedQuery"
+          ],
+          "typeOnly": false,
+          "at": "src/utils.ts:2"
+        },
+        {
+          "kind": "import",
+          "specifier": "./encoding",
+          "resolved": "src/encoding.ts",
+          "external": false,
+          "names": [
+            "decode",
+            "decodePath",
+            "encodeHash",
+            "encodeHost",
+            "encodePath"
+          ],
+          "typeOnly": false,
+          "at": "src/utils.ts:3"
+        }
+      ],
+      "exports": [
+        {
+          "name": "HasProtocolOptions",
+          "kind": "interface",
+          "declaredAt": "src/utils.ts:32",
+          "reExported": false
+        },
+        {
+          "name": "cleanDoubleSlashes",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:268",
+          "reExported": false
+        },
+        {
+          "name": "filterQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:366",
+          "reExported": false
+        },
+        {
+          "name": "getQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:394",
+          "reExported": false
+        },
+        {
+          "name": "hasLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:220",
+          "reExported": false
+        },
+        {
+          "name": "hasProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:37",
+          "reExported": false
+        },
+        {
+          "name": "hasTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:127",
+          "reExported": false
+        },
+        {
+          "name": "isEmptyURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:405",
+          "reExported": false
+        },
+        {
+          "name": "isEqual",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:707",
+          "reExported": false
+        },
+        {
+          "name": "isNonEmptyURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:414",
+          "reExported": false
+        },
+        {
+          "name": "isRelative",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:28",
+          "reExported": false
+        },
+        {
+          "name": "isSamePath",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:675",
+          "reExported": false
+        },
+        {
+          "name": "isScriptProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:106",
+          "reExported": false
+        },
+        {
+          "name": "joinRelativeURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:456",
+          "reExported": false
+        },
+        {
+          "name": "joinURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:429",
+          "reExported": false
+        },
+        {
+          "name": "normalizeURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:597",
+          "reExported": false
+        },
+        {
+          "name": "resolveURL",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:618",
+          "reExported": false
+        },
+        {
+          "name": "withBase",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:290",
+          "reExported": false
+        },
+        {
+          "name": "withFragment",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:736",
+          "reExported": false
+        },
+        {
+          "name": "withHttp",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:526",
+          "reExported": false
+        },
+        {
+          "name": "withHttps",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:541",
+          "reExported": false
+        },
+        {
+          "name": "withLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:250",
+          "reExported": false
+        },
+        {
+          "name": "withProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:567",
+          "reExported": false
+        },
+        {
+          "name": "withQuery",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:348",
+          "reExported": false
+        },
+        {
+          "name": "withTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:191",
+          "reExported": false
+        },
+        {
+          "name": "withoutBase",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:318",
+          "reExported": false
+        },
+        {
+          "name": "withoutFragment",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:757",
+          "reExported": false
+        },
+        {
+          "name": "withoutHost",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:772",
+          "reExported": false
+        },
+        {
+          "name": "withoutLeadingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:235",
+          "reExported": false
+        },
+        {
+          "name": "withoutProtocol",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:553",
+          "reExported": false
+        },
+        {
+          "name": "withoutTrailingSlash",
+          "kind": "function",
+          "declaredAt": "src/utils.ts:152",
+          "reExported": false
+        }
+      ]
+    },
+    {
+      "file": "test/base.test.ts",
+      "lines": 78,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/base.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "withBase",
+            "withoutBase"
+          ],
+          "typeOnly": false,
+          "at": "test/base.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/double-slash.test.ts",
+      "lines": 23,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/double-slash.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "cleanDoubleSlashes"
+          ],
+          "typeOnly": false,
+          "at": "test/double-slash.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "lines": 210,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/encoding.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src/",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "encode",
+            "encodeHash",
+            "encodeQueryValue",
+            "encodeQueryKey",
+            "encodePath",
+            "encodeParam",
+            "decode",
+            "decodeQueryKey"
+          ],
+          "typeOnly": false,
+          "at": "test/encoding.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/fixture/toascii.json",
+      "lines": 172,
+      "imports": [],
+      "exports": []
+    },
+    {
+      "file": "test/is-same.test.ts",
+      "lines": 26,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/is-same.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "isSamePath"
+          ],
+          "typeOnly": false,
+          "at": "test/is-same.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/join.test.ts",
+      "lines": 65,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/join.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "joinURL",
+            "joinRelativeURL"
+          ],
+          "typeOnly": false,
+          "at": "test/join.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/normalize.test.ts",
+      "lines": 100,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/normalize.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "normalizeURL",
+            "withoutTrailingSlash"
+          ],
+          "typeOnly": false,
+          "at": "test/normalize.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/parse.test.ts",
+      "lines": 297,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/parse.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "parseURL",
+            "parseHost",
+            "parseFilename"
+          ],
+          "typeOnly": false,
+          "at": "test/parse.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/punycode.test.ts",
+      "lines": 18,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/punycode.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src/punycode",
+          "resolved": "src/punycode.ts",
+          "external": false,
+          "names": [
+            "toASCII"
+          ],
+          "typeOnly": false,
+          "at": "test/punycode.test.ts:2"
+        },
+        {
+          "kind": "import",
+          "specifier": "./fixture/toascii.json",
+          "resolved": "test/fixture/toascii.json",
+          "external": false,
+          "names": [],
+          "typeOnly": false,
+          "at": "test/punycode.test.ts:3"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/query.test.ts",
+      "lines": 112,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/query.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "filterQuery",
+            "getQuery",
+            "withQuery"
+          ],
+          "typeOnly": false,
+          "at": "test/query.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "lines": 35,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/resolve.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "resolveURL"
+          ],
+          "typeOnly": false,
+          "at": "test/resolve.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "lines": 104,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/trailing-slash.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "withTrailingSlash",
+            "withoutTrailingSlash"
+          ],
+          "typeOnly": false,
+          "at": "test/trailing-slash.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/types.test-d.ts",
+      "lines": 15,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expectTypeOf",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/types.test-d.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "getQuery",
+            "parseQuery"
+          ],
+          "typeOnly": false,
+          "at": "test/types.test-d.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/url.test.ts",
+      "lines": 77,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/url.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "$URL"
+          ],
+          "typeOnly": false,
+          "at": "test/url.test.ts:2"
+        }
+      ],
+      "exports": []
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "lines": 382,
+      "imports": [
+        {
+          "kind": "import",
+          "specifier": "vitest",
+          "resolved": null,
+          "external": true,
+          "names": [
+            "describe",
+            "expect",
+            "test"
+          ],
+          "typeOnly": false,
+          "at": "test/utilities.test.ts:1"
+        },
+        {
+          "kind": "import",
+          "specifier": "../src",
+          "resolved": "src/index.ts",
+          "external": false,
+          "names": [
+            "hasProtocol",
+            "isEqual",
+            "isRelative",
+            "parsePath",
+            "stringifyParsedURL",
+            "withHttp",
+            "withHttps",
+            "withoutProtocol",
+            "withProtocol",
+            "isScriptProtocol",
+            "withFragment",
+            "withoutFragment",
+            "withoutHost"
+          ],
+          "typeOnly": false,
+          "at": "test/utilities.test.ts:2"
+        }
+      ],
+      "exports": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "at": "test/double-slash.test.ts:15",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"//foo//bar//\": string; \"http://foo.com//\": string; \"http://foo.com/bar//foo/\": string; \"http://example.com/analyze//http://localhost:3000//\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"//foo//bar//\": string; \"http://foo.com//\": string; \"http://foo.com/bar//foo/\": string; \"http://example.com/analyze//http://localhost:3000//\": string; }'."
+    },
+    {
+      "at": "test/join.test.ts:32",
+      "message": "A spread argument must either have a tuple type or be passed to a rest parameter."
+    },
+    {
+      "at": "test/join.test.ts:32",
+      "message": "Conversion of type 'readonly [] | readonly [\"/\"] | readonly [undefined, \"./\"] | readonly [\"./\", \"a\"] | readonly [\"./a\", \"./b\"] | readonly [\"/a\"] | readonly [\"a\", \"b\"] | readonly [\"/\", \"/b\"] | readonly [\"a\", \"b/\", \"c\"] | readonly [\"a\", \"b/\", \"/c\"] | readonly [\"/\", \"./\"] | readonly [\"/\", \"./foo\"] | readonly [\"/\", \"./foo/\"] | readonly [.....' to type 'any[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.   The type 'readonly [\"//google.com/\", \"./foo\", \"/bar\"]' is 'readonly' and cannot be assigned to the mutable type 'any[]'."
+    },
+    {
+      "at": "test/normalize.test.ts:88",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"http://foo.com\": string; \"http://foo.com/bar\": string; \"proto://path/to\": string; \"/bar\": string; bar: string; \"./\": string; \".\": string; \"\": string; \"./foo\": string; \".#hash\": string; \".?foo=123\": string; \"./?foo=123#hash\": string; ... 18 more ...; \"\\0http://google.com\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"http://foo.com\": string; \"http://foo.com/bar\": string; \"proto://path/to\": string; \"/bar\": string; bar: string; \"./\": string; \".\": string; \"\": string; \"./foo\": string; \".#hash\": string; \".?foo=123\": string; \"./?foo=123#hash\": string; ... 18 more ...; \"\\0http://google.com\": string; }'."
+    },
+    {
+      "at": "test/punycode.test.ts:10",
+      "message": "Property 'output' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'output' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:10",
+      "message": "Property 'input' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'input' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:13",
+      "message": "Property 'input' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'input' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:13",
+      "message": "Property 'comment' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'comment' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:13",
+      "message": "Property 'comment' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'comment' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:14",
+      "message": "Property 'input' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'input' does not exist on type 'string'."
+    },
+    {
+      "at": "test/punycode.test.ts:14",
+      "message": "Property 'output' does not exist on type 'string | { comment: string; input: string; output: string; } | { input: string; output: string; comment?: undefined; } | { comment: string; input: string; output: null; } | { input: string; output: null; comment?: undefined; }'.   Property 'output' does not exist on type 'string'."
+    },
+    {
+      "at": "test/query.test.ts:108",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"http://foo.com/foo?test=123&unicode=%E5%A5%BD\": { test: string; unicode: string; }; \"http://foo.com/?param=3&param=\": { param: string[]; }; \"http://foo.com/?param=&param=3\": { param: string[]; }; \"http://foo.com/?param=\": { ...; }; \"http://foo.com/?param=&param=2&param=3\": { ...; }; \"http://foo.com/?param=%7B%22a...'.   No index signature with a parameter of type 'string' was found on type '{ \"http://foo.com/foo?test=123&unicode=%E5%A5%BD\": { test: string; unicode: string; }; \"http://foo.com/?param=3&param=\": { param: string[]; }; \"http://foo.com/?param=&param=3\": { param: string[]; }; \"http://foo.com/?param=\": { ...; }; \"http://foo.com/?param=&param=2&param=3\": { ...; }; \"http://foo.com/?param=%7B%22a...'."
+    },
+    {
+      "at": "test/resolve.test.ts:26",
+      "message": "Argument of type 'never[]' is not assignable to parameter of type 'string'."
+    },
+    {
+      "at": "test/trailing-slash.test.ts:17",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"\": string; bar: string; \"bar#abc\": string; \"bar/\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"\": string; bar: string; \"bar#abc\": string; \"bar/\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; }'."
+    },
+    {
+      "at": "test/trailing-slash.test.ts:41",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"\": string; bar: string; \"bar/\": string; \"foo?123\": string; \"foo/?123\": string; \"foo?123#abc\": string; \"/#abc\": string; \"#abc\": string; \"#\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"\": string; bar: string; \"bar/\": string; \"foo?123\": string; \"foo/?123\": string; \"foo?123#abc\": string; \"/#abc\": string; \"#abc\": string; \"#\": string; }'."
+    },
+    {
+      "at": "test/trailing-slash.test.ts:66",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"\": string; \"/\": string; bar: string; \"bar#abc\": string; \"bar/#abc\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; \"foo/?k=v\": string; \"foo/?k=/\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"\": string; \"/\": string; bar: string; \"bar#abc\": string; \"bar/#abc\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; \"foo/?k=v\": string; \"foo/?k=/\": string; }'."
+    },
+    {
+      "at": "test/trailing-slash.test.ts:96",
+      "message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"\": string; \"/\": string; bar: string; \"bar/\": string; \"bar#abc\": string; \"bar/#abc\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; \"foo/?k=123\": string; \"foo?k=/\": string; \"foo/?k=/\": string; \"foo/?k=/&x=y#abc\": string; \"/a/#abc\": string; \"/#abc\": string; }'.   No index signature with a parameter of type 'string' was found on type '{ \"\": string; \"/\": string; bar: string; \"bar/\": string; \"bar#abc\": string; \"bar/#abc\": string; \"foo?123\": string; \"foo/?123\": string; \"foo/?123#abc\": string; \"foo/?k=123\": string; \"foo?k=/\": string; \"foo/?k=/\": string; \"foo/?k=/&x=y#abc\": string; \"/a/#abc\": string; \"/#abc\": string; }'."
+    }
+  ]
+}

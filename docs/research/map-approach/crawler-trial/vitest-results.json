@@ -1,0 +1,6481 @@
+{
+  "numTotalTestSuites": 54,
+  "numPassedTestSuites": 54,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 489,
+  "numPassedTests": 489,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/\" + \"/\"",
+          "status": "passed",
+          "title": "\"/\" + \"/\"",
+          "duration": 3.33359999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/foo\" + \"\"",
+          "status": "passed",
+          "title": "\"/foo\" + \"\"",
+          "duration": 0.5645000000000095,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/foo/\" + \"/\"",
+          "status": "passed",
+          "title": "\"/foo/\" + \"/\"",
+          "duration": 0.21649999999999636,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/foo\" + \"/bar\"",
+          "status": "passed",
+          "title": "\"/foo\" + \"/bar\"",
+          "duration": 0.26959999999996853,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/base/\" + \"/base\"",
+          "status": "passed",
+          "title": "\"/base/\" + \"/base\"",
+          "duration": 0.2645999999999731,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/base\" + \"/base/\"",
+          "status": "passed",
+          "title": "\"/base\" + \"/base/\"",
+          "duration": 0.10710000000000264,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/base\" + \"/base/a\"",
+          "status": "passed",
+          "title": "\"/base\" + \"/base/a\"",
+          "duration": 0.10820000000001073,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/base/\" + \"/base/a\"",
+          "status": "passed",
+          "title": "\"/base/\" + \"/base/a\"",
+          "duration": 0.09350000000000591,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/base/\" + \"https://test.com\"",
+          "status": "passed",
+          "title": "\"/base/\" + \"https://test.com\"",
+          "duration": 0.10009999999999764,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/\" + \"https://test.com\"",
+          "status": "passed",
+          "title": "\"/\" + \"https://test.com\"",
+          "duration": 0.09960000000000946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/admin/\" + \"/admin-dashboard\"",
+          "status": "passed",
+          "title": "\"/admin/\" + \"/admin-dashboard\"",
+          "duration": 0.1338000000000079,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/admin/\" + \"/admin/admin-dashboard\"",
+          "status": "passed",
+          "title": "\"/admin/\" + \"/admin/admin-dashboard\"",
+          "duration": 0.10410000000001673,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/admin\" + \"/admin-dashboard\"",
+          "status": "passed",
+          "title": "\"/admin\" + \"/admin-dashboard\"",
+          "duration": 0.10599999999999454,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withBase"
+          ],
+          "fullName": "withBase \"/admin/\" + \"/admin/dashboard\"",
+          "status": "passed",
+          "title": "\"/admin/\" + \"/admin/dashboard\"",
+          "duration": 0.20650000000000546,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/\"-\"/\"",
+          "status": "passed",
+          "title": "\"/\"-\"/\"",
+          "duration": 0.32080000000001974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/\"-\"/foo\"",
+          "status": "passed",
+          "title": "\"/\"-\"/foo\"",
+          "duration": 0.15890000000001692,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/\"-\"/foo/\"",
+          "status": "passed",
+          "title": "\"/\"-\"/foo/\"",
+          "duration": 0.3125999999999749,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/bar\"-\"/foo\"",
+          "status": "passed",
+          "title": "\"/bar\"-\"/foo\"",
+          "duration": 0.32499999999998863,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/base\"-\"/base/\"",
+          "status": "passed",
+          "title": "\"/base\"-\"/base/\"",
+          "duration": 0.20720000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/base/\"-\"/base\"",
+          "status": "passed",
+          "title": "\"/base/\"-\"/base\"",
+          "duration": 0.1390999999999849,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/base/a\"-\"/base\"",
+          "status": "passed",
+          "title": "\"/base/a\"-\"/base\"",
+          "duration": 0.1413000000000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/base/a\"-\"/base/\"",
+          "status": "passed",
+          "title": "\"/base/a\"-\"/base/\"",
+          "duration": 0.13100000000002865,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/base/a\"-\"/base/a/\"",
+          "status": "passed",
+          "title": "\"/base/a\"-\"/base/a/\"",
+          "duration": 0.15980000000001837,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/test/\"-\"/\"",
+          "status": "passed",
+          "title": "\"/test/\"-\"/\"",
+          "duration": 0.18209999999999127,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/?test\"-\"/\"",
+          "status": "passed",
+          "title": "\"/?test\"-\"/\"",
+          "duration": 0.27180000000004156,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/api?test\"-\"/api\"",
+          "status": "passed",
+          "title": "\"/api?test\"-\"/api\"",
+          "duration": 0.2138999999999669,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"https://test.com\"-\"/base/\"",
+          "status": "passed",
+          "title": "\"https://test.com\"-\"/base/\"",
+          "duration": 0.13450000000000273,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"https://test.com\"-\"/\"",
+          "status": "passed",
+          "title": "\"https://test.com\"-\"/\"",
+          "duration": 0.169399999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/admin-dashboard\"-\"/admin/\"",
+          "status": "passed",
+          "title": "\"/admin-dashboard\"-\"/admin/\"",
+          "duration": 0.13139999999998508,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/admin/admin-dashboard\"-\"/admin/\"",
+          "status": "passed",
+          "title": "\"/admin/admin-dashboard\"-\"/admin/\"",
+          "duration": 0.14339999999998554,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/admin-dashboard\"-\"/admin\"",
+          "status": "passed",
+          "title": "\"/admin-dashboard\"-\"/admin\"",
+          "duration": 0.18659999999999854,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/admin/dashboard\"-\"/admin/\"",
+          "status": "passed",
+          "title": "\"/admin/dashboard\"-\"/admin/\"",
+          "duration": 0.16500000000002046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/legacy//evil.com\"-\"/legacy\"",
+          "status": "passed",
+          "title": "\"/legacy//evil.com\"-\"/legacy\"",
+          "duration": 0.30510000000003856,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/legacy//evil.com\"-\"/legacy/\"",
+          "status": "passed",
+          "title": "\"/legacy//evil.com\"-\"/legacy/\"",
+          "duration": 0.22649999999998727,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/legacy///evil.com\"-\"/legacy\"",
+          "status": "passed",
+          "title": "\"/legacy///evil.com\"-\"/legacy\"",
+          "duration": 0.09459999999995716,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutBase"
+          ],
+          "fullName": "withoutBase \"/legacy//\"-\"/legacy\"",
+          "status": "passed",
+          "title": "\"/legacy//\"-\"/legacy\"",
+          "duration": 0.07110000000000127,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/base.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "cleanDoubleSlashes"
+          ],
+          "fullName": "cleanDoubleSlashes //foo//bar//",
+          "status": "passed",
+          "title": "//foo//bar//",
+          "duration": 2.9995999999999867,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "cleanDoubleSlashes"
+          ],
+          "fullName": "cleanDoubleSlashes http://foo.com//",
+          "status": "passed",
+          "title": "http://foo.com//",
+          "duration": 0.31399999999996453,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "cleanDoubleSlashes"
+          ],
+          "fullName": "cleanDoubleSlashes http://foo.com/bar//foo/",
+          "status": "passed",
+          "title": "http://foo.com/bar//foo/",
+          "duration": 0.16259999999999764,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "cleanDoubleSlashes"
+          ],
+          "fullName": "cleanDoubleSlashes http://example.com/analyze//http://localhost:3000//",
+          "status": "passed",
+          "title": "http://example.com/analyze//http://localhost:3000//",
+          "duration": 0.11879999999996471,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "cleanDoubleSlashes"
+          ],
+          "fullName": "cleanDoubleSlashes no input",
+          "status": "passed",
+          "title": "no input",
+          "duration": 0.1419999999999959,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/double-slash.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/path/to/file.html",
+          "status": "passed",
+          "title": "https://www.example.com/path/to/file.html",
+          "duration": 3.4447000000000116,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/path/to/file.html?foo=bar",
+          "status": "passed",
+          "title": "https://www.example.com/path/to/file.html?foo=bar",
+          "duration": 0.32370000000003074,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/path/to/file.html?foo=bar&baz=qux",
+          "status": "passed",
+          "title": "https://www.example.com/path/to/file.html?foo=bar&baz=qux",
+          "duration": 0.1794999999999618,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/path/to/file.html#section1",
+          "status": "passed",
+          "title": "https://www.example.com/path/to/file.html#section1",
+          "duration": 0.11529999999999063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/path/to/file.html#section1&section2",
+          "status": "passed",
+          "title": "https://www.example.com/path/to/file.html#section1&section2",
+          "duration": 0.13670000000001892,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/My Path/File.html",
+          "status": "passed",
+          "title": "https://www.example.com/My Path/File.html",
+          "duration": 0.11029999999999518,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/file.html?foo=bar|baz",
+          "status": "passed",
+          "title": "https://www.example.com/file.html?foo=bar|baz",
+          "duration": 0.10370000000000346,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/file.html#section1|section2",
+          "status": "passed",
+          "title": "https://www.example.com/file.html#section1|section2",
+          "duration": 0.11590000000001055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/file.html?foo=bar&baz=qux|quux",
+          "status": "passed",
+          "title": "https://www.example.com/file.html?foo=bar&baz=qux|quux",
+          "duration": 0.11070000000000846,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encode"
+          ],
+          "fullName": "encode https://www.example.com/file.html#section1&section2|section3",
+          "status": "passed",
+          "title": "https://www.example.com/file.html#section1&section2|section3",
+          "duration": 0.25010000000003174,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash",
+          "status": "passed",
+          "title": "",
+          "duration": 0.3698999999999728,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash hello",
+          "status": "passed",
+          "title": "hello",
+          "duration": 0.28829999999999245,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash {}^",
+          "status": "passed",
+          "title": "{}^",
+          "duration": 0.1379000000000019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash !@#$%&*()-_=+[]{};:'\",.<>/?`~",
+          "status": "passed",
+          "title": "!@#$%&*()-_=+[]{};:'\",.<>/?`~",
+          "duration": 0.20069999999998345,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash +=&",
+          "status": "passed",
+          "title": "+=&",
+          "duration": 0.13540000000000418,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeHash"
+          ],
+          "fullName": "encodeHash abc{def}ghi^jkl",
+          "status": "passed",
+          "title": "abc{def}ghi^jkl",
+          "duration": 0.161200000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue hello world",
+          "status": "passed",
+          "title": "hello world",
+          "duration": 0.6128999999999678,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue hello+world",
+          "status": "passed",
+          "title": "hello+world",
+          "duration": 0.3680999999999699,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue key=value",
+          "status": "passed",
+          "title": "key=value",
+          "duration": 0.12359999999995352,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue true",
+          "status": "passed",
+          "title": "true",
+          "duration": 0.10829999999998563,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue 42",
+          "status": "passed",
+          "title": "42",
+          "duration": 0.11820000000000164,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue a=1&b=2",
+          "status": "passed",
+          "title": "a=1&b=2",
+          "duration": 0.12970000000001392,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue apple,banana,cherry",
+          "status": "passed",
+          "title": "apple,banana,cherry",
+          "duration": 0.11889999999999645,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryValue"
+          ],
+          "fullName": "encodeQueryValue !@#$%^&*()_+{}[]|\\:;<>,./?",
+          "status": "passed",
+          "title": "!@#$%^&*()_+{}[]|\\:;<>,./?",
+          "duration": 0.08119999999996708,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryKey"
+          ],
+          "fullName": "encodeQueryKey key",
+          "status": "passed",
+          "title": "key",
+          "duration": 0.1786000000000172,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryKey"
+          ],
+          "fullName": "encodeQueryKey key=value",
+          "status": "passed",
+          "title": "key=value",
+          "duration": 0.098700000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryKey"
+          ],
+          "fullName": "encodeQueryKey 123",
+          "status": "passed",
+          "title": "123",
+          "duration": 0.09530000000000882,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeQueryKey"
+          ],
+          "fullName": "encodeQueryKey =value",
+          "status": "passed",
+          "title": "=value",
+          "duration": 0.06399999999996453,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path/to/resource",
+          "status": "passed",
+          "title": "path/to/resource",
+          "duration": 0.26259999999996353,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath /path/to/resource",
+          "status": "passed",
+          "title": "/path/to/resource",
+          "duration": 0.16360000000003083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path?query=value",
+          "status": "passed",
+          "title": "path?query=value",
+          "duration": 0.11860000000001492,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path#hash",
+          "status": "passed",
+          "title": "path#hash",
+          "duration": 0.1150000000000091,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path&param=value",
+          "status": "passed",
+          "title": "path&param=value",
+          "duration": 0.0957000000000221,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path+to+resource",
+          "status": "passed",
+          "title": "path+to+resource",
+          "duration": 0.16489999999998872,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path/to/resource/",
+          "status": "passed",
+          "title": "path/to/resource/",
+          "duration": 0.22440000000000282,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path/to/re source",
+          "status": "passed",
+          "title": "path/to/re source",
+          "duration": 0.184599999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath p@th",
+          "status": "passed",
+          "title": "p@th",
+          "duration": 0.14599999999995816,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodePath"
+          ],
+          "fullName": "encodePath path/to/resource/file.txt",
+          "status": "passed",
+          "title": "path/to/resource/file.txt",
+          "duration": 0.1389000000000351,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam hello world",
+          "status": "passed",
+          "title": "hello world",
+          "duration": 0.25389999999998736,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam a/b",
+          "status": "passed",
+          "title": "a/b",
+          "duration": 0.134900000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam 1+2=3",
+          "status": "passed",
+          "title": "1+2=3",
+          "duration": 0.13750000000004547,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam áéíóú",
+          "status": "passed",
+          "title": "áéíóú",
+          "duration": 0.1320999999999799,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam !@#$%^&*()_-+=[]{}\\|;:'\",.<>/?",
+          "status": "passed",
+          "title": "!@#$%^&*()_-+=[]{}\\|;:'\",.<>/?",
+          "duration": 1.1978000000000293,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam 123",
+          "status": "passed",
+          "title": "123",
+          "duration": 0.1419999999999959,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "encodeParam"
+          ],
+          "fullName": "encodeParam true",
+          "status": "passed",
+          "title": "true",
+          "duration": 0.06629999999995562,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode %7B%7D%5E",
+          "status": "passed",
+          "title": "%7B%7D%5E",
+          "duration": 0.14340000000004238,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode %2B%3D%26",
+          "status": "passed",
+          "title": "%2B%3D%26",
+          "duration": 0.06900000000001683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode !%40%23%24%25%26%2A%28%29-_%3D%2B%5B%5D%7B%7D%3B%3A%27%22%2C.%3C%3E%2F%3F%60%7C%5C%22",
+          "status": "passed",
+          "title": "!%40%23%24%25%26%2A%28%29-_%3D%2B%5B%5D%7B%7D%3B%3A%27%22%2C.%3C%3E%2F%3F%60%7C%5C%22",
+          "duration": 0.056199999999989814,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode hello%20world",
+          "status": "passed",
+          "title": "hello%20world",
+          "duration": 0.050299999999992906,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode %3Fkey%3Dvalue%26anotherKey%3DanotherValue",
+          "status": "passed",
+          "title": "%3Fkey%3Dvalue%26anotherKey%3DanotherValue",
+          "duration": 0.05869999999998754,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode http%3A%2F%2Fexample.com%2Fpage%3Fid%3D123%23details",
+          "status": "passed",
+          "title": "http%3A%2F%2Fexample.com%2Fpage%3Fid%3D123%23details",
+          "duration": 0.11519999999995889,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decode"
+          ],
+          "fullName": "decode foo%2Bbar%2Bbaz",
+          "status": "passed",
+          "title": "foo%2Bbar%2Bbaz",
+          "duration": 0.11299999999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey key",
+          "status": "passed",
+          "title": "key",
+          "duration": 0.1875,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey key%3Dvalue",
+          "status": "passed",
+          "title": "key%3Dvalue",
+          "duration": 0.10150000000004411,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey 123",
+          "status": "passed",
+          "title": "123",
+          "duration": 0.08910000000003038,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey %3Dvalue",
+          "status": "passed",
+          "title": "%3Dvalue",
+          "duration": 0.08719999999999573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey key+with+space",
+          "status": "passed",
+          "title": "key+with+space",
+          "duration": 0.12130000000001928,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "decodeQueryKey"
+          ],
+          "fullName": "decodeQueryKey key%2bwith%2bplus",
+          "status": "passed",
+          "title": "key%2bwith%2bplus",
+          "duration": 0.10550000000000637,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/encoding.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "isSamePath"
+          ],
+          "fullName": "isSamePath /foo == /foo",
+          "status": "passed",
+          "title": "/foo == /foo",
+          "duration": 2.4086000000000354,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isSamePath"
+          ],
+          "fullName": "isSamePath /foo == /foo/",
+          "status": "passed",
+          "title": "/foo == /foo/",
+          "duration": 0.3131999999999948,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isSamePath"
+          ],
+          "fullName": "isSamePath / == ",
+          "status": "passed",
+          "title": "/ == ",
+          "duration": 0.14749999999997954,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isSamePath"
+          ],
+          "fullName": "isSamePath /%D1%82%D0%B5%D1%81%D1%82 == /тест",
+          "status": "passed",
+          "title": "/%D1%82%D0%B5%D1%81%D1%82 == /тест",
+          "duration": 0.07690000000002328,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isSamePath"
+          ],
+          "fullName": "isSamePath /foo != /bar",
+          "status": "passed",
+          "title": "/foo != /bar",
+          "duration": 0.12299999999999045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/is-same.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL() === \"\"",
+          "status": "passed",
+          "title": "joinURL() === \"\"",
+          "duration": 2.2532999999999674,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\") === \"/\"",
+          "status": "passed",
+          "title": "joinURL(\"/\") === \"/\"",
+          "duration": 0.22939999999999827,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(, \"./\") === \"./\"",
+          "status": "passed",
+          "title": "joinURL(, \"./\") === \"./\"",
+          "duration": 0.1711999999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"./\", \"a\") === \"./a\"",
+          "status": "passed",
+          "title": "joinURL(\"./\", \"a\") === \"./a\"",
+          "duration": 0.24869999999998527,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"./a\", \"./b\") === \"./a/b\"",
+          "status": "passed",
+          "title": "joinURL(\"./a\", \"./b\") === \"./a/b\"",
+          "duration": 0.2625000000000455,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/a\") === \"/a\"",
+          "status": "passed",
+          "title": "joinURL(\"/a\") === \"/a\"",
+          "duration": 0.13129999999995334,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"a\", \"b\") === \"a/b\"",
+          "status": "passed",
+          "title": "joinURL(\"a\", \"b\") === \"a/b\"",
+          "duration": 0.11039999999997008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\", \"/b\") === \"/b\"",
+          "status": "passed",
+          "title": "joinURL(\"/\", \"/b\") === \"/b\"",
+          "duration": 0.07179999999999609,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"a\", \"b/\", \"c\") === \"a/b/c\"",
+          "status": "passed",
+          "title": "joinURL(\"a\", \"b/\", \"c\") === \"a/b/c\"",
+          "duration": 0.11869999999998981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"a\", \"b/\", \"/c\") === \"a/b/c\"",
+          "status": "passed",
+          "title": "joinURL(\"a\", \"b/\", \"/c\") === \"a/b/c\"",
+          "duration": 0.09960000000000946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\", \"./\") === \"/\"",
+          "status": "passed",
+          "title": "joinURL(\"/\", \"./\") === \"/\"",
+          "duration": 0.08990000000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\", \"./foo\") === \"/foo\"",
+          "status": "passed",
+          "title": "joinURL(\"/\", \"./foo\") === \"/foo\"",
+          "duration": 0.07370000000003074,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\", \"./foo/\") === \"/foo/\"",
+          "status": "passed",
+          "title": "joinURL(\"/\", \"./foo/\") === \"/foo/\"",
+          "duration": 0.05629999999996471,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\"",
+          "status": "passed",
+          "title": "joinURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\"",
+          "duration": 0.060100000000034015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\"",
+          "status": "passed",
+          "title": "joinURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\"",
+          "duration": 0.052900000000022374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinURL"
+          ],
+          "fullName": "joinURL joinURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\"",
+          "status": "passed",
+          "title": "joinURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\"",
+          "duration": 0.06100000000003547,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL() === \"\"",
+          "status": "passed",
+          "title": "joinRelativeURL() === \"\"",
+          "duration": 0.26710000000002765,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\") === \"/\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\") === \"/\"",
+          "duration": 0.18580000000002883,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(, \"./\") === \"./\"",
+          "status": "passed",
+          "title": "joinRelativeURL(, \"./\") === \"./\"",
+          "duration": 0.24239999999997508,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"./\", \"a\") === \"./a\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"./\", \"a\") === \"./a\"",
+          "duration": 0.38450000000000273,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"./a\", \"./b\") === \"./a/b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"./a\", \"./b\") === \"./a/b\"",
+          "duration": 0.09420000000000073,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a\") === \"/a\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a\") === \"/a\"",
+          "duration": 0.0694000000000301,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"a\", \"b\") === \"a/b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"a\", \"b\") === \"a/b\"",
+          "duration": 0.05360000000001719,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\", \"/b\") === \"/b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\", \"/b\") === \"/b\"",
+          "duration": 0.052300000000002456,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"a\", \"b/\", \"c\") === \"a/b/c\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"a\", \"b/\", \"c\") === \"a/b/c\"",
+          "duration": 0.07450000000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"a\", \"b/\", \"/c\") === \"a/b/c\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"a\", \"b/\", \"/c\") === \"a/b/c\"",
+          "duration": 0.05420000000003711,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\", \"./\") === \"/\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\", \"./\") === \"/\"",
+          "duration": 0.07549999999997681,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\", \"./foo\") === \"/foo\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\", \"./foo\") === \"/foo\"",
+          "duration": 0.061800000000005184,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\", \"./foo/\") === \"/foo/\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\", \"./foo/\") === \"/foo/\"",
+          "duration": 0.10320000000001528,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/\", \"./foo\", \"bar\") === \"/foo/bar\"",
+          "duration": 0.0625,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"https://google.com/\", \"./foo\", \"/bar\") === \"https://google.com/foo/bar\"",
+          "duration": 0.07510000000002037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"//google.com/\", \"./foo\", \"/bar\") === \"//google.com/foo/bar\"",
+          "duration": 0.08579999999994925,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a\", \"../b\") === \"/b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a\", \"../b\") === \"/b\"",
+          "duration": 0.2008999999999901,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a/b/c\", \"../../d\") === \"/a/d\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a/b/c\", \"../../d\") === \"/a/d\"",
+          "duration": 0.16890000000000782,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a\", \"../../d\") === \"/d\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a\", \"../../d\") === \"/d\"",
+          "duration": 0.10220000000003893,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a\", \".././../d\") === \"/d\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a\", \".././../d\") === \"/d\"",
+          "duration": 0.07459999999997535,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a\", \"../../../d\") === \"../d\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a\", \"../../../d\") === \"../d\"",
+          "duration": 0.06379999999995789,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"/a/b\", \"../../../d\") === \"/d\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"/a/b\", \"../../../d\") === \"/d\"",
+          "duration": 0.08510000000001128,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a\", \"../b\") === \"b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a\", \"../b\") === \"b\"",
+          "duration": 0.09239999999999782,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a\", \"./../b\") === \"b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a\", \"./../b\") === \"b\"",
+          "duration": 0.10669999999998936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a\", \"./../../b\") === \"../b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a\", \"./../../b\") === \"../b\"",
+          "duration": 0.10569999999995616,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a\", \"../../../b\") === \"../../b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a\", \"../../../b\") === \"../../b\"",
+          "duration": 0.10559999999998126,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a\", \"../../../../b\") === \"../../../b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a\", \"../../../../b\") === \"../../../b\"",
+          "duration": 0.0957000000000221,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"../a/\", \"../b\") === \"b\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"../a/\", \"../b\") === \"b\"",
+          "duration": 0.12319999999999709,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "joinRelativeURL"
+          ],
+          "fullName": "joinRelativeURL joinRelativeURL(\"https://google.com/\", \"../foo\") === \"https://google.com/foo\"",
+          "status": "passed",
+          "title": "joinRelativeURL(\"https://google.com/\", \"../foo\") === \"https://google.com/foo\"",
+          "duration": 0.12079999999997426,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/join.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com",
+          "status": "passed",
+          "title": "http://foo.com",
+          "duration": 4.482599999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/bar",
+          "status": "passed",
+          "title": "http://foo.com/bar",
+          "duration": 0.63149999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL proto://path/to",
+          "status": "passed",
+          "title": "proto://path/to",
+          "duration": 0.35770000000002256,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /bar",
+          "status": "passed",
+          "title": "/bar",
+          "duration": 0.21120000000001937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL bar",
+          "status": "passed",
+          "title": "bar",
+          "duration": 0.32660000000004175,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL ./",
+          "status": "passed",
+          "title": "./",
+          "duration": 0.13110000000000355,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL .",
+          "status": "passed",
+          "title": ".",
+          "duration": 0.120900000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL",
+          "status": "passed",
+          "title": "",
+          "duration": 0.14400000000000546,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL ./foo",
+          "status": "passed",
+          "title": "./foo",
+          "duration": 0.1553000000000111,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL .#hash",
+          "status": "passed",
+          "title": ".#hash",
+          "duration": 0.15280000000001337,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL .?foo=123",
+          "status": "passed",
+          "title": ".?foo=123",
+          "duration": 0.6379000000000019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL ./?foo=123#hash",
+          "status": "passed",
+          "title": "./?foo=123#hash",
+          "duration": 0.16960000000000264,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /test?query=123#hash",
+          "status": "passed",
+          "title": "/test?query=123#hash",
+          "duration": 0.14550000000002683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL test?query=123#hash",
+          "status": "passed",
+          "title": "test?query=123#hash",
+          "duration": 0.12229999999999563,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /%c",
+          "status": "passed",
+          "title": "/%c",
+          "duration": 0.3312000000000239,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /%",
+          "status": "passed",
+          "title": "/%",
+          "duration": 0.17990000000003192,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /test%2Bfile.txt",
+          "status": "passed",
+          "title": "/test%2Bfile.txt",
+          "duration": 0.133199999999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "http://foo.com/test?query=123#hash",
+          "duration": 0.14920000000000755,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost:3000",
+          "status": "passed",
+          "title": "http://localhost:3000",
+          "duration": 0.12779999999997926,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://my_email%40gmail.com:password@www.my_site.com",
+          "status": "passed",
+          "title": "http://my_email%40gmail.com:password@www.my_site.com",
+          "duration": 0.10900000000003729,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /test?query=123,123#hash, test",
+          "status": "passed",
+          "title": "/test?query=123,123#hash, test",
+          "duration": 0.12229999999999563,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://test.com/%C3%B6?foo=تست",
+          "status": "passed",
+          "title": "http://test.com/%C3%B6?foo=تست",
+          "duration": 0.35190000000000055,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL /http:/",
+          "status": "passed",
+          "title": "/http:/",
+          "duration": 0.11180000000001655,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://[2001:db8:85a3:8d3:1319:8a2e:370:7348]/",
+          "status": "passed",
+          "title": "http://[2001:db8:85a3:8d3:1319:8a2e:370:7348]/",
+          "duration": 0.10200000000003229,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost/?redirect=http:%2F%2Fgoogle.com?q=test",
+          "status": "passed",
+          "title": "http://localhost/?redirect=http:%2F%2Fgoogle.com?q=test",
+          "duration": 0.1149000000000342,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost/?email=some+v1@email.com",
+          "status": "passed",
+          "title": "http://localhost/?email=some+v1@email.com",
+          "duration": 0.12700000000000955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost/?email=some%2Bv1%40email.com",
+          "status": "passed",
+          "title": "http://localhost/?email=some%2Bv1%40email.com",
+          "duration": 0.11160000000000991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost/abc/deg%2F%2Ftest?email=some+v1@email.com",
+          "status": "passed",
+          "title": "http://localhost/abc/deg%2F%2Ftest?email=some+v1@email.com",
+          "duration": 0.11249999999995453,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://localhost/abc/deg%2f%3f%26?email=some+v1@email.com&foo=bar",
+          "status": "passed",
+          "title": "http://localhost/abc/deg%2f%3f%26?email=some+v1@email.com&foo=bar",
+          "duration": 0.10899999999998045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://example.com/foo\\bar",
+          "status": "passed",
+          "title": "http://example.com/foo\\bar",
+          "duration": 0.0998000000000161,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL \u0000http://google.com",
+          "status": "passed",
+          "title": "\u0000http://google.com",
+          "duration": 0.0928000000000111,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_blah",
+          "status": "passed",
+          "title": "http://foo.com/blah_blah",
+          "duration": 0.40969999999998663,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_blah/",
+          "status": "passed",
+          "title": "http://foo.com/blah_blah/",
+          "duration": 0.14690000000001646,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_blah_(wikipedia)",
+          "status": "passed",
+          "title": "http://foo.com/blah_blah_(wikipedia)",
+          "duration": 0.12869999999998072,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_blah_(wikipedia)_(again)",
+          "status": "passed",
+          "title": "http://foo.com/blah_blah_(wikipedia)_(again)",
+          "duration": 0.11570000000000391,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://www.example.com/wpstyle/?p=364",
+          "status": "passed",
+          "title": "http://www.example.com/wpstyle/?p=364",
+          "duration": 0.1408999999999878,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL https://www.example.com/foo/?bar=baz&inga=42&quux",
+          "status": "passed",
+          "title": "https://www.example.com/foo/?bar=baz&inga=42&quux",
+          "duration": 0.13769999999999527,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://✪df.ws/123",
+          "status": "passed",
+          "title": "http://✪df.ws/123",
+          "duration": 0.4615000000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid:password@example.com:8080",
+          "status": "passed",
+          "title": "http://userid:password@example.com:8080",
+          "duration": 0.14660000000003492,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid:password@example.com:8080/",
+          "status": "passed",
+          "title": "http://userid:password@example.com:8080/",
+          "duration": 0.14050000000003138,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid@example.com",
+          "status": "passed",
+          "title": "http://userid@example.com",
+          "duration": 0.11759999999998172,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid@example.com/",
+          "status": "passed",
+          "title": "http://userid@example.com/",
+          "duration": 0.11480000000000246,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid@example.com:8080",
+          "status": "passed",
+          "title": "http://userid@example.com:8080",
+          "duration": 1.2679999999999723,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid@example.com:8080/",
+          "status": "passed",
+          "title": "http://userid@example.com:8080/",
+          "duration": 0.20510000000001583,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid:password@example.com",
+          "status": "passed",
+          "title": "http://userid:password@example.com",
+          "duration": 0.12369999999998527,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://userid:password@example.com/",
+          "status": "passed",
+          "title": "http://userid:password@example.com/",
+          "duration": 0.1139999999999759,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://142.42.1.1/",
+          "status": "passed",
+          "title": "http://142.42.1.1/",
+          "duration": 0.11029999999999518,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://142.42.1.1:8080/",
+          "status": "passed",
+          "title": "http://142.42.1.1:8080/",
+          "duration": 0.11219999999997299,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://➡.ws/䨹",
+          "status": "passed",
+          "title": "http://➡.ws/䨹",
+          "duration": 0.245900000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://⌘.ws",
+          "status": "passed",
+          "title": "http://⌘.ws",
+          "duration": 0.26209999999997535,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://⌘.ws/",
+          "status": "passed",
+          "title": "http://⌘.ws/",
+          "duration": 0.12279999999998381,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_(wikipedia)#cite-1",
+          "status": "passed",
+          "title": "http://foo.com/blah_(wikipedia)#cite-1",
+          "duration": 0.10550000000000637,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/blah_(wikipedia)_blah#cite-1",
+          "status": "passed",
+          "title": "http://foo.com/blah_(wikipedia)_blah#cite-1",
+          "duration": 0.08920000000000528,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/unicode_(✪)_in_parens",
+          "status": "passed",
+          "title": "http://foo.com/unicode_(✪)_in_parens",
+          "duration": 0.10379999999997835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://foo.com/(something)?after=parens",
+          "status": "passed",
+          "title": "http://foo.com/(something)?after=parens",
+          "duration": 0.10590000000001965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://☺.damowmow.com/",
+          "status": "passed",
+          "title": "http://☺.damowmow.com/",
+          "duration": 0.11199999999996635,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://code.google.com/events/#&product=browser",
+          "status": "passed",
+          "title": "http://code.google.com/events/#&product=browser",
+          "duration": 0.09090000000003329,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://j.mp",
+          "status": "passed",
+          "title": "http://j.mp",
+          "duration": 0.08650000000000091,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL ftp://foo.bar/baz",
+          "status": "passed",
+          "title": "ftp://foo.bar/baz",
+          "duration": 0.10120000000000573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://مثال.إختبار",
+          "status": "passed",
+          "title": "http://مثال.إختبار",
+          "duration": 0.15430000000003474,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://例子.测试",
+          "status": "passed",
+          "title": "http://例子.测试",
+          "duration": 0.160000000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://उदाहरण.परीक्षा",
+          "status": "passed",
+          "title": "http://उदाहरण.परीक्षा",
+          "duration": 0.16689999999999827,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://1337.net",
+          "status": "passed",
+          "title": "http://1337.net",
+          "duration": 0.1168999999999869,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://a.b-c.de",
+          "status": "passed",
+          "title": "http://a.b-c.de",
+          "duration": 0.13569999999998572,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "normalizeURL"
+          ],
+          "fullName": "normalizeURL http://223.255.255.254",
+          "status": "passed",
+          "title": "http://223.255.255.254",
+          "duration": 0.09909999999996444,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/normalize.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL //test",
+          "status": "passed",
+          "title": "//test",
+          "duration": 3.9712000000000103,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL https://test.com",
+          "status": "passed",
+          "title": "https://test.com",
+          "duration": 0.6127999999999929,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL http://test.com?foo=bar",
+          "status": "passed",
+          "title": "http://test.com?foo=bar",
+          "duration": 0.29239999999998645,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL /test",
+          "status": "passed",
+          "title": "/test",
+          "duration": 0.251199999999983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.36650000000003047,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL file:///C:/home/user",
+          "status": "passed",
+          "title": "file:///C:/home/user",
+          "duration": 0.2604999999999791,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL https://test.com/t:est",
+          "status": "passed",
+          "title": "https://test.com/t:est",
+          "duration": 0.2307999999999879,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL https://host.name\\@foo.bar/meme3.php?url=http://0.0.0.0/2.svg",
+          "status": "passed",
+          "title": "https://host.name\\@foo.bar/meme3.php?url=http://0.0.0.0/2.svg",
+          "duration": 0.1863999999999919,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL javascript:alert('hello')",
+          "status": "passed",
+          "title": "javascript:alert('hello')",
+          "duration": 0.2588000000000079,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL \u0000javascrIpt:alert('hello')",
+          "status": "passed",
+          "title": "\u0000javascrIpt:alert('hello')",
+          "duration": 0.17210000000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL https://domain.test:3000#owo",
+          "status": "passed",
+          "title": "https://domain.test:3000#owo",
+          "duration": 0.1785000000000423,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL Https://domain.test:3000#owo",
+          "status": "passed",
+          "title": "Https://domain.test:3000#owo",
+          "duration": 0.17010000000004766,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL data:image/png;base64,aaa//bbbbbb/ccc",
+          "status": "passed",
+          "title": "data:image/png;base64,aaa//bbbbbb/ccc",
+          "duration": 0.15280000000001337,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL blob:https://video_url",
+          "status": "passed",
+          "title": "blob:https://video_url",
+          "duration": 0.16210000000000946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL \u0000https://invalid.com",
+          "status": "passed",
+          "title": "\u0000https://invalid.com",
+          "duration": 0.14449999999999363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseURL"
+          ],
+          "fullName": "parseURL \u0000javascript:alert('hello')",
+          "status": "passed",
+          "title": "\u0000javascript:alert('hello')",
+          "duration": 0.16770000000002483,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseHost"
+          ],
+          "fullName": "parseHost localhost:3000",
+          "status": "passed",
+          "title": "localhost:3000",
+          "duration": 0.6048000000000116,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseHost"
+          ],
+          "fullName": "parseHost google.com",
+          "status": "passed",
+          "title": "google.com",
+          "duration": 0.259399999999971,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename works",
+          "status": "passed",
+          "title": "works",
+          "duration": 0.2991000000000099,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/filename.ext,false",
+          "status": "passed",
+          "title": "/path/to/filename.ext,false",
+          "duration": 0.24279999999998836,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/.hidden-file,false",
+          "status": "passed",
+          "title": "/path/to/.hidden-file,false",
+          "duration": 0.14470000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/dir/,false",
+          "status": "passed",
+          "title": "/path/to/dir/,false",
+          "duration": 0.2615000000000123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename .,false",
+          "status": "passed",
+          "title": ".,false",
+          "duration": 0.11510000000004084,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /,false",
+          "status": "passed",
+          "title": "/,false",
+          "duration": 0.1016999999999939,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename ,false",
+          "status": "passed",
+          "title": ",false",
+          "duration": 0.094600000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext,false",
+          "duration": 0.09850000000000136,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext?query=true,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext?query=true,false",
+          "duration": 0.099899999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext#hash,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext#hash,false",
+          "duration": 0.09370000000001255,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext?query=true#hash,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext?query=true#hash,false",
+          "duration": 0.09300000000001774,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext/?query=true#hash,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext/?query=true#hash,false",
+          "duration": 0.08599999999995589,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/,false",
+          "duration": 0.09529999999995198,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/?query=true#hash,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/?query=true#hash,false",
+          "duration": 0.08220000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/#hash,false",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/#hash,false",
+          "duration": 0.09530000000000882,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com,false",
+          "status": "passed",
+          "title": "http://example.com,false",
+          "duration": 0.081799999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename ftp://example.com/path/to/filename.ext,false",
+          "status": "passed",
+          "title": "ftp://example.com/path/to/filename.ext,false",
+          "duration": 0.09020000000003847,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename file:///path/to/filename.ext,false",
+          "status": "passed",
+          "title": "file:///path/to/filename.ext,false",
+          "duration": 0.0968000000000302,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/filename.ext,true",
+          "status": "passed",
+          "title": "/path/to/filename.ext,true",
+          "duration": 0.1490000000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/.hidden-file,true",
+          "status": "passed",
+          "title": "/path/to/.hidden-file,true",
+          "duration": 0.13470000000000937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/dir/,true",
+          "status": "passed",
+          "title": "/path/to/dir/,true",
+          "duration": 0.0817000000000121,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename .,true",
+          "status": "passed",
+          "title": ".,true",
+          "duration": 0.09100000000000819,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /,true",
+          "status": "passed",
+          "title": "/,true",
+          "duration": 0.08030000000002246,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename ,true",
+          "status": "passed",
+          "title": ",true",
+          "duration": 0.11860000000001492,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext,true",
+          "duration": 0.09159999999997126,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext?query=true,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext?query=true,true",
+          "duration": 0.08480000000002974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext#hash,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext#hash,true",
+          "duration": 1.2991999999999848,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext?query=true#hash,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext?query=true#hash,true",
+          "duration": 0.1716000000000122,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/filename.ext/?query=true#hash,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/filename.ext/?query=true#hash,true",
+          "duration": 0.09839999999996962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/,true",
+          "duration": 0.08960000000001855,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/?query=true#hash,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/?query=true#hash,true",
+          "duration": 0.0877999999999588,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com/path/to/dir/#hash,true",
+          "status": "passed",
+          "title": "http://example.com/path/to/dir/#hash,true",
+          "duration": 0.08670000000000755,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename http://example.com,true",
+          "status": "passed",
+          "title": "http://example.com,true",
+          "duration": 0.07580000000001519,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename ftp://example.com/path/to/filename.ext,true",
+          "status": "passed",
+          "title": "ftp://example.com/path/to/filename.ext,true",
+          "duration": 0.08540000000004966,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename file:///path/to/filename.ext,true",
+          "status": "passed",
+          "title": "file:///path/to/filename.ext,true",
+          "duration": 0.08440000000001646,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/filename.ext/,true",
+          "status": "passed",
+          "title": "/path/to/filename.ext/,true",
+          "duration": 0.08929999999998017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/dir/../filename.ext,true",
+          "status": "passed",
+          "title": "/path/to/dir/../filename.ext,true",
+          "duration": 0.07140000000003965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "parseFilename"
+          ],
+          "fullName": "parseFilename /path/to/dir/../filename.ext/,true",
+          "status": "passed",
+          "title": "/path/to/dir/../filename.ext/,true",
+          "duration": 0.06860000000000355,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/parse.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) aa--: Label with hyphens in 3rd and 4th position",
+          "status": "passed",
+          "title": "aa--: Label with hyphens in 3rd and 4th position",
+          "duration": 3.9149999999999636,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) a†--",
+          "status": "passed",
+          "title": "a†--",
+          "duration": 0.6644000000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) ab--c",
+          "status": "passed",
+          "title": "ab--c",
+          "duration": 0.20150000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) -x: Label with leading hyphen",
+          "status": "passed",
+          "title": "-x: Label with leading hyphen",
+          "duration": 0.1297999999999888,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) -†",
+          "status": "passed",
+          "title": "-†",
+          "duration": 0.10869999999999891,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) -x.xn--nxa",
+          "status": "passed",
+          "title": "-x.xn--nxa",
+          "duration": 0.11730000000000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) -x.β",
+          "status": "passed",
+          "title": "-x.β",
+          "duration": 0.11949999999995953,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x-.xn--nxa: Label with trailing hyphen",
+          "status": "passed",
+          "title": "x-.xn--nxa: Label with trailing hyphen",
+          "duration": 0.13730000000003884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x-.β",
+          "status": "passed",
+          "title": "x-.β",
+          "duration": 0.25729999999998654,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x..xn--nxa: Empty labels",
+          "status": "passed",
+          "title": "x..xn--nxa: Empty labels",
+          "duration": 0.10049999999995407,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x..β",
+          "status": "passed",
+          "title": "x..β",
+          "duration": 0.11269999999996116,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) xn--nxa.xn--nxa: Valid Punycode",
+          "status": "passed",
+          "title": "xn--nxa.xn--nxa: Valid Punycode",
+          "duration": 0.10290000000003374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) xn--nxa.β: Mixed",
+          "status": "passed",
+          "title": "xn--nxa.β: Mixed",
+          "duration": 0.15950000000003683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) ab--c.xn--nxa",
+          "status": "passed",
+          "title": "ab--c.xn--nxa",
+          "duration": 0.09740000000005011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) ab--c.β",
+          "status": "passed",
+          "title": "ab--c.β",
+          "duration": 0.11520000000001573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) ශ්‍රී: processing_option is Nontransitional_Processing",
+          "status": "passed",
+          "title": "ශ්‍රී: processing_option is Nontransitional_Processing",
+          "duration": 0.15109999999998536,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) نامه‌ای",
+          "status": "passed",
+          "title": "نامه‌ای",
+          "duration": 0.15440000000000964,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901x: Label longer than 63 code points",
+          "status": "passed",
+          "title": "x01234567890123456789012345678901234567890123456789012345678901x: Label longer than 63 code points",
+          "duration": 0.12659999999999627,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901†",
+          "status": "passed",
+          "title": "x01234567890123456789012345678901234567890123456789012345678901†",
+          "duration": 0.14449999999999363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901x.xn--nxa",
+          "status": "passed",
+          "title": "x01234567890123456789012345678901234567890123456789012345678901x.xn--nxa",
+          "duration": 0.09100000000000819,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901x.β",
+          "status": "passed",
+          "title": "x01234567890123456789012345678901234567890123456789012345678901x.β",
+          "duration": 0.1198999999999728,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) 01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.x: Domain excluding TLD longer than 253 code points",
+          "status": "passed",
+          "title": "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.x: Domain excluding TLD longer than 253 code points",
+          "duration": 0.15449999999998454,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) 01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.xn--nxa",
+          "status": "passed",
+          "title": "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.xn--nxa",
+          "duration": 0.13759999999996353,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "punycode (toASCII)"
+          ],
+          "fullName": "punycode (toASCII) 01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.β",
+          "status": "passed",
+          "title": "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.β",
+          "duration": 0.13470000000000937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/punycode.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery  with {}",
+          "status": "passed",
+          "title": " with {}",
+          "duration": 2.7129999999999654,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {}",
+          "status": "passed",
+          "title": "/ with {}",
+          "duration": 0.36820000000000164,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery ?test with {}",
+          "status": "passed",
+          "title": "?test with {}",
+          "duration": 0.39440000000001874,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?test with {}",
+          "status": "passed",
+          "title": "/?test with {}",
+          "duration": 0.20980000000002974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?test with {\"foo\":\"0\"}",
+          "status": "passed",
+          "title": "/?test with {\"foo\":\"0\"}",
+          "duration": 0.26350000000002183,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?test with {\"foo\":0}",
+          "status": "passed",
+          "title": "/?test with {\"foo\":0}",
+          "duration": 0.11709999999999354,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?test with {\"foo\":1}",
+          "status": "passed",
+          "title": "/?test with {\"foo\":1}",
+          "duration": 0.10449999999997317,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?test with {}",
+          "status": "passed",
+          "title": "/?test with {}",
+          "duration": 0.10070000000001755,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?foo=1 with {\"foo\":2}",
+          "status": "passed",
+          "title": "/?foo=1 with {\"foo\":2}",
+          "duration": 0.09770000000003165,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?foo=1 with {\"foo\":true,\"bar\":false}",
+          "status": "passed",
+          "title": "/?foo=1 with {\"foo\":true,\"bar\":false}",
+          "duration": 0.10569999999995616,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?foo=1 with {}",
+          "status": "passed",
+          "title": "/?foo=1 with {}",
+          "duration": 0.10129999999998063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?foo=1 with {\"foo\":null}",
+          "status": "passed",
+          "title": "/?foo=1 with {\"foo\":null}",
+          "duration": 0.08819999999997208,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"email\":\"some email.com\"}",
+          "status": "passed",
+          "title": "/ with {\"email\":\"some email.com\"}",
+          "duration": 0.07730000000003656,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"key with space\":\"spaced value\"}",
+          "status": "passed",
+          "title": "/ with {\"key with space\":\"spaced value\"}",
+          "duration": 0.08250000000003865,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"str\":\"&\",\"str2\":\"%26\"}",
+          "status": "passed",
+          "title": "/ with {\"str\":\"&\",\"str2\":\"%26\"}",
+          "duration": 0.18240000000002965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery /?x=1,2,3 with {\"y\":\"1,2,3\"}",
+          "status": "passed",
+          "title": "/?x=1,2,3 with {\"y\":\"1,2,3\"}",
+          "duration": 0.10059999999998581,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery http://a.com?v=1 with {\"x\":2}",
+          "status": "passed",
+          "title": "http://a.com?v=1 with {\"x\":2}",
+          "duration": 0.21219999999999573,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"json\":\"{\\\"test\\\":[\\\"content\\\"]}\"}",
+          "status": "passed",
+          "title": "/ with {\"json\":\"{\\\"test\\\":[\\\"content\\\"]}\"}",
+          "duration": 0.094600000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"param\":[\"3\",\"\"]}",
+          "status": "passed",
+          "title": "/ with {\"param\":[\"3\",\"\"]}",
+          "duration": 0.16790000000003147,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"param\":[\"\",\"3\"]}",
+          "status": "passed",
+          "title": "/ with {\"param\":[\"\",\"3\"]}",
+          "duration": 0.08229999999997517,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"param\":{\"a\":{\"nested\":{\"object\":123}}}}",
+          "status": "passed",
+          "title": "/ with {\"param\":{\"a\":{\"nested\":{\"object\":123}}}}",
+          "duration": 0.0987999999999829,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"param\":{\"a\":[{\"obj\":1},{\"obj\":2}]}}",
+          "status": "passed",
+          "title": "/ with {\"param\":{\"a\":[{\"obj\":1},{\"obj\":2}]}}",
+          "duration": 0.07540000000000191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"param\":{\"a\":[{\"obj\":[1,2,3]}]}}",
+          "status": "passed",
+          "title": "/ with {\"param\":{\"a\":[{\"obj\":[1,2,3]}]}}",
+          "duration": 0.08650000000000091,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withQuery"
+          ],
+          "fullName": "withQuery / with {\"a\":\"X\",\"b[]\":[],\"c\":\"Y\"}",
+          "status": "passed",
+          "title": "/ with {\"a\":\"X\",\"b[]\":[],\"c\":\"Y\"}",
+          "duration": 0.0795999999999708,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "filterQuery"
+          ],
+          "fullName": "filterQuery /foo filter \"bar\"",
+          "status": "passed",
+          "title": "/foo filter \"bar\"",
+          "duration": 0.18610000000001037,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "filterQuery"
+          ],
+          "fullName": "filterQuery /foo?bar=1 filter \"bar\"",
+          "status": "passed",
+          "title": "/foo?bar=1 filter \"bar\"",
+          "duration": 0.133199999999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "filterQuery"
+          ],
+          "fullName": "filterQuery /foo?bar=1&baz=2 filter \"bar\"",
+          "status": "passed",
+          "title": "/foo?bar=1&baz=2 filter \"bar\"",
+          "duration": 0.1268000000000029,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/foo?test=123&unicode=%E5%A5%BD",
+          "status": "passed",
+          "title": "http://foo.com/foo?test=123&unicode=%E5%A5%BD",
+          "duration": 2.0767000000000166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?param=3&param=",
+          "status": "passed",
+          "title": "http://foo.com/?param=3&param=",
+          "duration": 0.7258000000000493,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?param=&param=3",
+          "status": "passed",
+          "title": "http://foo.com/?param=&param=3",
+          "duration": 0.37100000000003774,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?param=",
+          "status": "passed",
+          "title": "http://foo.com/?param=",
+          "duration": 0.18430000000000746,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?param=&param=2&param=3",
+          "status": "passed",
+          "title": "http://foo.com/?param=&param=2&param=3",
+          "duration": 0.18830000000002656,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?param=%7B%22a%22:%5B%7B%22obj%22:%5B1,2,3%5D%7D%5D%7D",
+          "status": "passed",
+          "title": "http://foo.com/?param=%7B%22a%22:%5B%7B%22obj%22:%5B1,2,3%5D%7D%5D%7D",
+          "duration": 0.15190000000001191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "getQuery"
+          ],
+          "fullName": "getQuery http://foo.com/?toString=foo",
+          "status": "passed",
+          "title": "http://foo.com/?toString=foo",
+          "duration": 0.20839999999998327,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/query.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [] -> ",
+          "status": "passed",
+          "title": "[] -> ",
+          "duration": 1.9097999999999615,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ '/' ] -> /",
+          "status": "passed",
+          "title": "[ '/' ] -> /",
+          "duration": 0.15950000000003683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ '/a' ] -> /a",
+          "status": "passed",
+          "title": "[ '/a' ] -> /a",
+          "duration": 0.10950000000002547,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ 'a', 'b' ] -> a/b",
+          "status": "passed",
+          "title": "[ 'a', 'b' ] -> a/b",
+          "duration": 0.9146000000000072,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ 'a', 'b/', 'c' ] -> a/b/c",
+          "status": "passed",
+          "title": "[ 'a', 'b/', 'c' ] -> a/b/c",
+          "duration": 0.3435999999999808,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ 'a', 'b/', '/c' ] -> a/b/c",
+          "status": "passed",
+          "title": "[ 'a', 'b/', '/c' ] -> a/b/c",
+          "duration": 0.15109999999998536,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ '/a?foo=bar#123', 'b/', 'c/' ] -> /a/b/c/?foo=bar#123",
+          "status": "passed",
+          "title": "[ '/a?foo=bar#123', 'b/', 'c/' ] -> /a/b/c/?foo=bar#123",
+          "duration": 0.11650000000003047,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ 'http://foo.com', 'a' ] -> http://foo.com/a",
+          "status": "passed",
+          "title": "[ 'http://foo.com', 'a' ] -> http://foo.com/a",
+          "duration": 0.31229999999999336,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> a/b?x=1&y=2&y=3&z=4",
+          "status": "passed",
+          "title": "[ 'a?x=1', 'b?y=2&y=3&z=4' ] -> a/b?x=1&y=2&y=3&z=4",
+          "duration": 1.025199999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL invalid URL (null)",
+          "status": "passed",
+          "title": "invalid URL (null)",
+          "duration": 1.3114999999999668,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL invalid URL (array)",
+          "status": "passed",
+          "title": "invalid URL (array)",
+          "duration": 0.31749999999999545,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "resolveURL"
+          ],
+          "fullName": "resolveURL no arguments",
+          "status": "passed",
+          "title": "no arguments",
+          "duration": 0.15890000000001692,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/resolve.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false",
+          "status": "passed",
+          "title": "",
+          "duration": 1.9946999999999662,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false bar",
+          "status": "passed",
+          "title": "bar",
+          "duration": 0.19189999999997553,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false bar#abc",
+          "status": "passed",
+          "title": "bar#abc",
+          "duration": 0.07719999999994798,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false bar/",
+          "status": "passed",
+          "title": "bar/",
+          "duration": 0.05600000000004002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false foo?123",
+          "status": "passed",
+          "title": "foo?123",
+          "duration": 0.14809999999999945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false foo/?123",
+          "status": "passed",
+          "title": "foo/?123",
+          "duration": 0.0624000000000251,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false foo/?123#abc",
+          "status": "passed",
+          "title": "foo/?123#abc",
+          "duration": 0.06310000000001992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withTrailingSlash, queryParams: false falsy value",
+          "status": "passed",
+          "title": "falsy value",
+          "duration": 0.08519999999998618,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true",
+          "status": "passed",
+          "title": "",
+          "duration": 0.2167999999999779,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true bar",
+          "status": "passed",
+          "title": "bar",
+          "duration": 0.12059999999996762,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true bar/",
+          "status": "passed",
+          "title": "bar/",
+          "duration": 0.07310000000001082,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true foo?123",
+          "status": "passed",
+          "title": "foo?123",
+          "duration": 0.06169999999997344,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true foo/?123",
+          "status": "passed",
+          "title": "foo/?123",
+          "duration": 0.055499999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true foo?123#abc",
+          "status": "passed",
+          "title": "foo?123#abc",
+          "duration": 0.06040000000001555,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true /#abc",
+          "status": "passed",
+          "title": "/#abc",
+          "duration": 0.05429999999995516,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true #abc",
+          "status": "passed",
+          "title": "#abc",
+          "duration": 0.05869999999998754,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true #",
+          "status": "passed",
+          "title": "#",
+          "duration": 0.04810000000003356,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withTrailingSlash, queryParams: true falsy value",
+          "status": "passed",
+          "title": "falsy value",
+          "duration": 0.1210999999999558,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false",
+          "status": "passed",
+          "title": "",
+          "duration": 0.19739999999995916,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false /",
+          "status": "passed",
+          "title": "/",
+          "duration": 0.11429999999995744,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false bar",
+          "status": "passed",
+          "title": "bar",
+          "duration": 0.087600000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false bar#abc",
+          "status": "passed",
+          "title": "bar#abc",
+          "duration": 0.0877999999999588,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false bar/#abc",
+          "status": "passed",
+          "title": "bar/#abc",
+          "duration": 0.09349999999994907,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false foo?123",
+          "status": "passed",
+          "title": "foo?123",
+          "duration": 0.08490000000000464,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false foo/?123",
+          "status": "passed",
+          "title": "foo/?123",
+          "duration": 0.095799999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false foo/?123#abc",
+          "status": "passed",
+          "title": "foo/?123#abc",
+          "duration": 0.08299999999996999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false foo/?k=v",
+          "status": "passed",
+          "title": "foo/?k=v",
+          "duration": 0.09000000000003183,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false foo/?k=/",
+          "status": "passed",
+          "title": "foo/?k=/",
+          "duration": 0.08920000000000528,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: false falsy value",
+          "status": "passed",
+          "title": "falsy value",
+          "duration": 0.16460000000000719,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true",
+          "status": "passed",
+          "title": "",
+          "duration": 0.14510000000001355,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true /",
+          "status": "passed",
+          "title": "/",
+          "duration": 0.11050000000000182,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true bar",
+          "status": "passed",
+          "title": "bar",
+          "duration": 0.09820000000001983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true bar/",
+          "status": "passed",
+          "title": "bar/",
+          "duration": 0.09090000000003329,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true bar#abc",
+          "status": "passed",
+          "title": "bar#abc",
+          "duration": 0.24680000000000746,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true bar/#abc",
+          "status": "passed",
+          "title": "bar/#abc",
+          "duration": 0.11759999999998172,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo?123",
+          "status": "passed",
+          "title": "foo?123",
+          "duration": 0.09780000000000655,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo/?123",
+          "status": "passed",
+          "title": "foo/?123",
+          "duration": 0.12189999999998236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo/?123#abc",
+          "status": "passed",
+          "title": "foo/?123#abc",
+          "duration": 0.09909999999996444,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo/?k=123",
+          "status": "passed",
+          "title": "foo/?k=123",
+          "duration": 0.10810000000003583,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo?k=/",
+          "status": "passed",
+          "title": "foo?k=/",
+          "duration": 0.08490000000000464,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo/?k=/",
+          "status": "passed",
+          "title": "foo/?k=/",
+          "duration": 0.09089999999997644,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true foo/?k=/&x=y#abc",
+          "status": "passed",
+          "title": "foo/?k=/&x=y#abc",
+          "duration": 0.08899999999999864,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true /a/#abc",
+          "status": "passed",
+          "title": "/a/#abc",
+          "duration": 0.105700000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true /#abc",
+          "status": "passed",
+          "title": "/#abc",
+          "duration": 0.09669999999999845,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "fullName": "withoutTrailingSlash, queryParams: true falsy value",
+          "status": "passed",
+          "title": "falsy value",
+          "duration": 0.14400000000000546,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/trailing-slash.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "$URL"
+          ],
+          "fullName": "$URL getters",
+          "status": "passed",
+          "title": "getters",
+          "duration": 9.330300000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "$URL"
+          ],
+          "fullName": "$URL append",
+          "status": "passed",
+          "title": "append",
+          "duration": 1.2454999999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "$URL"
+          ],
+          "fullName": "$URL throws error if appending with another url with protocol",
+          "status": "passed",
+          "title": "throws error if appending with another url with protocol",
+          "duration": 1.736099999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "$URL",
+            "constructor errors"
+          ],
+          "fullName": "$URL constructor errors null throw",
+          "status": "passed",
+          "title": "null throw",
+          "duration": 0.43619999999998527,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "$URL",
+            "constructor errors"
+          ],
+          "fullName": "$URL constructor errors 123 throw",
+          "status": "passed",
+          "title": "123 throw",
+          "duration": 0.1711999999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "$URL",
+            "constructor errors"
+          ],
+          "fullName": "$URL constructor errors [object Object] throw",
+          "status": "passed",
+          "title": "[object Object] throw",
+          "duration": 0.08609999999998763,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/url.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol //",
+          "status": "passed",
+          "title": "//",
+          "duration": 2.29830000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol ///",
+          "status": "passed",
+          "title": "///",
+          "duration": 0.33629999999999427,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol C:/test",
+          "status": "passed",
+          "title": "C:/test",
+          "duration": 0.14760000000001128,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol /test",
+          "status": "passed",
+          "title": "/test",
+          "duration": 0.13850000000002183,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol custom:/",
+          "status": "passed",
+          "title": "custom:/",
+          "duration": 0.12709999999998445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol https://",
+          "status": "passed",
+          "title": "https://",
+          "duration": 0.14150000000000773,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol https://test.com",
+          "status": "passed",
+          "title": "https://test.com",
+          "duration": 0.13650000000001228,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.11979999999999791,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol https:\\/foo.com",
+          "status": "passed",
+          "title": "https:\\/foo.com",
+          "duration": 0.21390000000002374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol tel:",
+          "status": "passed",
+          "title": "tel:",
+          "duration": 0.148399999999981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol javascript:alert(true)",
+          "status": "passed",
+          "title": "javascript:alert(true)",
+          "duration": 0.11309999999997444,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol  javascript:alert(true)",
+          "status": "passed",
+          "title": " javascript:alert(true)",
+          "duration": 0.12019999999995434,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol \u0000javascript:alert(true)",
+          "status": "passed",
+          "title": "\u0000javascript:alert(true)",
+          "duration": 0.12019999999995434,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol \u0000https://",
+          "status": "passed",
+          "title": "\u0000https://",
+          "duration": 0.11379999999996926,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol tel:123456",
+          "status": "passed",
+          "title": "tel:123456",
+          "duration": 0.10370000000000346,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol mailto:support@example.com",
+          "status": "passed",
+          "title": "mailto:support@example.com",
+          "duration": 0.1290000000000191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol //test.com",
+          "status": "passed",
+          "title": "//test.com",
+          "duration": 0.10079999999999245,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol ///test.com",
+          "status": "passed",
+          "title": "///test.com",
+          "duration": 0.1189000000000533,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol /\t//test.com",
+          "status": "passed",
+          "title": "/\t//test.com",
+          "duration": 0.12000000000000455,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol /\\/test.com",
+          "status": "passed",
+          "title": "/\\/test.com",
+          "duration": 0.1250999999999749,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "hasProtocol"
+          ],
+          "fullName": "hasProtocol /\\localhost//",
+          "status": "passed",
+          "title": "/\\localhost//",
+          "duration": 0.103999999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol blob:",
+          "status": "passed",
+          "title": "blob:",
+          "duration": 0.3324000000000069,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol data:",
+          "status": "passed",
+          "title": "data:",
+          "duration": 0.17990000000003192,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol javascript:",
+          "status": "passed",
+          "title": "javascript:",
+          "duration": 0.09450000000003911,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol javaScript:",
+          "status": "passed",
+          "title": "javaScript:",
+          "duration": 1.5124000000000137,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol vbscript:",
+          "status": "passed",
+          "title": "vbscript:",
+          "duration": 0.16269999999997253,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isScriptProtocol"
+          ],
+          "fullName": "isScriptProtocol \u0000vbscript:",
+          "status": "passed",
+          "title": "\u0000vbscript:",
+          "duration": 0.08899999999999864,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isRelative"
+          ],
+          "fullName": "isRelative /",
+          "status": "passed",
+          "title": "/",
+          "duration": 0.24560000000002447,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isRelative"
+          ],
+          "fullName": "isRelative .//",
+          "status": "passed",
+          "title": ".//",
+          "duration": 0.09000000000003183,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isRelative"
+          ],
+          "fullName": "isRelative ../test",
+          "status": "passed",
+          "title": "../test",
+          "duration": 0.08640000000002601,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isRelative"
+          ],
+          "fullName": "isRelative https://",
+          "status": "passed",
+          "title": "https://",
+          "duration": 0.07409999999998718,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL .#hash",
+          "status": "passed",
+          "title": ".#hash",
+          "duration": 0.39109999999999445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL .?foo=123",
+          "status": "passed",
+          "title": ".?foo=123",
+          "duration": 0.16919999999998936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL ./?foo=123#hash",
+          "status": "passed",
+          "title": "./?foo=123#hash",
+          "duration": 0.09410000000002583,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL /test?query=123#hash",
+          "status": "passed",
+          "title": "/test?query=123#hash",
+          "duration": 0.08200000000005048,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL test?query=123#hash",
+          "status": "passed",
+          "title": "test?query=123#hash",
+          "duration": 0.07290000000000418,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL /%c",
+          "status": "passed",
+          "title": "/%c",
+          "duration": 0.06839999999999691,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL /%",
+          "status": "passed",
+          "title": "/%",
+          "duration": 0.07240000000001601,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL //test.com",
+          "status": "passed",
+          "title": "//test.com",
+          "duration": 0.07459999999997535,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL http://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "http://foo.com/test?query=123#hash",
+          "duration": 0.07670000000001664,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL http://localhost:3000",
+          "status": "passed",
+          "title": "http://localhost:3000",
+          "duration": 0.07459999999997535,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL http://my_email%40gmail.com:password@www.my_site.com",
+          "status": "passed",
+          "title": "http://my_email%40gmail.com:password@www.my_site.com",
+          "duration": 0.0725999999999658,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL /test?query=123,123#hash, test",
+          "status": "passed",
+          "title": "/test?query=123,123#hash, test",
+          "duration": 0.07859999999999445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL [object Object]",
+          "status": "passed",
+          "title": "[object Object]",
+          "duration": 0.07689999999996644,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "stringifyParsedURL"
+          ],
+          "fullName": "stringifyParsedURL [object Object]",
+          "status": "passed",
+          "title": "[object Object]",
+          "duration": 0.0835999999999899,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttp"
+          ],
+          "fullName": "withHttp https://example.com",
+          "status": "passed",
+          "title": "https://example.com",
+          "duration": 0.2299000000000433,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttp"
+          ],
+          "fullName": "withHttp ftp://example.com/test?foo",
+          "status": "passed",
+          "title": "ftp://example.com/test?foo",
+          "duration": 0.08980000000002519,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttp"
+          ],
+          "fullName": "withHttp https://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "https://foo.com/test?query=123#hash",
+          "duration": 0.07149999999995771,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttp"
+          ],
+          "fullName": "withHttp file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.07339999999999236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttp"
+          ],
+          "fullName": "withHttp foo.bar.com",
+          "status": "passed",
+          "title": "foo.bar.com",
+          "duration": 0.09829999999999472,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttps"
+          ],
+          "fullName": "withHttps http://example.com",
+          "status": "passed",
+          "title": "http://example.com",
+          "duration": 0.1605000000000132,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttps"
+          ],
+          "fullName": "withHttps ftp://example.com/test?foo",
+          "status": "passed",
+          "title": "ftp://example.com/test?foo",
+          "duration": 0.08250000000003865,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttps"
+          ],
+          "fullName": "withHttps http://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "http://foo.com/test?query=123#hash",
+          "duration": 0.08220000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttps"
+          ],
+          "fullName": "withHttps file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.07650000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withHttps"
+          ],
+          "fullName": "withHttps foo.bar.com",
+          "status": "passed",
+          "title": "foo.bar.com",
+          "duration": 0.11529999999999063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol example.com",
+          "status": "passed",
+          "title": "example.com",
+          "duration": 0.1564000000000192,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol //example.com",
+          "status": "passed",
+          "title": "//example.com",
+          "duration": 0.07830000000001291,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol ://example.com",
+          "status": "passed",
+          "title": "://example.com",
+          "duration": 0.08740000000000236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol http://example.com",
+          "status": "passed",
+          "title": "http://example.com",
+          "duration": 0.07859999999999445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol https://example.com",
+          "status": "passed",
+          "title": "https://example.com",
+          "duration": 0.07859999999999445,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol ftp://example.com/test?foo",
+          "status": "passed",
+          "title": "ftp://example.com/test?foo",
+          "duration": 0.06560000000001764,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol http://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "http://foo.com/test?query=123#hash",
+          "duration": 0.07450000000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.06510000000002947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol tel:1234567890",
+          "status": "passed",
+          "title": "tel:1234567890",
+          "duration": 0.18289999999996098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withProtocol"
+          ],
+          "fullName": "withProtocol tel://+1234567890",
+          "status": "passed",
+          "title": "tel://+1234567890",
+          "duration": 0.07089999999999463,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol http://example.com",
+          "status": "passed",
+          "title": "http://example.com",
+          "duration": 0.18259999999997945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol https://example.com",
+          "status": "passed",
+          "title": "https://example.com",
+          "duration": 0.09269999999997935,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol ftp://example.com/test?foo",
+          "status": "passed",
+          "title": "ftp://example.com/test?foo",
+          "duration": 0.08199999999999363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol http://foo.com/test?query=123#hash",
+          "status": "passed",
+          "title": "http://foo.com/test?query=123#hash",
+          "duration": 0.088799999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol file:///home/user",
+          "status": "passed",
+          "title": "file:///home/user",
+          "duration": 0.06680000000000064,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol tel:1234567890",
+          "status": "passed",
+          "title": "tel:1234567890",
+          "duration": 0.08660000000003265,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol mailto:support@example.com",
+          "status": "passed",
+          "title": "mailto:support@example.com",
+          "duration": 0.08800000000002228,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol skype:1234567890",
+          "status": "passed",
+          "title": "skype:1234567890",
+          "duration": 0.09369999999995571,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutProtocol"
+          ],
+          "fullName": "withoutProtocol callto://+1234567890",
+          "status": "passed",
+          "title": "callto://+1234567890",
+          "duration": 0.07800000000003138,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual /foo == /foo/ ",
+          "status": "passed",
+          "title": "/foo == /foo/ ",
+          "duration": 0.3838000000000079,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual foo == /foo ",
+          "status": "passed",
+          "title": "foo == /foo ",
+          "duration": 0.12599999999997635,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual foo == /foo/ ",
+          "status": "passed",
+          "title": "foo == /foo/ ",
+          "duration": 0.08710000000002083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual /foo%20bar/ == /foo bar ",
+          "status": "passed",
+          "title": "/foo%20bar/ == /foo bar ",
+          "duration": 0.08810000000005402,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual foo == /foo {\"leadingSlash\":true}",
+          "status": "passed",
+          "title": "foo == /foo {\"leadingSlash\":true}",
+          "duration": 0.10069999999996071,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual foo == foo/ {\"trailingSlash\":true}",
+          "status": "passed",
+          "title": "foo == foo/ {\"trailingSlash\":true}",
+          "duration": 0.09450000000003911,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "isEqual"
+          ],
+          "fullName": "isEqual /foo%20bar/ == /foo bar {\"encoding\":true}",
+          "status": "passed",
+          "title": "/foo%20bar/ == /foo bar {\"encoding\":true}",
+          "duration": 0.09759999999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com\" + \"foo\"",
+          "status": "passed",
+          "title": "\"https://example.com\" + \"foo\"",
+          "duration": 0.7150000000000318,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com#bar\" + \"foo\"",
+          "status": "passed",
+          "title": "\"https://example.com#bar\" + \"foo\"",
+          "duration": 0.26530000000002474,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com\" + \"\"",
+          "status": "passed",
+          "title": "\"https://example.com\" + \"\"",
+          "duration": 0.06810000000001537,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com#bar\" + \"0\"",
+          "status": "passed",
+          "title": "\"https://example.com#bar\" + \"0\"",
+          "duration": 0.0725999999999658,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com#bar\" + \"foo bar\"",
+          "status": "passed",
+          "title": "\"https://example.com#bar\" + \"foo bar\"",
+          "duration": 0.06400000000002137,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com#bar\" + \"foo/bar\"",
+          "status": "passed",
+          "title": "\"https://example.com#bar\" + \"foo/bar\"",
+          "duration": 0.0664000000000442,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withFragment"
+          ],
+          "fullName": "withFragment \"https://example.com?foo=bar\" + \"baz\"",
+          "status": "passed",
+          "title": "\"https://example.com?foo=bar\" + \"baz\"",
+          "duration": 0.05489999999997508,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutFragment"
+          ],
+          "fullName": "withoutFragment https://example.com#foo",
+          "status": "passed",
+          "title": "https://example.com#foo",
+          "duration": 0.16599999999999682,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutFragment"
+          ],
+          "fullName": "withoutFragment https://example.com",
+          "status": "passed",
+          "title": "https://example.com",
+          "duration": 0.06880000000001019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutFragment"
+          ],
+          "fullName": "withoutFragment /foo#bar",
+          "status": "passed",
+          "title": "/foo#bar",
+          "duration": 0.06019999999995207,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutFragment"
+          ],
+          "fullName": "withoutFragment /foo/#bar",
+          "status": "passed",
+          "title": "/foo/#bar",
+          "duration": 0.12650000000002137,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutFragment"
+          ],
+          "fullName": "withoutFragment /foo?bar#baz",
+          "status": "passed",
+          "title": "/foo?bar#baz",
+          "duration": 0.08220000000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutHost"
+          ],
+          "fullName": "withoutHost https://example.com",
+          "status": "passed",
+          "title": "https://example.com",
+          "duration": 0.1423000000000343,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutHost"
+          ],
+          "fullName": "withoutHost ?foo=123#hash",
+          "status": "passed",
+          "title": "?foo=123#hash",
+          "duration": 0.06770000000000209,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutHost"
+          ],
+          "fullName": "withoutHost ?",
+          "status": "passed",
+          "title": "?",
+          "duration": 0.09789999999998145,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutHost"
+          ],
+          "fullName": "withoutHost https://example.com/test?foo=123#hash",
+          "status": "passed",
+          "title": "https://example.com/test?foo=123#hash",
+          "duration": 0.06920000000002346,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "withoutHost"
+          ],
+          "fullName": "withoutHost http://localhost:8000/media/search/movie?query=drive",
+          "status": "passed",
+          "title": "http://localhost:8000/media/search/movie?query=drive",
+          "duration": 0.06980000000004338,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "status": "passed",
+      "message": "",
+      "name": "test/utilities.test.ts"
+    }
+  ]
+}
