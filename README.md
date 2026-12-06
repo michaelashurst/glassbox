@@ -17,6 +17,10 @@ You never have to open the code to understand the system, but every claim on the
 
 An idea being explored. How it's built is still open: a crawler that reads the code and its tests, a Claude skill, or both.
 
+Design notes so far:
+
+- [The map as a file](docs/recommendation/map-file.md): its format, evidence links, regeneration on pull requests, map-level diffs and an MCP server for agents.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
