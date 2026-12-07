@@ -1,0 +1,632 @@
+{
+  "testFile": "test/punycode.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/punycode.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "punycode (toASCII)",
+        "aa--: Label with hyphens in 3rd and 4th position"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "a†--"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 4,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "ab--c"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "-x: Label with leading hyphen"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "-†"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "-x.xn--nxa"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "-x.β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x-.xn--nxa: Label with trailing hyphen"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x-.β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x..xn--nxa: Empty labels"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x..β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "xn--nxa.xn--nxa: Valid Punycode"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "xn--nxa.β: Mixed"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "ab--c.xn--nxa"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "ab--c.β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "ශ්‍රී: processing_option is Nontransitional_Processing"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 12,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 5,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "نامه‌ای"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 15,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 7,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x01234567890123456789012345678901234567890123456789012345678901x: Label longer than 63 code points"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x01234567890123456789012345678901234567890123456789012345678901†"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 5,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x01234567890123456789012345678901234567890123456789012345678901x.xn--nxa"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "x01234567890123456789012345678901234567890123456789012345678901x.β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.x: Domain excluding TLD longer than 253 code points"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.xn--nxa"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "punycode (toASCII)",
+        "01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.β"
+      ],
+      "ran": [
+        {
+          "file": "src/punycode.ts",
+          "name": "(anonymous)",
+          "calls": 6,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "c",
+          "calls": 3,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "toASCII",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/punycode.ts",
+          "name": "u",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    }
+  ]
+}

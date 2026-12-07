@@ -1,0 +1,1161 @@
+{
+  "tool": "ts-morph",
+  "files": [
+    {
+      "file": "test/base.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "withBase",
+            "withoutBase"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 2,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "withBase",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/base.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "JSON.stringify(t.base) + \" + \" + JSON.stringify(t.input)",
+          "describe": [
+            "withBase"
+          ],
+          "generated": true,
+          "at": "test/base.test.ts:35"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutBase",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/base.test.ts:41"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "JSON.stringify(t.input) + \"-\" + JSON.stringify(t.base)",
+          "describe": [
+            "withoutBase"
+          ],
+          "generated": true,
+          "at": "test/base.test.ts:73"
+        }
+      ]
+    },
+    {
+      "file": "test/double-slash.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "cleanDoubleSlashes"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "cleanDoubleSlashes",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/double-slash.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "cleanDoubleSlashes"
+          ],
+          "generated": true,
+          "at": "test/double-slash.test.ts:14"
+        },
+        {
+          "fn": "test",
+          "name": "no input",
+          "nameExpression": null,
+          "describe": [
+            "cleanDoubleSlashes"
+          ],
+          "generated": false,
+          "at": "test/double-slash.test.ts:19"
+        }
+      ]
+    },
+    {
+      "file": "test/encoding.test.ts",
+      "imports": [
+        {
+          "specifier": "../src/",
+          "names": [
+            "encode",
+            "encodeHash",
+            "encodeQueryValue",
+            "encodeQueryKey",
+            "encodePath",
+            "encodeParam",
+            "decode",
+            "decodeQueryKey"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 8,
+      "testCallSites": 8,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "encode",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:13"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input",
+          "describe": [
+            "encode"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:58"
+        },
+        {
+          "fn": "describe",
+          "name": "encodeHash",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:64"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "encodeHash"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:78"
+        },
+        {
+          "fn": "describe",
+          "name": "encodeQueryValue",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:84"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "encodeQueryValue"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:103"
+        },
+        {
+          "fn": "describe",
+          "name": "encodeQueryKey",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:109"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "encodeQueryKey"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:118"
+        },
+        {
+          "fn": "describe",
+          "name": "encodePath",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:124"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input",
+          "describe": [
+            "encodePath"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:139"
+        },
+        {
+          "fn": "describe",
+          "name": "encodeParam",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:145"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "encodeParam"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:160"
+        },
+        {
+          "fn": "describe",
+          "name": "decode",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:166"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "decode"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:188"
+        },
+        {
+          "fn": "describe",
+          "name": "decodeQueryKey",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/encoding.test.ts:194"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "decodeQueryKey"
+          ],
+          "generated": true,
+          "at": "test/encoding.test.ts:205"
+        }
+      ]
+    },
+    {
+      "file": "test/is-same.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "isSamePath"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "isSamePath",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/is-same.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "u1 + \" == \" + u2",
+          "describe": [
+            "isSamePath"
+          ],
+          "generated": true,
+          "at": "test/is-same.test.ts:15"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "u1 + \" != \" + u2",
+          "describe": [
+            "isSamePath"
+          ],
+          "generated": true,
+          "at": "test/is-same.test.ts:21"
+        }
+      ]
+    },
+    {
+      "file": "test/join.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "joinURL",
+            "joinRelativeURL"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 2,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "joinURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/join.test.ts:29"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`joinURL(${t.input.map((i) => JSON.stringify(i)).join(\", \")}) === ${JSON.stringify(t.out)}`",
+          "describe": [
+            "joinURL"
+          ],
+          "generated": true,
+          "at": "test/join.test.ts:31"
+        },
+        {
+          "fn": "describe",
+          "name": "joinRelativeURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/join.test.ts:37"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`joinRelativeURL(${t.input.map((i) => JSON.stringify(i)).join(\", \")}) === ${JSON.stringify(t.out)}`",
+          "describe": [
+            "joinRelativeURL"
+          ],
+          "generated": true,
+          "at": "test/join.test.ts:60"
+        }
+      ]
+    },
+    {
+      "file": "test/normalize.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "normalizeURL",
+            "withoutTrailingSlash"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "normalizeURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/normalize.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "normalizeURL"
+          ],
+          "generated": true,
+          "at": "test/normalize.test.ts:87"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "normalizeURL"
+          ],
+          "generated": true,
+          "at": "test/normalize.test.ts:93"
+        }
+      ]
+    },
+    {
+      "file": "test/parse.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "parseURL",
+            "parseHost",
+            "parseFilename"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 3,
+      "testCallSites": 4,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "parseURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/parse.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "parseURL"
+          ],
+          "generated": true,
+          "at": "test/parse.test.ts:180"
+        },
+        {
+          "fn": "describe",
+          "name": "parseHost",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/parse.test.ts:186"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input",
+          "describe": [
+            "parseHost"
+          ],
+          "generated": true,
+          "at": "test/parse.test.ts:193"
+        },
+        {
+          "fn": "describe",
+          "name": "parseFilename",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/parse.test.ts:199"
+        },
+        {
+          "fn": "test",
+          "name": "works",
+          "nameExpression": null,
+          "describe": [
+            "parseFilename"
+          ],
+          "generated": false,
+          "at": "test/parse.test.ts:285"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "parseFilename"
+          ],
+          "generated": true,
+          "at": "test/parse.test.ts:290"
+        }
+      ]
+    },
+    {
+      "file": "test/punycode.test.ts",
+      "imports": [
+        {
+          "specifier": "../src/punycode",
+          "names": [
+            "toASCII"
+          ],
+          "default": null
+        },
+        {
+          "specifier": "./fixture/toascii.json",
+          "names": [],
+          "default": "toAsciiTests"
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 1,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "punycode (toASCII)",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/punycode.test.ts:7"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input + (t.comment ? \": \" + t.comment : \"\")",
+          "describe": [
+            "punycode (toASCII)"
+          ],
+          "generated": true,
+          "at": "test/punycode.test.ts:13"
+        }
+      ]
+    },
+    {
+      "file": "test/query.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "filterQuery",
+            "getQuery",
+            "withQuery"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 3,
+      "testCallSites": 3,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "withQuery",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/query.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString() + \" with \" + JSON.stringify(t.query)",
+          "describe": [
+            "withQuery"
+          ],
+          "generated": true,
+          "at": "test/query.test.ts:69"
+        },
+        {
+          "fn": "describe",
+          "name": "filterQuery",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/query.test.ts:75"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString() + ' filter \"bar\"'",
+          "describe": [
+            "filterQuery"
+          ],
+          "generated": true,
+          "at": "test/query.test.ts:84"
+        },
+        {
+          "fn": "describe",
+          "name": "getQuery",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/query.test.ts:90"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t",
+          "describe": [
+            "getQuery"
+          ],
+          "generated": true,
+          "at": "test/query.test.ts:107"
+        }
+      ]
+    },
+    {
+      "file": "test/resolve.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "resolveURL"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 4,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "resolveURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/resolve.test.ts:4"
+        },
+        {
+          "fn": "test.each",
+          "name": "$input -> $out",
+          "nameExpression": null,
+          "describe": [
+            "resolveURL"
+          ],
+          "generated": true,
+          "at": "test/resolve.test.ts:5"
+        },
+        {
+          "fn": "test",
+          "name": "invalid URL (null)",
+          "nameExpression": null,
+          "describe": [
+            "resolveURL"
+          ],
+          "generated": false,
+          "at": "test/resolve.test.ts:19"
+        },
+        {
+          "fn": "test",
+          "name": "invalid URL (array)",
+          "nameExpression": null,
+          "describe": [
+            "resolveURL"
+          ],
+          "generated": false,
+          "at": "test/resolve.test.ts:25"
+        },
+        {
+          "fn": "test",
+          "name": "no arguments",
+          "nameExpression": null,
+          "describe": [
+            "resolveURL"
+          ],
+          "generated": false,
+          "at": "test/resolve.test.ts:31"
+        }
+      ]
+    },
+    {
+      "file": "test/trailing-slash.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "withTrailingSlash",
+            "withoutTrailingSlash"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 4,
+      "testCallSites": 8,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "withTrailingSlash, queryParams: false",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "generated": true,
+          "at": "test/trailing-slash.test.ts:16"
+        },
+        {
+          "fn": "test",
+          "name": "falsy value",
+          "nameExpression": null,
+          "describe": [
+            "withTrailingSlash, queryParams: false"
+          ],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:21"
+        },
+        {
+          "fn": "describe",
+          "name": "withTrailingSlash, queryParams: true",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:26"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "generated": true,
+          "at": "test/trailing-slash.test.ts:40"
+        },
+        {
+          "fn": "test",
+          "name": "falsy value",
+          "nameExpression": null,
+          "describe": [
+            "withTrailingSlash, queryParams: true"
+          ],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:45"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutTrailingSlash, queryParams: false",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:50"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "generated": true,
+          "at": "test/trailing-slash.test.ts:65"
+        },
+        {
+          "fn": "test",
+          "name": "falsy value",
+          "nameExpression": null,
+          "describe": [
+            "withoutTrailingSlash, queryParams: false"
+          ],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:70"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutTrailingSlash, queryParams: true",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:75"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "input",
+          "describe": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "generated": true,
+          "at": "test/trailing-slash.test.ts:95"
+        },
+        {
+          "fn": "test",
+          "name": "falsy value",
+          "nameExpression": null,
+          "describe": [
+            "withoutTrailingSlash, queryParams: true"
+          ],
+          "generated": false,
+          "at": "test/trailing-slash.test.ts:100"
+        }
+      ]
+    },
+    {
+      "file": "test/types.test-d.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "getQuery",
+            "parseQuery"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 1,
+      "testCallSites": 2,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "query",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/types.test-d.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": "getQuery generic type support",
+          "nameExpression": null,
+          "describe": [
+            "query"
+          ],
+          "generated": false,
+          "at": "test/types.test-d.ts:5"
+        },
+        {
+          "fn": "test",
+          "name": "parseQuery generic type support",
+          "nameExpression": null,
+          "describe": [
+            "query"
+          ],
+          "generated": false,
+          "at": "test/types.test-d.ts:10"
+        }
+      ]
+    },
+    {
+      "file": "test/url.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "$URL"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 2,
+      "testCallSites": 4,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "$URL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/url.test.ts:4"
+        },
+        {
+          "fn": "test",
+          "name": "getters",
+          "nameExpression": null,
+          "describe": [
+            "$URL"
+          ],
+          "generated": false,
+          "at": "test/url.test.ts:5"
+        },
+        {
+          "fn": "test",
+          "name": "append",
+          "nameExpression": null,
+          "describe": [
+            "$URL"
+          ],
+          "generated": false,
+          "at": "test/url.test.ts:36"
+        },
+        {
+          "fn": "test",
+          "name": "throws error if appending with another url with protocol",
+          "nameExpression": null,
+          "describe": [
+            "$URL"
+          ],
+          "generated": false,
+          "at": "test/url.test.ts:49"
+        },
+        {
+          "fn": "describe",
+          "name": "constructor errors",
+          "nameExpression": null,
+          "describe": [
+            "$URL"
+          ],
+          "generated": false,
+          "at": "test/url.test.ts:54"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input + \" throw\"",
+          "describe": [
+            "$URL",
+            "constructor errors"
+          ],
+          "generated": true,
+          "at": "test/url.test.ts:71"
+        }
+      ]
+    },
+    {
+      "file": "test/utilities.test.ts",
+      "imports": [
+        {
+          "specifier": "../src",
+          "names": [
+            "hasProtocol",
+            "isEqual",
+            "isRelative",
+            "parsePath",
+            "stringifyParsedURL",
+            "withHttp",
+            "withHttps",
+            "withoutProtocol",
+            "withProtocol",
+            "isScriptProtocol",
+            "withFragment",
+            "withoutFragment",
+            "withoutHost"
+          ],
+          "default": null
+        }
+      ],
+      "suites": 12,
+      "testCallSites": 12,
+      "calls": [
+        {
+          "fn": "describe",
+          "name": "hasProtocol",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:18"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "hasProtocol"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:51"
+        },
+        {
+          "fn": "describe",
+          "name": "isScriptProtocol",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:63"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "isScriptProtocol"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:73"
+        },
+        {
+          "fn": "describe",
+          "name": "isRelative",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:79"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "isRelative"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:88"
+        },
+        {
+          "fn": "describe",
+          "name": "stringifyParsedURL",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:94"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "stringifyParsedURL"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:128"
+        },
+        {
+          "fn": "describe",
+          "name": "withHttp",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:138"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "withHttp"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:151"
+        },
+        {
+          "fn": "describe",
+          "name": "withHttps",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:157"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "withHttps"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:173"
+        },
+        {
+          "fn": "describe",
+          "name": "withProtocol",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:179"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "withProtocol"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:230"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutProtocol",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:236"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "t.input.toString()",
+          "describe": [
+            "withoutProtocol"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:253"
+        },
+        {
+          "fn": "describe",
+          "name": "isEqual",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:259"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`${t.input[0]} == ${t.input[1]} ${\n      t.input[2] ? JSON.stringify(t.input[2]) : \"\"\n    }`",
+          "describe": [
+            "isEqual"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:271"
+        },
+        {
+          "fn": "describe",
+          "name": "withFragment",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:279"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`${JSON.stringify(t.input)} + ${JSON.stringify(t.fragment)}`",
+          "describe": [
+            "withFragment"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:315"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutFragment",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:321"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`${t.input}`",
+          "describe": [
+            "withoutFragment"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:346"
+        },
+        {
+          "fn": "describe",
+          "name": "withoutHost",
+          "nameExpression": null,
+          "describe": [],
+          "generated": false,
+          "at": "test/utilities.test.ts:352"
+        },
+        {
+          "fn": "test",
+          "name": null,
+          "nameExpression": "`${t.input}`",
+          "describe": [
+            "withoutHost"
+          ],
+          "generated": true,
+          "at": "test/utilities.test.ts:377"
+        }
+      ]
+    }
+  ]
+}

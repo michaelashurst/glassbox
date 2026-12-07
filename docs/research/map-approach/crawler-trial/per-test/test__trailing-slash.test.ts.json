@@ -1,0 +1,1124 @@
+{
+  "testFile": "test/trailing-slash.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        ""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "bar"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "bar#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "bar/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "foo?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "foo/?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "foo/?123#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: false",
+        "falsy value"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        ""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "bar"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "bar/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "foo?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "foo/?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "foo?123#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "/#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "#"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withTrailingSlash, queryParams: true",
+        "falsy value"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        ""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "bar"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "bar#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "bar/#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "foo?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "foo/?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "foo/?123#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "foo/?k=v"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "foo/?k=/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: false",
+        "falsy value"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        ""
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "bar"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "bar/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "bar#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "bar/#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 7
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo/?123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo/?123#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo/?k=123"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo?k=/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo/?k=/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "foo/?k=/&x=y#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "/a/#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 5
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "/#abc"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "withoutTrailingSlash, queryParams: true",
+        "falsy value"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 6
+        }
+      ]
+    }
+  ]
+}

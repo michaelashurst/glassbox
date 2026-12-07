@@ -1,0 +1,2264 @@
+{
+  "testFile": "test/parse.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts",
+    "file:///<repo>/src/parse.ts",
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "parseURL",
+        "//test"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "https://test.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "http://test.com?foo=bar"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "/test"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "file:///home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "file:///C:/home/user"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "https://test.com/t:est"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "https://host.name\\@foo.bar/meme3.php?url=http://0.0.0.0/2.svg"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "javascript:alert('hello')"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "\u0000javascrIpt:alert('hello')"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "https://domain.test:3000#owo"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "Https://domain.test:3000#owo"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "data:image/png;base64,aaa//bbbbbb/ccc"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "blob:https://video_url"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "\u0000https://invalid.com"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseURL",
+        "\u0000javascript:alert('hello')"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseHost",
+        "localhost:3000"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseHost",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseHost",
+        "google.com"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseHost",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "works"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/filename.ext,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/.hidden-file,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/dir/,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        ".,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        ",false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext?query=true,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext#hash,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext?query=true#hash,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext/?query=true#hash,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/?query=true#hash,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/#hash,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "ftp://example.com/path/to/filename.ext,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "file:///path/to/filename.ext,false"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/filename.ext,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/.hidden-file,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/dir/,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        ".,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        ",true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext?query=true,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext#hash,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext?query=true#hash,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/filename.ext/?query=true#hash,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/?query=true#hash,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com/path/to/dir/#hash,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "http://example.com,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "ftp://example.com/path/to/filename.ext,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "file:///path/to/filename.ext,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/filename.ext/,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/dir/../filename.ext,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    },
+    {
+      "name": [
+        "parseFilename",
+        "/path/to/dir/../filename.ext/,true"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseFilename",
+          "calls": 1,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 1,
+          "blocksNotRun": 3
+        }
+      ]
+    }
+  ]
+}
