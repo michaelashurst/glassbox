@@ -23,3 +23,5 @@ To run it, from the top of this repository:
 4. To check an answer again later, run `pnpm run trial:claude:check docs/research/map-approach/claude-trial/output.raw.md`.
 
 The key is only read from the environment. It is never written to any of these files.
+
+`pnpm test` runs the citation checker's own tests (`tools/claude-trial/check.test.mjs`) against the committed crawler output. They need neither the ufo clone nor a key.

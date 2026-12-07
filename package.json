@@ -6,6 +6,7 @@
   "type": "module",
   "packageManager": "pnpm@10.33.2",
   "scripts": {
+    "test": "vitest run --dir tools",
     "trial:static": "node tools/crawler-trial/static.mjs .trial/ufo docs/research/map-approach/crawler-trial",
     "trial:coverage": "vitest run --config tools/crawler-trial/vitest.coverage.config.mjs",
     "trial:per-test": "vitest run --config tools/crawler-trial/vitest.per-test.config.mjs",
