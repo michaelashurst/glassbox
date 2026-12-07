@@ -204,3 +204,60 @@ Missed or misleading:
 | 6. Facts are repeatable | Byte-identical output across two full runs. Line endings are normalised so a Windows and a Linux checkout give the same text. | Timings vary (4.0 to 9.4 s), so they are kept out of the hashed files. |
 
 **What this section settles:** a crawler can reliably supply the structure (files, imports, exports and where they are declared), the declared inputs and outputs of the public API, a call graph that missed nothing that ran on this repo, the full list of tests with results, and, for every test, the named functions it ran. It can't supply runtime-only input rules, errors thrown deeper in the call chain, which of the code a test ran it actually checks, or stable names for generated tests. Those either need Claude's reading of the code and tests, or a different citation (a case index). The Claude trial should start from `test-links.json`, `boundary.json` and `call-graph.json`.
+
+## 3. What Claude adds
+
+This section is a trial of the part a crawler can't do. Claude gets the crawler's saved output plus ufo's own source and test files. It groups the code into named components and writes plain-words behaviours, and links each behaviour to the tests that check it. The trial is judged mainly on checks 1, 2 and 5. Its answer is checked by machine and then by hand. Its tokens, cost and time are recorded for the recommendation.
+
+> **Status: method and harness ready, not run yet.** The trial needs ufo cloned at `f06c800` into `.trial/ufo`, plus an Anthropic API key to make a measured run. Neither was available where this was written. Everything below "Results" is filled in from the first run. Until then there is no output to report, and none has been made up.
+
+### The trial
+
+| | |
+|---|---|
+| Repository | [unjs/ufo](https://github.com/unjs/ufo) at `f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6`, the same commit as section 2 |
+| Model | `claude-opus-5-5` (Claude Opus 5.5) by default. The model that actually answered is recorded from the API response in `run.json`. |
+| Input | The crawler facts: source files, the 60 public exports with where each is declared, the 133 call edges between ufo's own declarations, and all 489 tests with their result and the declarations each ran. Then the 7 source files and the 14 test files, in full. |
+| Prompt | Template in [`tools/claude-trial/prompt.md`](../../tools/claude-trial/prompt.md). The exact prompt sent is saved as `prompt.md` beside the output. |
+| Output | One JSON object: components (name, purpose, files, symbols), each with behaviours (text, status, tests or code cited), plus unassigned files, unlinked tests and gaps |
+| One call | A single Messages API request, no tools and no follow-up turns, so the tokens, cost and time are those of one map |
+| Run it | `pnpm run trial:claude`. See [`docs/research/map-approach/claude-trial/`](../research/map-approach/claude-trial/) for the steps and the files it saves. |
+
+**How each claim cites its evidence.** The prompt lets Claude cite only names that appear in the crawler facts:
+
+- A component cites its files and `file#symbol`s.
+- A behaviour cites tests by test file and full name (`describe › … › test`), as the reporter gave them. It may also cite a whole `describe` group, because 433 of ufo's 489 tests are generated from tables of cases.
+- An unverified behaviour cites the `file#symbol` it was read from.
+- A claim Claude can't cite goes under `gaps` as an open question, not on the map.
+
+Claude is told to cite a test only when the test's code checks the behaviour (an `expect` on that outcome), not just because the test ran the code. Section 2 left exactly this judgement open.
+
+### How the answer is checked
+
+**By machine** ([`tools/claude-trial/check.mjs`](../../tools/claude-trial/check.mjs), saved as `citation-check.json`). It looks up every cited file, symbol and test in the crawler output, which covers check 3. It also reports:
+
+- citations that name something that doesn't exist;
+- behaviours whose status doesn't match their cited tests' results (check 2);
+- files in two components, or in none and not listed as unassigned (check 4);
+- how many tests are neither linked nor listed as unlinked (check 4).
+
+A failed citation is an invented claim, whatever the wording says.
+
+**By hand**, against ufo's code and tests:
+
+| Verdict | A component is… | A behaviour is… |
+|---|---|---|
+| right | a capability a reader would recognise, whose files and symbols belong together | true of the code, worded in plain words, and its cited tests do check it |
+| wrong | real, but split or merged badly, or with files that belong elsewhere | true of the code but cites tests that don't check it, has the wrong status, or isn't in plain words |
+| invented | not there in the code | not true of the code, or cites something that doesn't exist |
+
+Each behaviour is also marked on its citations: all of its cited tests check it, some do, or none do. The hand check counts these, and lists each wrong or invented item with the reason.
+
+### Results
+
+*Filled in from the first run:*
+
+- **Run:** model, input tokens, output tokens, cost (and the prices used), wall-clock time, stop reason. From `run.json`.
+- **Machine check:** components, behaviours, citations that don't resolve, status mismatches, files and tests left out. From `citation-check.json`.
+- **Hand check:** components and behaviours that were right, wrong or invented, with examples quoted from `output.raw.md`.
+- **Against checks 1, 2 and 5:** what Claude added that the crawler couldn't, and where it went wrong.

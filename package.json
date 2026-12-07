@@ -10,7 +10,9 @@
     "trial:coverage": "vitest run --config tools/crawler-trial/vitest.coverage.config.mjs",
     "trial:per-test": "vitest run --config tools/crawler-trial/vitest.per-test.config.mjs",
     "trial:report": "node tools/crawler-trial/report.mjs .trial/ufo docs/research/map-approach/crawler-trial",
-    "trial": "node tools/crawler-trial/run.mjs"
+    "trial": "node tools/crawler-trial/run.mjs",
+    "trial:claude": "node tools/claude-trial/run.mjs",
+    "trial:claude:check": "node tools/claude-trial/check.mjs docs/research/map-approach/crawler-trial"
   },
   "dependencies": {
     "@vitest/coverage-v8": "^5.1.2",
