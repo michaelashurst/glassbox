@@ -204,3 +204,124 @@ Missed or misleading:
 | 6. Facts are repeatable | Byte-identical output across two full runs. Line endings are normalised so a Windows and a Linux checkout give the same text. | Timings vary (4.0 to 9.4 s), so they are kept out of the hashed files. |
 
 **What this section settles:** a crawler can reliably supply the structure (files, imports, exports and where they are declared), the declared inputs and outputs of the public API, a call graph that missed nothing that ran on this repo, the full list of tests with results, and, for every test, the named functions it ran. It can't supply runtime-only input rules, errors thrown deeper in the call chain, which of the code a test ran it actually checks, or stable names for generated tests. Those either need Claude's reading of the code and tests, or a different citation (a case index). The Claude trial should start from `test-links.json`, `boundary.json` and `call-graph.json`.
+
+## 3. What Claude adds
+
+This section is a trial of the part a crawler can't do. Claude gets the crawler's saved output plus ufo's own source and test files. It groups the code into named components and writes plain-words behaviours, and links each behaviour to the tests that check it. The trial is judged mainly on checks 1, 2 and 5. Its answer is checked by machine and then by hand. Its tokens, cost and time are recorded for the recommendation.
+
+> **Status: run once, on 8 Dec 2026, with Claude Opus 5.5 (`claude-opus-5-5`).** The prompt, the raw answer, the run record and the machine check are saved in [`docs/research/map-approach/claude-trial/`](../research/map-approach/claude-trial/), so the decision can reuse them without running again.
+
+### The trial
+
+| | |
+|---|---|
+| Repository | [unjs/ufo](https://github.com/unjs/ufo) at `f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6`, the same commit as section 2 |
+| Model | `claude-opus-5-5` (Claude Opus 5.5) by default. The model that actually answered is recorded from Claude Code's `modelUsage` in `run.json`. |
+| Input | The crawler facts: source files, the 60 public exports with where each is declared, the 133 call edges between ufo's own declarations, and all 489 tests with their result and the declarations each ran. Then the 7 source files and the 14 test files, in full. |
+| Prompt | Template in [`tools/claude-trial/prompt.md`](../../tools/claude-trial/prompt.md). The exact prompt sent is saved as `prompt.md` beside the output. |
+| Output | One JSON object: components (name, purpose, files, symbols), each with behaviours (text, status, tests or code cited), plus unassigned files, unlinked tests and gaps |
+| One call | One `claude -p --output-format json` run through the signed-in Claude Code: one turn, its tools off, its system prompt replaced by one line, from an empty folder. So the tokens (`usage`), cost (`total_cost_usd`) and time (`duration_ms`) are those of one map. |
+| Run it | `pnpm run trial:claude`. See [`docs/research/map-approach/claude-trial/`](../research/map-approach/claude-trial/) for the steps and the files it saves. |
+
+**How each claim cites its evidence.** The prompt lets Claude cite only names that appear in the crawler facts:
+
+- A component cites its files and `file#symbol`s.
+- A behaviour cites tests by test file and full name (`describe › … › test`), as the reporter gave them. It may also cite a whole `describe` group, because 433 of ufo's 489 tests are generated from tables of cases.
+- An unverified behaviour cites the `file#symbol` it was read from.
+- A claim Claude can't cite goes under `gaps` as an open question, not on the map.
+
+Claude is told to cite a test only when the test's code checks the behaviour (an `expect` on that outcome), not just because the test ran the code. Section 2 left exactly this judgement open.
+
+### How the answer is checked
+
+**By machine** ([`tools/claude-trial/check.mjs`](../../tools/claude-trial/check.mjs), saved as `citation-check.json`). It looks up every cited file, symbol and test in the crawler output, which covers check 3. It also reports:
+
+- citations that name something that doesn't exist;
+- behaviours whose status doesn't match their cited tests' results (check 2);
+- files in two components, or in none and not listed as unassigned (check 4);
+- how many tests are neither linked nor listed as unlinked (check 4).
+
+A failed citation is an invented claim, whatever the wording says.
+
+**By hand**, against ufo's code and tests:
+
+| Verdict | A component is… | A behaviour is… |
+|---|---|---|
+| right | a capability a reader would recognise, whose files and symbols belong together | true of the code, worded in plain words, and its cited tests do check it |
+| wrong | real, but split or merged badly, or with files that belong elsewhere | true of the code but cites tests that don't check it, has the wrong status, or isn't in plain words |
+| invented | not there in the code | not true of the code, or cites something that doesn't exist |
+
+Each behaviour is also marked on its citations: all of its cited tests check it, some do, or none do. The hand check counts these, and lists each wrong or invented item with the reason.
+
+### Results
+
+#### The run
+
+From [`run.json`](../research/map-approach/claude-trial/run.json) and [`response.json`](../research/map-approach/claude-trial/response.json):
+
+| | |
+|---|---|
+| Model | `claude-opus-5-5` (Claude Opus 5.5), the only model in Claude Code's `modelUsage` |
+| How | `claude -p --output-format json --model claude-opus-5-5 --max-budget-usd 5 --tools "" --system-prompt <one line>`, prompt on stdin, 1 turn, stop reason `end_turn` |
+| Prompt | 194,374 characters ([`prompt.md`](../research/map-approach/claude-trial/prompt.md), sha `5f137275d5287f28`) |
+| Input tokens | 95,480: 2 uncached plus 95,478 written to the prompt cache (1-hour cache), none read from it |
+| Output tokens | 15,000, of which 5,240 were thinking |
+| Cost | $1.06 (`total_cost_usd` 1.0638, at list prices). On a subscription this is what the call would cost through the API, not a charge. |
+| Time | 114.0 s (`duration_ms` 113,990; the harness's own wall clock was 115.0 s) |
+
+The answer was the JSON asked for and nothing else ([`output.raw.md`](../research/map-approach/claude-trial/output.raw.md), parsed as [`output.json`](../research/map-approach/claude-trial/output.json)).
+
+Almost all of the cost is the input written to the cache: 95k tokens of source, tests and crawler facts for a 1,466-line library. A second run within the hour would read that prompt from the cache instead.
+
+#### Machine check
+
+From [`citation-check.json`](../research/map-approach/claude-trial/citation-check.json):
+
+| | |
+|---|---|
+| Components | 5 |
+| Behaviours | 61 (55 verified, 6 unverified, 0 failing) |
+| Citations that don't resolve | 0 |
+| Status that doesn't match the cited tests' results | 0 |
+| Files in two components | 0 |
+| Files left out without saying so | 0 (`src/index.ts` is listed as unassigned: "only re-exports the other modules") |
+| Tests neither linked nor listed as unlinked | 0 of 489 |
+| Gaps | 6 |
+
+Every file, symbol and test Claude cited exists in the crawler output, so by the rule above nothing was invented. 489 of 489 tests are linked to a behaviour, mostly through `group` citations: Claude made 39 citations of a whole `describe` group and 47 of a single test.
+
+#### Hand check
+
+I read every component and behaviour against ufo's source (all 7 files) and checked the cited tests in `parse.test.ts`, `query.test.ts`, `url.test.ts`, `normalize.test.ts`, `join.test.ts` and `utilities.test.ts` case by case. For groups in `encoding.test.ts`, `base.test.ts`, `trailing-slash.test.ts`, `double-slash.test.ts`, `resolve.test.ts`, `is-same.test.ts` and `punycode.test.ts`, I checked the claim against the code and the group's test names, not each case's expected value.
+
+| | Right | Wrong | Invented |
+|---|---|---|---|
+| Components (5) | 4 | 1 | 0 |
+| Behaviours (61) | 59 | 2 | 0 |
+
+**Components.** "Text encoding and decoding" (`encoding.ts` plus `punycode.ts`), "URL parsing", "Query strings" and "URL object (deprecated)" are capabilities a reader would recognise. **Wrong:** "URL manipulation helpers" is all of `utils.ts`: 31 symbols and 26 behaviours covering protocol checks, slashes, base paths, query editing, joining, resolving, normalising, comparison and fragments. That is one file, not one capability. Claude grouped by file almost everywhere; the one merge it made (`punycode.ts` into encoding) is the only grouping that goes beyond the file list. `withQuery`, `getQuery` and `filterQuery` arguably belong with "Query strings".
+
+**Wrong behaviours:**
+
+- "File URLs have no host, and a Windows drive letter starts the path." Only `file:///…` has no host. `parseURL("file://server/share")` keeps `server` as the host. The cited tests both use `file:///`, so the claim is wider than the code and its evidence.
+- "Joins URL segments and resolves '..' steps; when the steps go above the start it keeps '../' …" Not as stated. `joinRelativeURL("/a", "../../d")` gives `/d` and `("/a/b", "../../../d")` gives `/d`. Only `("/a", "../../../d")` gives `../d`. The code counts depth in a way that drops one level, and the sentence describes a rule the code doesn't follow. The "never climbs above a protocol and host" half is right.
+
+**Right, but the citations only partly check the claim** (all of the cited tests pass, and some do check it):
+
+- "Splits a URL into protocol, credentials, host, path, query and fragment" cites the `parseURL` group. No case there has credentials; every expected `auth` is `""`.
+- "Splits credentials into a decoded user name and password" cites `$URL › getters`, which checks `john` and `doe` but nothing that needs decoding.
+- "If text contains a malformed escape, decoding returns it unchanged" cites `normalizeURL › /%c` and `/%`. These check it only through `normalizeURL` (`/%c` comes back as `/%25c`), not on `decode` itself.
+
+All the other verified behaviours cite tests whose `expect`s check the outcome described. There are some good catches. It cites `withQuery › /?foo=1 with {}` for "keys with an undefined value are left out": the test's name hides `{ foo: undefined }`, because `JSON.stringify` drops it, and Claude read the test code rather than the name. For "an empty fragment leaves the URL unchanged" it followed the code and the test, not `withFragment`'s own doc comment, which says the opposite. It also found the `withoutBase("/legacy//evil.com")` cases and described the security reason for them.
+
+**Plain words.** The 61 behaviours name no function or type. A few use terms a non-author may not know ("percent-encoded", "prototype pollution", "'xn--' form").
+
+**Unverified and gaps.** The 6 unverified behaviours (decoding query values, a default protocol, dropping `__proto__`/`constructor` keys, leading slashes, empty URLs, the `createURL` shortcut) really have no test that checks them directly. Each cites the code it was read from. The 6 gaps are real open questions, not claims made anyway. For example, `test/types.test-d.ts` doesn't appear among the tests that ran, and the prototype-pollution guard has no test.
+
+#### Against checks 1, 2 and 5
+
+- **Check 1 (what it does, in plain words): met, with the grouping caveat.** Claude added what section 2 said a crawler can't: 61 plain sentences, including runtime rules no type shows (query values that are lists repeat the key, `null` gives a bare key, a base path doesn't match `/admin-dashboard`). The component layer is weak. Four of five components are just files, and the fifth is a grab-bag.
+- **Check 2 (verified vs not): met.** The statuses match the test results, and the 6 unverified behaviours are honestly marked. Claude judged which tests *check* a behaviour, not which ran it, which section 2 left open. It got that right except in the three partial cases above.
+- **Check 5 (cost): about $1.06 and 2 minutes for a 1,466-line library**, with 95k input tokens. Input grows with the source and tests, so a repository 10 times the size would not fit one call this way. It would need the crawler facts plus a selection of files per component.
+
+**What this suggests for the decision:** Claude's sentences and test links were accurate enough to put on a map once every citation is machine-checked: 0 invented, 2 of 61 wrong. Grouping into components was the weakest part, and it may need structure from the crawler (the call graph, or how exports cluster) rather than Claude's reading alone.
