@@ -22,6 +22,9 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 | `crawler` | glassbox's version and the TypeScript compiler version it read the code with. |
 | `modules` | Every non-test source file, sorted by path: its `lines`, `imports` and `exports`. |
 | `diagnostics` | Type errors in those files: `file`, `line`, `code`, `message`. |
+| `declarations` | Every module-level function, const holding a function, and member of a module-level class, sorted by `key`. |
+| `calls` | The call graph: every call, `new`, getter read and function reference in those files, with loose edges marked. |
+| `boundary` | The public API: the `entries` and every export of them, with signatures, docs and `throw`s. |
 
 **Not listed as modules:** tests (files under `test/`, `tests/`, `__tests__/`, `__mocks__/`, `spec/`, and `*.test.*`, `*.spec.*`, `*.bench.*`, `*.test-d.*`), JSON files, and `.d.ts` files the tsconfig doesn't list itself.
 
@@ -29,11 +32,25 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 
 **Each export**, sorted by name: its `kind` (function, class, interface, type, enum, variable, namespace, other), whether it is `typeOnly`, and the `file` and `line` that declare it, followed through `export { … } from` and `export *` to the end. `reExported` is true when that file is another one; `external` when the declaration is in a package.
 
+**Each declaration**: its `key` (`src/a.ts#name`, `src/a.ts#Class.member`, `src/a.ts#Class.constructor`, and `src/a.ts#Class.name(set)` for a setter), its `kind` (function, variable, constructor, method, getter, setter), whether it is `exported`, and its `file`, `line` and `endLine`. Nested functions and anonymous callbacks are not declarations of their own: their calls count as their owner's. An overloaded function is one declaration, at its implementation.
+
+**Each call** (edge): `from`, the declaration it sits in (or `file#<module>` for top-level code); `to`; its `kind`: `call`, `new`, `getter` (reading a property that is a getter) or `reference` (a function passed or stored as a value); and the `file` and `line` of the call site, which for `a.b()` is the line of `b`, so each call in a multi-line chain has its own line. `to` is a declaration's key, or a class's key for `new` on a class with no constructor; `lib:Name` for the standard library or a package (`lib:Array.filter`); or `unresolved:<the callee's text>`. An edge is `loose` when the crawler can't say what runs: it is unresolved, or its target is in the repo but is not a declaration, such as a callback parameter (`src/a.ts#fn<Parameter:12>`) or a const holding a library function (`const floor = Math.floor`). Loose edges are kept, not dropped.
+
+**The boundary**: `entries` are the modules package.json names (`exports`, `main`, `module`, `types`, `bin`), with a `dist/`, `lib/`, `build/` or `out/` path read as `src/` and the extension as `.ts`; without any, the first of `src/index.ts`, `index.ts`, `lib/index.ts`, `src/main.ts`, `mod.ts`. **Each export** of them, sorted by entry and name, has its `kind`, the `file` and `line` that declare it (the implementation, for an overloaded function), its doc comment's first paragraph as `summary` and its `tags` (`name` and `text`), the `throws` written in its own body (`what` and `line`; throws in callees are not followed), and `schemaImports`: imports of runtime-schema libraries (zod, valibot, yup, joi, superstruct, typebox, arktype, io-ts, runtypes, effect's Schema) in its file. By kind:
+
+- a function, or a const holding one: `signatures`, one per overload (or the one), each with `typeParameters`, `params` (`name`, `declared` type as written, resolved `type`, `optional`, `rest`, `default`), `returns` (`declared`, `type`), and `deprecated` when that overload's own docs say so. An overloaded function also has its `implementation` signature, which holds the defaults.
+- a class: `extends`, `implements`, `constructors` and `members` (`name`, `kind`, `type`, `optional`).
+- an interface: `extends` and `members`.
+- a type alias: `written`, as written.
+- anything else: its `type`.
+
+An export declared in a package has only its name, kind and `file: null`.
+
 Paths are relative to the repo with `/`. Lines start at 1. The same commit gives the same file, byte for byte.
 
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`](../../docs/research/map-approach/crawler-trial/modules.json); it runs only when ufo is cloned in `.trial/ufo`:
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports); it runs only when ufo is cloned in `.trial/ufo`:
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo
