@@ -1,0 +1,192 @@
+// `glassbox crawl <repo>`: reads a TypeScript repo and writes its facts to .glassbox/facts.json.
+// Facts only, no names or descriptions, and the same commit always gives the same file.
+// What each run took goes to .glassbox/crawl-timing.json beside it.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+import { performance } from "node:perf_hooks";
+import { Project, ts } from "ts-morph";
+import { readBoundary } from "./boundary.ts";
+import type { BoundaryFact } from "./boundary.ts";
+import { readCalls } from "./calls.ts";
+import type { CallFact, DeclarationFact } from "./calls.ts";
+import { readClusters } from "./clusters.ts";
+import type { ClusterFact } from "./clusters.ts";
+import { relativeTo } from "./files.ts";
+import { headCommit } from "./git.ts";
+import { readModules } from "./modules.ts";
+import type { DiagnosticFact, ModuleFact } from "./modules.ts";
+import { version } from "./version.ts";
+
+/** The shape of facts.json. Bump `format` when it changes in a way readers must know about. */
+export interface Facts {
+  format: 1;
+  /** The commit checked out in the repo, or null outside git. */
+  commit: string | null;
+  crawler: { name: "glassbox"; version: string; typescript: string };
+  /** Every non-test source file, sorted by path. */
+  modules: ModuleFact[];
+  /** Type errors in those files. The crawl carries on past them. */
+  diagnostics: DiagnosticFact[];
+  /** Every module-level function, function const and class member in those files, sorted by key. */
+  declarations: DeclarationFact[];
+  /** Every call, `new`, getter read and function reference in those files, with loose edges marked. */
+  calls: CallFact[];
+  /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
+  boundary: BoundaryFact;
+  /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
+  clusters: ClusterFact[];
+}
+
+function loadProject(repo: string): Project {
+  const tsconfig = path.join(repo, "tsconfig.json");
+  if (existsSync(tsconfig)) return new Project({ tsConfigFilePath: tsconfig });
+  // No tsconfig: take every TypeScript file, as a bundler-style ES module project would.
+  const project = new Project({
+    compilerOptions: {
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      allowImportingTsExtensions: true,
+      noEmit: true,
+      strict: true,
+    },
+  });
+  const root = repo.split(path.sep).join("/");
+  project.addSourceFilesAtPaths([
+    `${root}/**/*.{ts,tsx,mts,cts}`,
+    `!${root}/**/node_modules/**`,
+    `!${root}/**/dist/**`,
+    `!${root}/.glassbox/**`,
+  ]);
+  return project;
+}
+
+/** How long each step of a crawl took, in milliseconds (to 0.1 ms). */
+export interface StepTimes {
+  /** Reading the tsconfig and the files, and type-checking them. */
+  loadAndTypeCheck: number;
+  modules: number;
+  callGraph: number;
+  boundary: number;
+  clusters: number;
+  /** The whole crawl, the steps above and what lies between them (such as `git rev-parse`). */
+  total: number;
+}
+
+/**
+ * The shape of crawl-timing.json: what one crawl took and what ran it. It is kept apart from
+ * facts.json, which holds no times so that it stays the same from run to run.
+ */
+export interface CrawlTiming {
+  format: 1;
+  commit: string | null;
+  tools: { glassbox: string; typescript: string; tsMorph: string; node: string; platform: string };
+  /** SHA-256 of facts.json's text, in hex: equal runs give equal hashes. */
+  factsSha256: string;
+  steps: StepTimes;
+}
+
+const tsMorphVersion: string = (createRequire(import.meta.url)("ts-morph/package.json") as { version: string }).version;
+const ms = (start: number): number => Math.round((performance.now() - start) * 10) / 10;
+
+/** Reads the repo at `repoDir` and returns its facts, with how long each step took. */
+export function crawlTimed(repoDir: string): { facts: Facts; steps: StepTimes } {
+  const started = performance.now();
+  let t = started;
+  const repo = realpathSync(path.resolve(repoDir));
+  const project = loadProject(repo);
+  const program = project.getProgram().compilerObject;
+  const preEmit = ts.getPreEmitDiagnostics(program);
+  const loadAndTypeCheck = ms(t);
+
+  t = performance.now();
+  const { modules, diagnostics } = readModules(program, repo, preEmit);
+  const modulesTime = ms(t);
+
+  t = performance.now();
+  const listed = new Set(modules.map((m) => m.file));
+  const sources = project.getSourceFiles().filter((sf) => {
+    const rel = relativeTo(repo, sf.getFilePath());
+    return rel !== null && listed.has(rel);
+  });
+  const { declarations, calls, uses } = readCalls(sources, repo, listed);
+  const callGraph = ms(t);
+
+  t = performance.now();
+  const boundary = readBoundary(project, repo, listed);
+  const boundaryTime = ms(t);
+
+  t = performance.now();
+  const clusters = readClusters(declarations, calls, uses);
+  const clustersTime = ms(t);
+
+  const facts: Facts = {
+    format: 1,
+    commit: headCommit(repo),
+    crawler: { name: "glassbox", version, typescript: ts.version },
+    modules,
+    diagnostics,
+    declarations,
+    calls,
+    boundary,
+    clusters,
+  };
+  return {
+    facts,
+    steps: { loadAndTypeCheck, modules: modulesTime, callGraph, boundary: boundaryTime, clusters: clustersTime, total: ms(started) },
+  };
+}
+
+/** Reads the repo at `repoDir` and returns its facts. */
+export function crawl(repoDir: string): Facts {
+  return crawlTimed(repoDir).facts;
+}
+
+const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+/** A copy of a plain object with its keys in code-unit order, so the text doesn't depend on how it was built. */
+function sortedKeys(_key: string, value: unknown): unknown {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return value;
+  const out: Record<string, unknown> = {};
+  for (const k of Object.keys(value).sort(compare)) out[k] = (value as Record<string, unknown>)[k];
+  return out;
+}
+
+/**
+ * facts.json's text: two-space JSON with a final newline and `\n` line ends, every object's keys
+ * in code-unit order, so the same facts give the same bytes on every OS. Lists keep their order:
+ * the crawl sorts each one (or, where order is meaning, such as parameters, keeps source order).
+ */
+export function factsText(facts: Facts): string {
+  return JSON.stringify(facts, sortedKeys, 2) + "\n";
+}
+
+/** crawl-timing.json for one crawl whose facts.json text is `text`. */
+export function timingOf(facts: Facts, text: string, steps: StepTimes): CrawlTiming {
+  return {
+    format: 1,
+    commit: facts.commit,
+    tools: { glassbox: version, typescript: ts.version, tsMorph: tsMorphVersion, node: process.versions.node, platform: process.platform },
+    factsSha256: createHash("sha256").update(text).digest("hex"),
+    steps,
+  };
+}
+
+/**
+ * Crawls the repo and writes `<repo>/.glassbox/facts.json`, and what the run took to
+ * `<repo>/.glassbox/crawl-timing.json`. Returns the facts, the timing and the files written.
+ */
+export function crawlToFile(repoDir: string): { facts: Facts; file: string; timing: CrawlTiming; timingFile: string } {
+  const { facts, steps } = crawlTimed(repoDir);
+  const dir = path.join(path.resolve(repoDir), ".glassbox");
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, "facts.json");
+  const text = factsText(facts);
+  writeFileSync(file, text);
+  const timing = timingOf(facts, text, steps);
+  const timingFile = path.join(dir, "crawl-timing.json");
+  writeFileSync(timingFile, JSON.stringify(timing, null, 2) + "\n");
+  return { facts, file, timing, timingFile };
+}

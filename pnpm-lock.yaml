@@ -21,6 +21,12 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@vitest/coverage-v8@5.1.2)(vite@8.4.1)
 
+  packages/glassbox:
+    dependencies:
+      ts-morph:
+        specifier: 28.0.0
+        version: 28.0.0
+
 packages:
 
   '@babel/helper-string-parser@7.29.17':

@@ -1,0 +1,89 @@
+# glassbox (command line)
+
+The glassbox tool. For now it has one command, `crawl`, which reads a TypeScript repo and writes the facts the map is built from. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
+
+It is written in TypeScript on the compiler API that ts-morph bundles (TypeScript 6; the `typescript` package's 7.x has no JavaScript API). Node 22.18 or later runs the source directly, so there is no build step.
+
+## glassbox crawl &lt;repo&gt;
+
+From the top of this repository:
+
+```
+pnpm install
+pnpm run glassbox crawl path/to/repo
+```
+
+It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and writes `<repo>/.glassbox/facts.json`. Type errors in the repo don't stop it: they are listed in the file.
+
+| Key | What it holds |
+|---|---|
+| `format` | The shape of the file, `1`. |
+| `commit` | The commit checked out in the repo (`git rev-parse HEAD`), or `null` outside git. |
+| `crawler` | glassbox's version and the TypeScript compiler version it read the code with. |
+| `modules` | Every non-test source file, sorted by path: its `ref` (the whole file), `lines`, `imports` and `exports`. |
+| `diagnostics` | Type errors in those files: `file`, `line`, `code`, `message`. |
+| `declarations` | Every module-level function, const holding a function, and member of a module-level class, sorted by `key`. |
+| `calls` | The call graph: every call, `new`, getter read and function reference in those files, with loose edges marked. |
+| `boundary` | The public API: the `entries` and every export of them, with signatures, docs and `throw`s. |
+| `clusters` | Proposed groups of declarations, from the call graph and shared imports: every declaration is in exactly one. |
+
+**Evidence refs.** Every module, export, declaration and call edge cites the code it is about by an evidence ref, `<path>#<symbol>@<hash>` ([the map file, §2](../../docs/recommendation/map-file.md#evidence-links)): `src/a.ts#parse@3f9c1a`. The symbol is the declaration's key as below (`Class.method` for a member), or `*` for a whole file. The hash is the first 6 hex characters of a SHA-256 of the symbol's source text, with every run of whitespace (line endings too) read as one space; the doc comment above it is not part of it, and an overloaded function's text is all its overloads. So a ref changes when its code changes, and not when the code moves in the file.
+
+**Not listed as modules:** tests (files under `test/`, `tests/`, `__tests__/`, `__mocks__/`, `spec/`, and `*.test.*`, `*.spec.*`, `*.bench.*`, `*.test-d.*`), JSON files, and `.d.ts` files the tsconfig doesn't list itself.
+
+**Each import** (`import`, `import x = require()`, and `export … from`, as `re-export`): the `specifier`, its `line`, the repo file it `resolved` to (or `null`), whether it is `external` (a package or a Node built-in), whether the statement is `typeOnly`, and its `names`. Each name is the name the other module exports (`default`, or `*` for a namespace or `export *`), with `as` when the local name differs and its own `typeOnly` (`import { type A }`). A side-effect import has no names. `resolved: null` with `external: false` is an import that doesn't resolve.
+
+**Each export**, sorted by name: its `kind` (function, class, interface, type, enum, variable, namespace, other), whether it is `typeOnly`, and the `file` and `line` that declare it, followed through `export { … } from` and `export *` to the end. `reExported` is true when that file is another one; `external` when the declaration is in a package. `ref` cites the declaration under the name it is declared with (`null` when it is in a package).
+
+**Each declaration**: its `key` (`src/a.ts#name`, `src/a.ts#Class.member`, `src/a.ts#Class.constructor`, and `src/a.ts#Class.name(set)` for a setter), its `ref` (`<key>@<hash>`), its `kind` (function, variable, constructor, method, getter, setter), whether it is `exported`, and its `file`, `line` and `endLine`. Nested functions and anonymous callbacks are not declarations of their own: their calls count as their owner's. An overloaded function is one declaration, at its implementation.
+
+**Each call** (edge): `from`, the declaration it sits in (or `file#<module>` for top-level code); `to`; its `kind`: `call`, `new`, `getter` (reading a property that is a getter) or `reference` (a function passed or stored as a value); and the `file` and `line` of the call site, which for `a.b()` is the line of `b`, so each call in a multi-line chain has its own line. `to` is a declaration's key, or a class's key for `new` on a class with no constructor; `lib:Name` for the standard library or a package (`lib:Array.filter`); or `unresolved:<the callee's text>`. An edge is `loose` when the crawler can't say what runs: it is unresolved, or its target is in the repo but is not a declaration, such as a callback parameter (`src/a.ts#fn<Parameter:12>`) or a const holding a library function (`const floor = Math.floor`). Loose edges are kept, not dropped. `fromRef` cites the caller (the whole file, `file#*@<hash>`, for top-level code) and `toRef` the callee when it is a declaration or a class in the repo; it is `null` for a library, unresolved or loose callee.
+
+**The boundary**: `entries` are the modules package.json names (`exports`, `main`, `module`, `types`, `bin`), with a `dist/`, `lib/`, `build/` or `out/` path read as `src/` and the extension as `.ts`; without any, the first of `src/index.ts`, `index.ts`, `lib/index.ts`, `src/main.ts`, `mod.ts`. **Each export** of them, sorted by entry and name, has its `kind`, the `file` and `line` that declare it (the implementation, for an overloaded function), its `ref`, its doc comment's first paragraph as `summary` and its `tags` (`name` and `text`), the `throws` written in its own body (`what` and `line`; throws in callees are not followed), and `schemaImports`: imports of runtime-schema libraries (zod, valibot, yup, joi, superstruct, typebox, arktype, io-ts, runtypes, effect's Schema) in its file. By kind:
+
+- a function, or a const holding one: `signatures`, one per overload (or the one), each with `typeParameters`, `params` (`name`, `declared` type as written, resolved `type`, `optional`, `rest`, `default`), `returns` (`declared`, `type`), and `deprecated` when that overload's own docs say so. An overloaded function also has its `implementation` signature, which holds the defaults.
+- a class: `extends`, `implements`, `constructors` and `members` (`name`, `kind`, `type`, `optional`).
+- an interface: `extends` and `members`.
+- a type alias: `written`, as written.
+- anything else: its `type`.
+
+An export declared in a package has only its name, kind and `file: null`.
+
+**Clusters** are a proposal for the map's components, for Claude to name and adjust; they carry no names. Every declaration is in exactly one. They are made in four steps, all deterministic:
+
+1. A class's members count as one unit, as the class is one export; every other declaration is a unit of its own.
+2. Two units are tied with weight 1 when a call edge that is not `loose` runs between them, either way. Declarations that use the same imported name (in their body, signature or types, such as a shared `QueryObject` type) are tied too: a name used by *n* of them adds 1/(*n*−1) to each pair, so it gives each user weight 1 however widely it is shared. Top-level code and loose edges tie nothing.
+3. Louvain modularity grouping runs on those ties, visiting units in key order and breaking every tie by order.
+4. Declarations with no ties at all can't be placed by the graph: they are grouped by file.
+
+Each cluster, sorted by `id`, has:
+
+- `id`: `cluster:<key>`, after its anchor, the member with the most call partners inside the cluster (exported first, then by key); `cluster:<file>#*` for a file's declarations with no ties.
+- `members`: their evidence refs, sorted.
+- `files`: the files they are in.
+- `calls`: the call edges between members (`from`, `to` by key, and `count`, the number of call sites).
+- `imports`: each imported `name` two or more members use, with the members that use it (`by`). The name is `file#name` where it is declared in the repo, following re-exports, or `<specifier>#<name>` for a package (`default`, or `*` for a namespace import).
+
+Paths are relative to the repo with `/`. Lines start at 1. The same commit gives the same file, byte for byte, on any OS and whatever line endings the checkout has: every object's keys are written in code-unit order, every list is sorted (by key, by path, or by line; parameters, overloads and type parameters keep their source order, which is their meaning), lines end in `\n`, and the file holds no times or dates.
+
+## .glassbox/crawl-timing.json
+
+Each crawl also writes what it took, beside facts.json and apart from it, so facts.json stays the same from run to run:
+
+| Key | What it holds |
+|---|---|
+| `commit` | As in facts.json. |
+| `tools` | The versions of `glassbox`, `typescript`, `tsMorph` and `node`, and the `platform`. |
+| `factsSha256` | The SHA-256 of facts.json's text: two runs on the same commit give the same hash. |
+| `steps` | Milliseconds per step: `loadAndTypeCheck` (reading the tsconfig and files and type-checking them), `modules`, `callGraph`, `boundary`, `clusters`, and the `total`. |
+
+On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking.
+
+## Tests
+
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`:
+
+```
+git clone https://github.com/unjs/ufo .trial/ufo
+git -C .trial/ufo checkout f06c800
+```
