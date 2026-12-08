@@ -77,6 +77,8 @@ describe("readClusters", () => {
     file: key.split("#")[0],
     line: 1,
     endLine: 1,
+    column: 0,
+    endColumn: 1,
   });
   const call = (from: string, to: string, loose = false): CallFact => ({
     from,

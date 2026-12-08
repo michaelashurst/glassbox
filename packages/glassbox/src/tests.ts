@@ -25,8 +25,8 @@ export interface TestResult {
   status: TestStatus;
   /**
    * The facts.json evidence refs of the declarations the test ran, sorted: from one V8 coverage
-   * snapshot around the test, named functions only, module top-level code left out. Empty for a
-   * test that didn't run.
+   * snapshot around the test, each function placed through Vite's source map in the declaration
+   * it is written in, module top-level code left out. Empty for a test that didn't run.
    */
   covers: string[];
 }
@@ -41,8 +41,11 @@ export interface TestResults {
   tests: TestResult[];
 }
 
-/** Either the results, or why there are none. */
-export type TestRun = { results: TestResults } | { results: null; reason: string };
+/**
+ * Either the results, or why there are none. `unplaced` is not written to the file: the functions
+ * tests ran in the repo's code outside every declaration (see coversFromRecords).
+ */
+export type TestRun = { results: TestResults; unplaced: string[] } | { results: null; reason: string };
 
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 const DEP_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
@@ -123,45 +126,64 @@ export function testsFromReport(report: VitestReport, repo: string, covers: Map<
 }
 
 /**
- * Each declaration's ref by the name V8 gives its function, as `<file>#<V8 name>`: a function or
- * function const by its own name, a constructor by its class's, a method by its bare name, a getter
- * as `get <name>` and a setter as `set <name>`. Two declarations of a file with the same V8 name (a
- * method in two classes) are both listed: V8 can't tell them apart by name.
+ * Where a function a test ran starts, taken back through Vite's source map by per-test/setup.mjs:
+ * the repo file, its line (from 1) and column (from 0, in UTF-16 code units), and the name V8 gives it.
  */
-export function refsByV8Name(declarations: DeclarationFact[]): Map<string, string[]> {
-  const index = new Map<string, string[]>();
-  for (const d of declarations) {
-    const local = d.key.slice(d.key.indexOf("#") + 1);
-    const dot = local.indexOf(".");
-    const member = local.slice(dot + 1);
-    const name =
-      d.kind === "constructor"
-        ? local.slice(0, dot)
-        : d.kind === "getter"
-          ? `get ${member}`
-          : d.kind === "setter"
-            ? `set ${member.replace(/\(set\)$/, "")}`
-            : d.kind === "method"
-              ? member
-              : local;
-    const k = `${d.file}#${name}`;
-    index.set(k, [...(index.get(k) ?? []), d.ref]);
-  }
-  return index;
+export interface RanFunction {
+  file: string;
+  line: number;
+  column: number;
+  /** Empty for an anonymous function. */
+  name: string;
 }
 
 /** One test file's record from per-test/setup.mjs: its tests in the reporter's order, and what each ran (null: it didn't run). */
-interface PerTestRecord {
+export interface PerTestRecord {
   file: string;
-  tests: { name: string; ran: string[] | null }[];
+  tests: { name: string; ran: RanFunction[] | null }[];
 }
 
-/** Each test's covered refs by test id, from setup.mjs's records: the V8 names it ran that are declarations, sorted. */
-export function coversFromRecords(records: PerTestRecord[], repo: string, declarations: DeclarationFact[]): Map<string, string[]> {
-  const refs = refsByV8Name(declarations);
+/** Orders two places in a file: by line, then column. */
+const byPlace = (aLine: number, aColumn: number, bLine: number, bColumn: number): number => aLine - bLine || aColumn - bColumn;
+
+/**
+ * Places each function a test ran in a declaration: the innermost one whose span (`line`:`column`
+ * up to `endLine`:`endColumn`) holds the function's start, so a callback or nested function counts
+ * as the declaration it is written in. Null for a function in no declaration, such as an arrow in a
+ * top-level object or a class's field initialisers.
+ */
+export function declarationPlacer(declarations: DeclarationFact[]): (fn: RanFunction) => DeclarationFact | null {
+  const byFile = new Map<string, DeclarationFact[]>();
+  for (const d of declarations) byFile.set(d.file, [...(byFile.get(d.file) ?? []), d]);
+  return (fn) => {
+    let inner: DeclarationFact | null = null;
+    for (const d of byFile.get(fn.file) ?? []) {
+      const holds = byPlace(d.line, d.column, fn.line, fn.column) <= 0 && byPlace(fn.line, fn.column, d.endLine, d.endColumn) < 0;
+      if (!holds) continue;
+      // Of spans that hold the same place, the inner one starts later, or as early and ends first.
+      const later = inner ? byPlace(d.line, d.column, inner.line, inner.column) || byPlace(inner.endLine, inner.endColumn, d.endLine, d.endColumn) : 1;
+      if (later > 0) inner = d;
+    }
+    return inner;
+  };
+}
+
+/**
+ * From setup.mjs's records: each test's covered refs by test id (the declarations its functions
+ * are placed in, sorted), and `unplaced`, the functions tests ran in a file with declarations
+ * that are in none of them, as `file:line:column name` (`(anonymous)` for no name), sorted.
+ */
+export function coversFromRecords(
+  records: PerTestRecord[],
+  repo: string,
+  declarations: DeclarationFact[],
+): { covers: Map<string, string[]>; unplaced: string[] } {
+  const place = declarationPlacer(declarations);
+  const withDeclarations = new Set(declarations.map((d) => d.file));
   const files = records.map((r) => ({ file: testFileOf(repo, r.file), tests: r.tests }));
   files.sort((a, b) => compare(a.file, b.file));
   const covers = new Map<string, string[]>();
+  const unplaced = new Set<string>();
   let ids = idMaker();
   let last: string | null = null;
   for (const { file, tests } of files) {
@@ -171,11 +193,15 @@ export function coversFromRecords(records: PerTestRecord[], repo: string, declar
     for (const t of tests) {
       const id = ids(file, t.name);
       const got = new Set(covers.get(id) ?? []);
-      for (const name of t.ran ?? []) for (const ref of refs.get(name) ?? []) got.add(ref);
+      for (const fn of t.ran ?? []) {
+        const d = place(fn);
+        if (d) got.add(d.ref);
+        else if (withDeclarations.has(fn.file)) unplaced.add(`${fn.file}:${fn.line}:${fn.column} ${fn.name || "(anonymous)"}`);
+      }
       covers.set(id, [...got].sort(compare));
     }
   }
-  return covers;
+  return { covers, unplaced: [...unplaced].sort(compare) };
 }
 
 const perTestDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "per-test");
@@ -225,13 +251,15 @@ export function runTests(repoDir: string, declarations: DeclarationFact[]): Test
           .filter((f) => f.endsWith(".json"))
           .map((f) => JSON.parse(readFileSync(path.join(perTestOut, f), "utf8")) as PerTestRecord)
       : [];
+    const { covers, unplaced } = coversFromRecords(records, repo, declarations);
     return {
       results: {
         format: 1,
         commit: headCommit(repo),
         runner: { name: "vitest", version: vitest.version },
-        tests: testsFromReport(report, repo, coversFromRecords(records, repo, declarations)),
+        tests: testsFromReport(report, repo, covers),
       },
+      unplaced,
     };
   } finally {
     rmSync(tmp, { recursive: true, force: true });

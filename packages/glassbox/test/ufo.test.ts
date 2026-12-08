@@ -213,10 +213,12 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
   // Runs ufo's own Vitest, so it also needs `pnpm install` in .trial/ufo.
   describe.skipIf(!existsSync(path.join(ufo, "node_modules", "vitest", "package.json")))("test results", () => {
     let results: TestResults;
+    let unplaced: string[];
     beforeAll(() => {
       const run = testsToFile(ufo, facts.declarations);
       if (!run.results) throw new Error(run.reason);
       results = run.results;
+      unplaced = run.unplaced;
     }, 300_000);
 
     it("lists ufo's 489 tests with the statuses in the trial's Vitest JSON report", () => {
@@ -249,6 +251,19 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
       const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
       const test = results.tests.find((t) => t.id === 'test/base.test.ts::withBase › "/" + "/"')!;
       expect(test.covers).toEqual([ref("src/utils.ts#isEmptyURL"), ref("src/utils.ts#withBase")].sort());
+    });
+
+    it("places every anonymous function a test ran in a declaration, through the source maps", () => {
+      // The trial's per-test records had "(anonymous)" entries it couldn't place; none is left.
+      expect(unplaced.filter((u) => u.endsWith(" (anonymous)"))).toEqual([]);
+    });
+
+    it("gives $URL › constructor errors › null throw only $URL's declarations, its constructor among them", () => {
+      // The trial's "(anonymous)" here was Vite's export getter for $URL: it is dropped, not counted.
+      const test = results.tests.find((t) => t.id === "test/url.test.ts::$URL › constructor errors › null throw")!;
+      const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+      expect(test.covers).toContain(ref("src/url.ts#$URL.constructor"));
+      expect(test.covers.every((r) => r.startsWith("src/url.ts#$URL."))).toBe(true);
     });
 
     it("lists each test's covers sorted, and only for tests that ran", () => {
