@@ -1,6 +1,6 @@
 # glassbox (command line)
 
-The glassbox tool. For now it has one command, `crawl`, which reads a TypeScript repo and writes the facts the map is built from. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
+The glassbox tool. For now it has one command, `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
 
 It is written in TypeScript on the compiler API that ts-morph bundles (TypeScript 6; the `typescript` package's 7.x has no JavaScript API). Node 22.18 or later runs the source directly, so there is no build step.
 
@@ -35,7 +35,7 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 
 **Each export**, sorted by name: its `kind` (function, class, interface, type, enum, variable, namespace, other), whether it is `typeOnly`, and the `file` and `line` that declare it, followed through `export { … } from` and `export *` to the end. `reExported` is true when that file is another one; `external` when the declaration is in a package. `ref` cites the declaration under the name it is declared with (`null` when it is in a package).
 
-**Each declaration**: its `key` (`src/a.ts#name`, `src/a.ts#Class.member`, `src/a.ts#Class.constructor`, and `src/a.ts#Class.name(set)` for a setter), its `ref` (`<key>@<hash>`), its `kind` (function, variable, constructor, method, getter, setter), whether it is `exported`, and its `file`, `line` and `endLine`. Nested functions and anonymous callbacks are not declarations of their own: their calls count as their owner's. An overloaded function is one declaration, at its implementation.
+**Each declaration**: its `key` (`src/a.ts#name`, `src/a.ts#Class.member`, `src/a.ts#Class.constructor`, and `src/a.ts#Class.name(set)` for a setter), its `ref` (`<key>@<hash>`), its `kind` (function, variable, constructor, method, getter, setter), whether it is `exported`, and its `file`, `line` and `endLine`, and the `column` it starts at and the `endColumn` just past its end (from 0, in UTF-16 code units, after any leading comment; the same for CRLF and LF checkouts). Nested functions and anonymous callbacks are not declarations of their own: their calls count as their owner's. An overloaded function is one declaration, at its implementation.
 
 **Each call** (edge): `from`, the declaration it sits in (or `file#<module>` for top-level code); `to`; its `kind`: `call`, `new`, `getter` (reading a property that is a getter) or `reference` (a function passed or stored as a value); and the `file` and `line` of the call site, which for `a.b()` is the line of `b`, so each call in a multi-line chain has its own line. `to` is a declaration's key, or a class's key for `new` on a class with no constructor; `lib:Name` for the standard library or a package (`lib:Array.filter`); or `unresolved:<the callee's text>`. An edge is `loose` when the crawler can't say what runs: it is unresolved, or its target is in the repo but is not a declaration, such as a callback parameter (`src/a.ts#fn<Parameter:12>`) or a const holding a library function (`const floor = Math.floor`). Loose edges are kept, not dropped. `fromRef` cites the caller (the whole file, `file#*@<hash>`, for top-level code) and `toRef` the callee when it is a declaration or a class in the repo; it is `null` for a library, unresolved or loose callee.
 
@@ -76,14 +76,43 @@ Each crawl also writes what it took, beside facts.json and apart from it, so fac
 | `tools` | The versions of `glassbox`, `typescript`, `tsMorph` and `node`, and the `platform`. |
 | `factsSha256` | The SHA-256 of facts.json's text: two runs on the same commit give the same hash. |
 | `steps` | Milliseconds per step: `loadAndTypeCheck` (reading the tsconfig and files and type-checking them), `modules`, `callGraph`, `boundary`, `clusters`, and the `total`. |
+| `tests` | The test run below, once it has given results: the `vitest` version, `run` (milliseconds of Vitest's process, with glassbox's per-test hook in it) and `total` (the whole step: the run, copying the hook in, reading the reports and placing each test's covers). `null` with `--no-tests` or when the run gave no results. Not in `steps.total`. |
 
-On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking.
+On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking. What the test run adds over a plain `vitest run` is measured in [docs/research/test-run-time/](../../docs/research/test-run-time/); `pnpm run trial:test-time` measures it again.
+
+## .glassbox/test-results.json
+
+After the facts, `crawl` runs the repo's own Vitest suite once (`vitest run` in the repo's folder, with the repo's config) and writes the result of every test. `pnpm run glassbox crawl --no-tests path/to/repo` skips the run.
+
+"The repo's own Vitest" is `vitest` listed in the repo's `package.json` and installed where Node finds it from the repo (a workspace's hoisted copy counts). When there is none, or it is listed but not installed, or the run gives no report, the crawl writes no test-results.json and says why. A failing test is a result, not an error: the crawl still exits 0.
+
+| Key | What it holds |
+|---|---|
+| `format` | The shape of the file, `1`. |
+| `commit` | As in facts.json. |
+| `runner` | `name` (`vitest`) and the `version` that ran. |
+| `tests` | Every test Vitest reported, sorted by `file`, then in the reporter's order within a file. |
+
+**Each test**: its `id`, `<file>::<describe> › … › <test name>` (`<file>::<test name>` with no describe), the `file` relative to the repo, its full `name` (the part after `::`), and its `status`: `passed`, `failed` or `skipped` (Vitest's `todo` and `pending` count as skipped). When the same id comes up again in a file, as a table of cases with the same name does, the second and later get `#2`, `#3` in the reporter's order. The file holds no times or failure messages, and is written like facts.json (sorted keys, `\n`), so the same results give the same bytes.
+
+**`covers`**: the facts.json evidence refs of the declarations the test ran, sorted. glassbox takes one V8 coverage snapshot per test (its counters are cleared before the test and read after it, so after the repo's own `beforeEach` and `afterEach` hooks too), keeps the functions with a non-zero count in the repo's files, and places each one in a declaration. V8 gives a function's start as an offset in the code Vite made from the `.ts` file; after a file's tests the hook takes it back to a line and column of the `.ts` file through that module's source map (which Vitest keeps in the worker's module graph), and the function counts for the innermost declaration whose span (`line`:`column` to `endLine`:`endColumn`) holds it. So:
+
+- A callback or nested function, named or not, counts as the declaration it is written in: a test that runs only the arrow `makeAdder` returns covers `makeAdder`. Two methods of the same name in two classes are told apart.
+- Vitest's wrapper around each module and Vite's export getters are dropped: they are not the repo's code.
+- A function in no declaration (an arrow in a top-level object, a class's field initialisers) is left out.
+- Module top-level code is left out, and so is a function that only runs while its module loads.
+- A skipped test covers nothing. With `test.concurrent`, tests that overlap share their snapshots.
+
+For the run, the snapshot hook is copied into `<repo>/.glassbox/per-test/` (so it uses the repo's own Vitest) and added after the repo's own `setupFiles` by a reporter that reports nothing; the folder is removed afterwards. The hook and reporter are [`src/per-test/`](src/per-test/). The hook reads Vitest's worker state (`__vitest_worker__.evaluatedModules`) for the source maps, which is Vitest's own, not a public API; it was written against Vitest 5.1.
 
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`:
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo
 git -C .trial/ufo checkout f06c800
+pnpm --dir .trial/ufo install
 ```
+
+`test/tests.test.ts` runs the Vitest fixture in `test/fixtures/vitest` (passing, failing, skipped, to-do and repeated-name tests, and a class with a constructor, getter, setter and method for `covers`) in place, with this workspace's Vitest, and the fixture in `test/fixtures/arrows`, built from arrow callbacks, for placing functions through the source maps.

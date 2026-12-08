@@ -14,7 +14,8 @@
     "trial:report": "node tools/crawler-trial/report.mjs .trial/ufo docs/research/map-approach/crawler-trial",
     "trial": "node tools/crawler-trial/run.mjs",
     "trial:claude": "node tools/claude-trial/run.mjs",
-    "trial:claude:check": "node tools/claude-trial/check.mjs docs/research/map-approach/crawler-trial"
+    "trial:test-time": "node tools/test-time/run.mjs",
+    "trial:claude:check":"node tools/claude-trial/check.mjs docs/research/map-approach/crawler-trial"
   },
   "dependencies": {
     "@vitest/coverage-v8": "^5.1.2",

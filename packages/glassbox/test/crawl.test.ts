@@ -246,6 +246,8 @@ describe("glassbox crawl <repo>", () => {
     const { total, ...steps } = timing.steps;
     expect(Object.values(timing.steps).every((t) => typeof t === "number" && t >= 0)).toBe(true);
     expect(total).toBeGreaterThanOrEqual(Object.values(steps).reduce((s, t) => s + t, 0) - 0.5);
+    // The sample has no Vitest, so no test run is timed.
+    expect(timing.tests).toBeNull();
   });
 
   it("runs as a command", () => {
@@ -260,7 +262,7 @@ describe("glassbox crawl <repo>", () => {
     const errors: string[] = [];
     expect(main([], () => {}, (l) => errors.push(l))).toBe(2);
     expect(main(["crawl", path.join(tmp, "missing")], () => {}, (l) => errors.push(l))).toBe(2);
-    expect(errors.join("\n")).toContain("usage: glassbox crawl <repo>");
+    expect(errors.join("\n")).toContain("usage: glassbox crawl [--no-tests] <repo>");
     expect(errors.join("\n")).toContain("no such folder");
   });
 });

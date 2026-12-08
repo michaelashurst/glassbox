@@ -1,0 +1,46 @@
+{
+  "repo": ".trial/ufo",
+  "commit": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+  "vitest": "5.1.2",
+  "node": "v22.23.4",
+  "platform": "win32-x64",
+  "runs": 5,
+  "plainMs": [
+    1314.8,
+    1113.7,
+    844.7,
+    909.1,
+    1101.7
+  ],
+  "glassbox": [
+    {
+      "runMs": 1591,
+      "totalMs": 1825.4
+    },
+    {
+      "runMs": 1456.5,
+      "totalMs": 1644.5
+    },
+    {
+      "runMs": 1369.9,
+      "totalMs": 1550.7
+    },
+    {
+      "runMs": 1492,
+      "totalMs": 1723.4
+    },
+    {
+      "runMs": 1801.5,
+      "totalMs": 1981.8
+    }
+  ],
+  "summary": {
+    "plainMeanMs": 1056.8,
+    "plainMedianMs": 1101.7,
+    "glassboxMeanMs": 1745.2,
+    "glassboxMedianMs": 1723.4,
+    "addedMeanMs": 688.4,
+    "addedMedianMs": 621.7,
+    "addedMeanPercent": 65.1
+  }
+}

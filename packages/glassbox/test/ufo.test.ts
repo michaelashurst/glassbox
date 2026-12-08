@@ -8,8 +8,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { crawlToFile } from "../src/crawl.ts";
-import type { Facts } from "../src/crawl.ts";
+import type { CrawlTiming, Facts } from "../src/crawl.ts";
 import type { ImportedName } from "../src/modules.ts";
+import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
+import type { TestResults } from "../src/tests.ts";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -205,6 +207,83 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
 
     it("finds no runtime-schema imports, as the trial didn't", () => {
       expect(facts.boundary.exports.every((e) => e.schemaImports.length === 0)).toBe(true);
+    });
+  });
+
+  // Runs the Vitest the crawl finds from ufo: its own after `pnpm install` in .trial/ufo, else this workspace's.
+  describe.skipIf("reason" in findVitest(ufo))("test results", () => {
+    let results: TestResults;
+    let unplaced: string[];
+    let resultsText: string;
+    beforeAll(() => {
+      const run = testsToFile(ufo, facts.declarations);
+      if (!run.results) throw new Error(run.reason);
+      results = run.results;
+      unplaced = run.unplaced;
+      resultsText = readFileSync(run.file!, "utf8");
+    }, 300_000);
+
+    it("writes a byte-identical test-results.json on a second crawl, and the test run's time to crawl-timing.json", () => {
+      const again = crawlToFile(ufo);
+      expect(readFileSync(again.file, "utf8")).toBe(firstText);
+      const run = testsToFile(ufo, again.facts.declarations);
+      if (!run.results) throw new Error(run.reason);
+      expect(readFileSync(run.file!, "utf8")).toBe(resultsText);
+      const timing: CrawlTiming = JSON.parse(readFileSync(again.timingFile, "utf8"));
+      expect(timing.tests).toEqual({ vitest: run.results.runner.version, ...run.times });
+      expect(timing.tests!.run).toBeGreaterThan(0);
+    }, 300_000);
+
+    it("lists ufo's 489 tests with the statuses in the trial's Vitest JSON report", () => {
+      const report: { testResults: { name: string; assertionResults: { ancestorTitles: string[]; title: string; status: string }[] }[] } =
+        readTrial("vitest-results.json");
+      const want = testsFromReport(report, ufo);
+      expect(results.commit).toBe(COMMIT);
+      expect(results.runner.name).toBe("vitest");
+      expect(results.tests).toHaveLength(489);
+      expect(results.tests.map((t) => [t.id, t.status])).toEqual(want.map((t) => [t.id, t.status]));
+    });
+
+    it("gives the 2 repeated full names #2 ids", () => {
+      // Compared with `file::name`, not matched on `#n`: a resolveURL case's own name ends in `#123`.
+      const repeated = results.tests.filter((t) => t.id !== `${t.file}::${t.name}`).map((t) => t.id);
+      expect(repeated).toEqual([
+        "test/query.test.ts::withQuery › /?test with {}#2",
+        "test/utilities.test.ts::stringifyParsedURL › [object Object]#2",
+      ]);
+    });
+
+    it("covers 69 of the 71 declarations, all but punycode's s and createURL, as in the trial", () => {
+      const covered = new Set(results.tests.flatMap((t) => t.covers));
+      const refs = new Set(facts.declarations.map((d) => d.ref));
+      expect([...covered].every((r) => refs.has(r))).toBe(true);
+      expect(covered.size).toBe(69);
+      expect(facts.declarations.filter((d) => !covered.has(d.ref)).map((d) => d.key)).toEqual(readTrial("checks.json").perTestCoverage.declarationsNeverRun);
+      expect(facts.declarations.filter((d) => !covered.has(d.ref)).map((d) => d.key)).toEqual(["src/punycode.ts#s", "src/url.ts#createURL"]);
+    });
+
+    it("gives withBase › \"/\" + \"/\" exactly isEmptyURL and withBase", () => {
+      const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+      const test = results.tests.find((t) => t.id === 'test/base.test.ts::withBase › "/" + "/"')!;
+      expect(test.covers).toEqual([ref("src/utils.ts#isEmptyURL"), ref("src/utils.ts#withBase")].sort());
+    });
+
+    it("places every anonymous function a test ran in a declaration, through the source maps", () => {
+      // The trial's per-test records had "(anonymous)" entries it couldn't place; none is left.
+      expect(unplaced.filter((u) => u.endsWith(" (anonymous)"))).toEqual([]);
+    });
+
+    it("gives $URL › constructor errors › null throw only $URL's declarations, its constructor among them", () => {
+      // The trial's "(anonymous)" here was Vite's export getter for $URL: it is dropped, not counted.
+      const test = results.tests.find((t) => t.id === "test/url.test.ts::$URL › constructor errors › null throw")!;
+      const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+      expect(test.covers).toContain(ref("src/url.ts#$URL.constructor"));
+      expect(test.covers.every((r) => r.startsWith("src/url.ts#$URL."))).toBe(true);
+    });
+
+    it("lists each test's covers sorted, and only for tests that ran", () => {
+      expect(results.tests.every((t) => t.covers.join("\n") === [...t.covers].sort().join("\n"))).toBe(true);
+      expect(results.tests.filter((t) => t.status === "skipped").every((t) => t.covers.length === 0)).toBe(true);
     });
   });
 
