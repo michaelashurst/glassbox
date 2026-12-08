@@ -6,9 +6,10 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 import type { DeclarationFact } from "./calls.ts";
-import { stableJsonText } from "./crawl.ts";
+import { recordTestTimes, stableJsonText } from "./crawl.ts";
 import { relativeTo } from "./files.ts";
 import { headCommit } from "./git.ts";
 
@@ -41,13 +42,23 @@ export interface TestResults {
   tests: TestResult[];
 }
 
+/** How long a test run took, in milliseconds (to 0.1 ms). Kept in crawl-timing.json, never in test-results.json. */
+export interface TestTimes {
+  /** The Vitest process, from start to exit. */
+  run: number;
+  /** The whole step: the Vitest process, and copying the hooks in, reading the reports and placing covers. */
+  total: number;
+}
+
 /**
- * Either the results, or why there are none. `unplaced` is not written to the file: the functions
- * tests ran in the repo's code outside every declaration (see coversFromRecords).
+ * Either the results, or why there are none. `unplaced` and `times` are not written to the file:
+ * the functions tests ran in the repo's code outside every declaration (see coversFromRecords),
+ * and how long the run took.
  */
-export type TestRun = { results: TestResults; unplaced: string[] } | { results: null; reason: string };
+export type TestRun = { results: TestResults; unplaced: string[]; times: TestTimes } | { results: null; reason: string };
 
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+const ms = (start: number): number => Math.round((performance.now() - start) * 10) / 10;
 const DEP_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 
 const resolveVitest = (pkgFile: string): string => createRequire(pkgFile).resolve("vitest/package.json");
@@ -215,6 +226,7 @@ const perTestDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "per-
  * run (so it imports the repo's Vitest) and added after the repo's own setup files by a reporter.
  */
 export function runTests(repoDir: string, declarations: DeclarationFact[]): TestRun {
+  const started = performance.now();
   const repo = path.resolve(repoDir);
   const vitest = findVitest(repo);
   if ("reason" in vitest) return { results: null, reason: vitest.reason };
@@ -236,11 +248,13 @@ export function runTests(repoDir: string, declarations: DeclarationFact[]): Test
       GLASSBOX_PER_TEST_SETUP: fwd(setup),
       GLASSBOX_PER_TEST_OUT: perTestOut,
     };
+    const spawned = performance.now();
     const run = spawnSync(
       process.execPath,
       [vitest.bin, "run", "--reporter=json", `--reporter=${fwd(reporter)}`, `--outputFile=${reportFile}`],
       { cwd: repo, env, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
     );
+    const vitestTime = ms(spawned);
     if (!existsSync(reportFile)) {
       const why = (run.error?.message ?? run.stderr ?? "").trim().split(/\r?\n/).slice(-5).join("\n");
       return { results: null, reason: `vitest ${vitest.version} gave no report (exit code ${run.status})${why ? `:\n${why}` : ""}` };
@@ -252,15 +266,13 @@ export function runTests(repoDir: string, declarations: DeclarationFact[]): Test
           .map((f) => JSON.parse(readFileSync(path.join(perTestOut, f), "utf8")) as PerTestRecord)
       : [];
     const { covers, unplaced } = coversFromRecords(records, repo, declarations);
-    return {
-      results: {
-        format: 1,
-        commit: headCommit(repo),
-        runner: { name: "vitest", version: vitest.version },
-        tests: testsFromReport(report, repo, covers),
-      },
-      unplaced,
+    const results: TestResults = {
+      format: 1,
+      commit: headCommit(repo),
+      runner: { name: "vitest", version: vitest.version },
+      tests: testsFromReport(report, repo, covers),
     };
+    return { results, unplaced, times: { run: vitestTime, total: ms(started) } };
   } finally {
     rmSync(tmp, { recursive: true, force: true });
     rmSync(hooks, { recursive: true, force: true });
@@ -272,7 +284,11 @@ export function testResultsText(results: TestResults): string {
   return stableJsonText(results);
 }
 
-/** Runs the repo's tests and writes `<repo>/.glassbox/test-results.json`; writes nothing when there are no results. */
+/**
+ * Runs the repo's tests and writes `<repo>/.glassbox/test-results.json`; writes nothing when there
+ * are no results. How long the run took goes into the crawl's `<repo>/.glassbox/crawl-timing.json`,
+ * when there is one, as `tests`.
+ */
 export function testsToFile(repoDir: string, declarations: DeclarationFact[]): TestRun & { file: string | null } {
   const run = runTests(repoDir, declarations);
   if (!run.results) return { ...run, file: null };
@@ -280,5 +296,6 @@ export function testsToFile(repoDir: string, declarations: DeclarationFact[]): T
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "test-results.json");
   writeFileSync(file, testResultsText(run.results));
+  recordTestTimes(repoDir, { vitest: run.results.runner.version, ...run.times });
   return { ...run, file };
 }

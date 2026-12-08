@@ -2,7 +2,7 @@
 // Facts only, no names or descriptions, and the same commit always gives the same file.
 // What each run took goes to .glassbox/crawl-timing.json beside it.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
@@ -86,6 +86,18 @@ export interface CrawlTiming {
   /** SHA-256 of facts.json's text, in hex: equal runs give equal hashes. */
   factsSha256: string;
   steps: StepTimes;
+  /** The run of the repo's tests after the crawl (not in `steps.total`), or null when none gave results. */
+  tests: TestTiming | null;
+}
+
+/** How long the run of the repo's tests took, in milliseconds (to 0.1 ms). */
+export interface TestTiming {
+  /** The version of Vitest that ran. */
+  vitest: string;
+  /** Vitest's process, from start to exit, with glassbox's per-test hook in it. */
+  run: number;
+  /** The whole step: the run, and copying the hook in, reading the reports and placing each test's covers. */
+  total: number;
 }
 
 const tsMorphVersion: string = (createRequire(import.meta.url)("ts-morph/package.json") as { version: string }).version;
@@ -179,7 +191,22 @@ export function timingOf(facts: Facts, text: string, steps: StepTimes): CrawlTim
     tools: { glassbox: version, typescript: ts.version, tsMorph: tsMorphVersion, node: process.versions.node, platform: process.platform },
     factsSha256: createHash("sha256").update(text).digest("hex"),
     steps,
+    tests: null,
   };
+}
+
+const timingText = (timing: CrawlTiming): string => JSON.stringify(timing, null, 2) + "\n";
+
+/**
+ * Adds how long the test run took to the crawl's `<repo>/.glassbox/crawl-timing.json` as `tests`.
+ * Does nothing when the repo has no crawl-timing.json. Returns the timing written, or null.
+ */
+export function recordTestTimes(repoDir: string, tests: TestTiming): CrawlTiming | null {
+  const file = path.join(path.resolve(repoDir), ".glassbox", "crawl-timing.json");
+  if (!existsSync(file)) return null;
+  const timing: CrawlTiming = { ...(JSON.parse(readFileSync(file, "utf8")) as CrawlTiming), tests };
+  writeFileSync(file, timingText(timing));
+  return timing;
 }
 
 /**
@@ -195,6 +222,6 @@ export function crawlToFile(repoDir: string): { facts: Facts; file: string; timi
   writeFileSync(file, text);
   const timing = timingOf(facts, text, steps);
   const timingFile = path.join(dir, "crawl-timing.json");
-  writeFileSync(timingFile, JSON.stringify(timing, null, 2) + "\n");
+  writeFileSync(timingFile, timingText(timing));
   return { facts, file, timing, timingFile };
 }

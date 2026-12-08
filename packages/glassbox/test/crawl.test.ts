@@ -246,6 +246,8 @@ describe("glassbox crawl <repo>", () => {
     const { total, ...steps } = timing.steps;
     expect(Object.values(timing.steps).every((t) => typeof t === "number" && t >= 0)).toBe(true);
     expect(total).toBeGreaterThanOrEqual(Object.values(steps).reduce((s, t) => s + t, 0) - 0.5);
+    // The sample has no Vitest, so no test run is timed.
+    expect(timing.tests).toBeNull();
   });
 
   it("runs as a command", () => {

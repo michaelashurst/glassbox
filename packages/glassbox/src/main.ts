@@ -65,5 +65,6 @@ export function main(args: string[], out = console.log, err = console.error): nu
       `${count("failed")} failed, ${count("skipped")} skipped (vitest ${runner.version}); ` +
       `${covered} of ${facts.declarations.length} declarations run by a test`,
   );
+  out(`glassbox: the test run took ${run.times.total} ms; in crawl-timing.json as tests`);
   return 0;
 }
