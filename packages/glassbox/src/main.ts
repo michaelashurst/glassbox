@@ -52,16 +52,18 @@ export function main(args: string[], out = console.log, err = console.error): nu
     out("glassbox: tests not run (--no-tests)");
     return 0;
   }
-  const run = testsToFile(repo);
+  const run = testsToFile(repo, facts.declarations);
   if (!run.results) {
     out(`glassbox: tests not run, no test-results.json: ${run.reason}`);
     return 0;
   }
   const { tests, runner } = run.results;
   const count = (s: string) => tests.filter((t) => t.status === s).length;
+  const covered = new Set(tests.flatMap((t) => t.covers)).size;
   out(
     `glassbox: wrote ${run.file}: ${tests.length} tests, ${count("passed")} passed, ` +
-      `${count("failed")} failed, ${count("skipped")} skipped (vitest ${runner.version})`,
+      `${count("failed")} failed, ${count("skipped")} skipped (vitest ${runner.version}); ` +
+      `${covered} of ${facts.declarations.length} declarations run by a test`,
   );
   return 0;
 }

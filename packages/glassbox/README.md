@@ -94,9 +94,18 @@ After the facts, `crawl` runs the repo's own Vitest suite once (`vitest run` in 
 
 **Each test**: its `id`, `<file>::<describe> › … › <test name>` (`<file>::<test name>` with no describe), the `file` relative to the repo, its full `name` (the part after `::`), and its `status`: `passed`, `failed` or `skipped` (Vitest's `todo` and `pending` count as skipped). When the same id comes up again in a file, as a table of cases with the same name does, the second and later get `#2`, `#3` in the reporter's order. The file holds no times or failure messages, and is written like facts.json (sorted keys, `\n`), so the same results give the same bytes.
 
+**`covers`**: the facts.json evidence refs of the declarations the test ran, sorted. glassbox takes one V8 coverage snapshot per test (its counters are cleared before the test and read after it, so after the repo's own `beforeEach` and `afterEach` hooks too), keeps the named functions with a non-zero count in the repo's files and matches each to a declaration by the name V8 gives it: a function or function const by its name, a constructor by its class's, a method by its bare name, a getter as `get x` and a setter as `set x`. So:
+
+- Module top-level code is left out, and so is a function that only runs while its module loads.
+- Anonymous functions (callbacks, object-literal arrows) can't be matched and are left out; a named function nested in a declaration counts only if it shares a declaration's name in that file.
+- Two declarations of one file that V8 names the same (a method of the same name in two classes) are both listed when either runs.
+- A skipped test covers nothing. With `test.concurrent`, tests that overlap share their snapshots.
+
+For the run, the snapshot hook is copied into `<repo>/.glassbox/per-test/` (so it uses the repo's own Vitest) and added after the repo's own `setupFiles` by a reporter that reports nothing; the folder is removed afterwards. The hook and reporter are [`src/per-test/`](src/per-test/).
+
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids) runs ufo's own Vitest, so it also needs ufo's dependencies installed:
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json)) runs ufo's own Vitest, so it also needs ufo's dependencies installed:
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo
@@ -104,4 +113,4 @@ git -C .trial/ufo checkout f06c800
 pnpm --dir .trial/ufo install
 ```
 
-`test/tests.test.ts` runs the Vitest fixture in `test/fixtures/vitest` (passing, failing, skipped, to-do and repeated-name tests) in place, with this workspace's Vitest.
+`test/tests.test.ts` runs the Vitest fixture in `test/fixtures/vitest` (passing, failing, skipped, to-do and repeated-name tests, and a class with a constructor, getter, setter and method for `covers`) in place, with this workspace's Vitest.
