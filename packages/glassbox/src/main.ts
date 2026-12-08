@@ -37,7 +37,8 @@ export function main(args: string[], out = console.log, err = console.error): nu
   const exports = facts.modules.reduce((n, m) => n + m.exports.length, 0);
   out(
     `glassbox: wrote ${file}: ${facts.modules.length} files, ${imports} imports, ${exports} exports, ` +
-      `${facts.diagnostics.length} type errors` +
+      `${facts.declarations.length} declarations, ${facts.calls.length} calls (${facts.calls.filter((c) => c.loose).length} loose), ` +
+      `${facts.boundary.exports.length} public exports, ${facts.diagnostics.length} type errors` +
       (facts.commit ? ` (commit ${facts.commit.slice(0, 7)})` : " (not in a git repo)"),
   );
   return 0;

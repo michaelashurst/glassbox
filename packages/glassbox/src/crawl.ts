@@ -3,6 +3,11 @@
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Project, ts } from "ts-morph";
+import { readBoundary } from "./boundary.ts";
+import type { BoundaryFact } from "./boundary.ts";
+import { readCalls } from "./calls.ts";
+import type { CallFact, DeclarationFact } from "./calls.ts";
+import { relativeTo } from "./files.ts";
 import { headCommit } from "./git.ts";
 import { readModules } from "./modules.ts";
 import type { DiagnosticFact, ModuleFact } from "./modules.ts";
@@ -18,6 +23,12 @@ export interface Facts {
   modules: ModuleFact[];
   /** Type errors in those files. The crawl carries on past them. */
   diagnostics: DiagnosticFact[];
+  /** Every module-level function, function const and class member in those files, sorted by key. */
+  declarations: DeclarationFact[];
+  /** Every call, `new`, getter read and function reference in those files, with loose edges marked. */
+  calls: CallFact[];
+  /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
+  boundary: BoundaryFact;
 }
 
 function loadProject(repo: string): Project {
@@ -47,14 +58,24 @@ function loadProject(repo: string): Project {
 /** Reads the repo at `repoDir` and returns its facts. */
 export function crawl(repoDir: string): Facts {
   const repo = realpathSync(path.resolve(repoDir));
-  const program = loadProject(repo).getProgram().compilerObject;
+  const project = loadProject(repo);
+  const program = project.getProgram().compilerObject;
   const { modules, diagnostics } = readModules(program, repo);
+  const listed = new Set(modules.map((m) => m.file));
+  const sources = project.getSourceFiles().filter((sf) => {
+    const rel = relativeTo(repo, sf.getFilePath());
+    return rel !== null && listed.has(rel);
+  });
+  const { declarations, calls } = readCalls(sources, repo, listed);
   return {
     format: 1,
     commit: headCommit(repo),
     crawler: { name: "glassbox", version, typescript: ts.version },
     modules,
     diagnostics,
+    declarations,
+    calls,
+    boundary: readBoundary(project, repo, listed),
   };
 }
 

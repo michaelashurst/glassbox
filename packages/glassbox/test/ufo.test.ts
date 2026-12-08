@@ -1,16 +1,20 @@
-// glassbox crawl on unjs/ufo at f06c800, checked against the crawler trial's modules.json.
+// glassbox crawl on unjs/ufo at f06c800, checked against the crawler trial's output
+// (modules.json, call-graph.json, boundary.json).
 // It needs the gitignored clone in .trial/ufo at the top of this repo, and is skipped without it:
 //   git clone https://github.com/unjs/ufo .trial/ufo && git -C .trial/ufo checkout f06c800
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { crawl } from "../src/crawl.ts";
+import type { Facts } from "../src/crawl.ts";
 import type { ImportedName } from "../src/modules.ts";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
+const trialDir = path.join(top, "docs", "research", "map-approach", "crawler-trial");
 const COMMIT = "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6";
+const readTrial = (name: string) => JSON.parse(readFileSync(path.join(trialDir, name), "utf8"));
 
 interface TrialModule {
   file: string;
@@ -18,55 +22,171 @@ interface TrialModule {
   imports: { kind: string; specifier: string; resolved: string | null; external: boolean; names: string[]; typeOnly: boolean; at: string }[];
   exports: { name: string; kind: string; declaredAt: string | null; reExported: boolean }[];
 }
+interface TrialEdge {
+  from: string;
+  to: string;
+  kind: string;
+  at: string;
+}
+interface TrialParam {
+  name: string;
+  declared: string | null;
+  type: string;
+  optional: boolean;
+  rest: boolean;
+  default: string | null;
+}
+interface TrialSignature {
+  deprecated?: true;
+  params: TrialParam[];
+  returns: { declared: string | null; type: string };
+  typeParameters: string[];
+}
+interface TrialExport {
+  name: string;
+  declaredAt: string;
+  summary: string | null;
+  tags: string[];
+  kind: string;
+  signatures?: TrialSignature[];
+  constructor?: TrialSignature[];
+  members?: { name: string; kind: string; type: string | null }[];
+  written?: string | null;
+  properties?: { name: string; type: string; optional: boolean }[];
+  throws?: { what: string; at: string }[];
+}
 
 // The trial wrote names as local names, "* as ns" for a namespace and "*" for `export *`.
 const trialName = (n: ImportedName): string => (n.name === "*" ? (n.as ? `* as ${n.as}` : "*") : (n.as ?? n.name));
+const isInternal = (to: string): boolean => !to.startsWith("lib:") && !to.startsWith("unresolved:");
 
 describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on unjs/ufo", () => {
-  const trial: TrialModule[] = JSON.parse(
-    readFileSync(path.join(top, "docs", "research", "map-approach", "crawler-trial", "modules.json"), "utf8"),
-  ).files.filter((m: TrialModule) => m.file.startsWith("src/"));
-  const facts = crawl(ufo);
+  let facts: Facts;
+  // Crawled here, not in the describe body, so a missing clone skips the suite instead of failing it.
+  beforeAll(() => {
+    facts = crawl(ufo);
+  });
 
   it("is at the trial's commit", () => {
     expect(facts.commit).toBe(COMMIT);
   });
 
-  it("lists the same source files as the trial, and no tests", () => {
-    expect(facts.modules.map((m) => m.file)).toEqual(trial.map((m) => m.file));
+  describe("modules", () => {
+    const trial: TrialModule[] = readTrial("modules.json").files.filter((m: TrialModule) => m.file.startsWith("src/"));
+
+    it("lists the same source files as the trial, and no tests", () => {
+      expect(facts.modules.map((m) => m.file)).toEqual(trial.map((m) => m.file));
+    });
+
+    it("finds the trial's imports and exports in every file", () => {
+      for (const want of trial) {
+        const got = facts.modules.find((m) => m.file === want.file)!;
+        expect(got.lines, want.file).toBe(want.lines);
+        expect(
+          got.imports.map((i) => ({
+            kind: i.kind,
+            specifier: i.specifier,
+            resolved: i.resolved,
+            external: i.external,
+            names: i.names.map(trialName),
+            typeOnly: i.typeOnly,
+            at: `${want.file}:${i.line}`,
+          })),
+          want.file,
+        ).toEqual(want.imports);
+        expect(
+          got.exports.map((e) => ({
+            name: e.name,
+            kind: e.kind,
+            declaredAt: e.file === null ? null : `${e.file}:${e.line}`,
+            reExported: e.reExported,
+          })),
+          want.file,
+        ).toEqual(want.exports);
+      }
+    });
+
+    it("resolves the 60 public exports of src/index.ts through export *", () => {
+      const index = facts.modules.find((m) => m.file === "src/index.ts")!;
+      expect(index.exports).toHaveLength(60);
+      expect(index.exports.every((e) => e.reExported && e.file !== null && e.line !== null)).toBe(true);
+    });
   });
 
-  it("finds the trial's imports and exports in every file", () => {
-    for (const want of trial) {
-      const got = facts.modules.find((m) => m.file === want.file)!;
-      expect(got.lines, want.file).toBe(want.lines);
-      expect(
-        got.imports.map((i) => ({
-          kind: i.kind,
-          specifier: i.specifier,
-          resolved: i.resolved,
-          external: i.external,
-          names: i.names.map(trialName),
-          typeOnly: i.typeOnly,
-          at: `${want.file}:${i.line}`,
-        })),
-        want.file,
-      ).toEqual(want.imports);
-      expect(
-        got.exports.map((e) => ({
-          name: e.name,
-          kind: e.kind,
-          declaredAt: e.file === null ? null : `${e.file}:${e.line}`,
-          reExported: e.reExported,
-        })),
-        want.file,
-      ).toEqual(want.exports);
-    }
+  describe("call graph", () => {
+    const trial: { nodes: { key: string; lines: [number, number]; exported: boolean }[]; edges: TrialEdge[] } = readTrial("call-graph.json");
+
+    it("finds the trial's 71 declarations, at the same lines", () => {
+      expect(facts.declarations).toHaveLength(71);
+      expect(facts.declarations.map((d) => [d.key, d.line, d.endLine, d.exported])).toEqual(
+        trial.nodes.map((n) => [n.key, n.lines[0], n.lines[1], n.exported]),
+      );
+    });
+
+    it("has the trial's counts: 277 edges, 133 between ufo's own declarations, 135 into libraries, 9 unresolved", () => {
+      const internal = facts.calls.filter((c) => isInternal(c.to));
+      expect(facts.calls).toHaveLength(277);
+      expect(internal).toHaveLength(133);
+      expect(new Set(internal.map((c) => `${c.from}>${c.to}`)).size).toBe(107);
+      expect(facts.calls.filter((c) => c.to.startsWith("lib:"))).toHaveLength(135);
+      expect(facts.calls.filter((c) => c.to.startsWith("unresolved:"))).toHaveLength(9);
+      const byKind = (k: string) => internal.filter((c) => c.kind === k).length;
+      expect([byKind("call"), byKind("new"), byKind("getter"), byKind("reference")]).toEqual([122, 1, 10, 0]);
+    });
+
+    it("marks the 9 unresolved edges and the trial's 11 edges to callbacks or aliased library functions as loose", () => {
+      const loose = facts.calls.filter((c) => c.loose);
+      expect(loose).toHaveLength(20);
+      expect([...new Set(loose.filter((c) => isInternal(c.to)).map((c) => c.to))].sort()).toEqual([
+        "src/punycode.ts#e",
+        "src/punycode.ts#r",
+        "src/punycode.ts#t<Parameter:31>",
+        "src/utils.ts#predicate<Parameter:368>",
+      ]);
+    });
+
+    it("finds the trial's edges, at the same call sites", () => {
+      // The trial cited a getter read at the start of `obj.prop`; glassbox cites `prop`'s own line.
+      const edge = (from: string, to: string, kind: string, line: number) => `${from} ${to} ${kind}${kind === "getter" ? "" : ` :${line}`}`;
+      const got = facts.calls.map((c) => edge(c.from, c.to, c.kind, c.line)).sort();
+      const want = trial.edges.map((e) => edge(e.from, e.to, e.kind, Number(e.at.split(":").at(-1)))).sort();
+      expect(got).toEqual(want);
+    });
   });
 
-  it("resolves the 60 public exports of src/index.ts through export *", () => {
-    const index = facts.modules.find((m) => m.file === "src/index.ts")!;
-    expect(index.exports).toHaveLength(60);
-    expect(index.exports.every((e) => e.reExported && e.file !== null && e.line !== null)).toBe(true);
+  describe("public boundary", () => {
+    const trial: { exports: TrialExport[] } = readTrial("boundary.json");
+    const params = (s: TrialSignature) => ({ ...(s.deprecated ? { deprecated: true } : {}), params: s.params, returns: s.returns, typeParameters: s.typeParameters });
+
+    it("takes src/index.ts as the entry and finds its 60 exports", () => {
+      expect(facts.boundary.entries).toEqual(["src/index.ts"]);
+      expect(facts.boundary.exports.map((e) => e.name)).toEqual(trial.exports.map((e) => e.name));
+    });
+
+    it("reads the trial's signatures, docs and throws for every export", () => {
+      for (const want of trial.exports) {
+        const got = facts.boundary.exports.find((e) => e.name === want.name)!;
+        expect(`${got.file}:${got.line}`, want.name).toBe(want.declaredAt);
+        expect(got.summary, want.name).toBe(want.summary?.trim() || null);
+        expect(got.tags.map((t) => t.name), want.name).toEqual(want.tags);
+        if (want.signatures) expect(got.signatures?.map(params), want.name).toEqual(want.signatures.map(params));
+        if (want.constructor && Array.isArray(want.constructor)) {
+          expect(got.constructors?.map(params), want.name).toEqual(want.constructor.map(params));
+          expect(got.members?.map((m) => [m.name, m.type]), want.name).toEqual(want.members!.map((m) => [m.name, m.type]));
+        }
+        if (want.written !== undefined && want.written !== null) expect(got.written, want.name).toBe(want.written);
+        for (const p of want.properties ?? []) {
+          expect(got.members, want.name).toContainEqual({ name: p.name, kind: "property", type: p.type, optional: p.optional });
+        }
+        expect(
+          got.throws.map((t) => `${t.what} ${got.file}:${t.line}`),
+          want.name,
+        ).toEqual((want.throws ?? []).map((t) => `${t.what} ${t.at}`));
+      }
+    });
+
+    it("finds no runtime-schema imports, as the trial didn't", () => {
+      expect(facts.boundary.exports.every((e) => e.schemaImports.length === 0)).toBe(true);
+    });
   });
 });
