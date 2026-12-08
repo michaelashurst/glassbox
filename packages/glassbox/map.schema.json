@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "glassbox map",
+  "description": "The shape of .glassbox/map.yaml, format 1 (docs/recommendation/map-file.md §2). Every claim cites evidence: components, behaviours, inputs, outputs and connections need at least one ref.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["glassbox", "repo", "commit", "generator", "components", "connections", "tests", "unassigned", "gaps"],
+  "properties": {
+    "glassbox": { "description": "The format version.", "const": 1 },
+    "repo": { "$ref": "#/definitions/text" },
+    "commit": { "description": "The commit the map describes.", "type": "string", "pattern": "^[0-9a-f]{7,64}$" },
+    "generator": {
+      "description": "What made the map, so a diff can tell the code changing from the tool changing.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crawler", "model", "prompt"],
+      "properties": {
+        "crawler": { "$ref": "#/definitions/text" },
+        "model": { "$ref": "#/definitions/text" },
+        "prompt": { "description": "A hash of the prompt used.", "$ref": "#/definitions/text" }
+      }
+    },
+    "components": { "type": "array", "items": { "$ref": "#/definitions/component" } },
+    "connections": { "type": "array", "items": { "$ref": "#/definitions/connection" } },
+    "tests": { "type": "array", "items": { "$ref": "#/definitions/test" } },
+    "unassigned": {
+      "description": "Source files in no component, with why.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "why"],
+        "properties": {
+          "file": { "$ref": "#/definitions/text" },
+          "why": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "gaps": { "type": "array", "items": { "$ref": "#/definitions/gap" } }
+  },
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "evidenceRef": {
+      "description": "<path>#<symbol>@<hash>: a file and a symbol (or * for the whole file) and the first 6 hex characters of a SHA-256 of its source text.",
+      "type": "string",
+      "pattern": "^[^#]+#[^#@]+@[0-9a-f]{6}$"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/evidenceRef" }
+    },
+    "behaviourId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$" },
+    "testRef": {
+      "description": "A test id, <file>::<describe path> › <test name>[#<n>], or a group, <file>::<describe path> › *.",
+      "type": "string",
+      "pattern": "^\\S.*::.+$"
+    },
+    "port": {
+      "description": "An input or an output of a component.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/definitions/slug" },
+        "name": { "$ref": "#/definitions/text" },
+        "type": { "description": "The TypeScript type at the boundary.", "$ref": "#/definitions/text" },
+        "evidence": { "$ref": "#/definitions/evidenceRefs" }
+      }
+    },
+    "behaviour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "evidence", "verified_by", "status"],
+      "properties": {
+        "id": { "description": "<component-id>/<slug>.", "$ref": "#/definitions/behaviourId" },
+        "text": { "$ref": "#/definitions/text" },
+        "evidence": { "$ref": "#/definitions/evidenceRefs" },
+        "verified_by": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/testRef" } },
+        "status": { "enum": ["verified", "failing", "skipped", "unverified"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "summary", "code", "inputs", "outputs", "behaviours"],
+      "properties": {
+        "id": { "$ref": "#/definitions/slug" },
+        "name": { "$ref": "#/definitions/text" },
+        "summary": { "$ref": "#/definitions/text" },
+        "code": { "$ref": "#/definitions/evidenceRefs" },
+        "inputs": { "type": "array", "items": { "$ref": "#/definitions/port" } },
+        "outputs": { "type": "array", "items": { "$ref": "#/definitions/port" } },
+        "behaviours": { "type": "array", "items": { "$ref": "#/definitions/behaviour" } }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "carries", "type", "kind", "evidence"],
+      "properties": {
+        "id": {
+          "description": "<from>--<to>--<slug>.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "from": { "$ref": "#/definitions/slug" },
+        "to": { "$ref": "#/definitions/slug" },
+        "carries": { "$ref": "#/definitions/text" },
+        "type": { "$ref": "#/definitions/text" },
+        "kind": { "enum": ["call", "http", "event", "queue", "db"] },
+        "evidence": { "$ref": "#/definitions/evidenceRefs" }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "file", "name", "status", "verifies", "covers"],
+      "properties": {
+        "id": { "$ref": "#/definitions/testRef" },
+        "file": { "$ref": "#/definitions/text" },
+        "name": { "$ref": "#/definitions/text" },
+        "status": { "enum": ["passed", "failed", "skipped"] },
+        "verifies": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/behaviourId" } },
+        "covers": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/evidenceRef" } }
+      }
+    },
+    "gap": {
+      "description": "A gap the generator worked out, or one of Claude's open questions. Only an open question may leave out ref.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "note"],
+      "properties": {
+        "kind": { "enum": ["unverified-behaviour", "test-verifies-nothing-stated", "uncovered-code", "stale-evidence", "open-question"] },
+        "ref": { "description": "A behaviour id, test id, evidence ref or file.", "$ref": "#/definitions/text" },
+        "note": { "$ref": "#/definitions/text" }
+      },
+      "if": { "properties": { "kind": { "not": { "const": "open-question" } } } },
+      "then": { "required": ["ref"] }
+    }
+  }
+}
