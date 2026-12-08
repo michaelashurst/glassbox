@@ -17,6 +17,10 @@ export interface DeclarationFact {
   file: string;
   line: number;
   endLine: number;
+  /** The column it starts at on `line`, after any leading comments: UTF-16 code units from 0, so the same for CRLF and LF. */
+  column: number;
+  /** The column just past its last character on `endLine`, in the same units. */
+  endColumn: number;
 }
 
 export interface CallFact {
@@ -222,6 +226,8 @@ export function readCalls(
           file: fileOf(node),
           line: node.getStartLineNumber(),
           endLine: node.getEndLineNumber(),
+          column: sf.compilerNode.getLineAndCharacterOfPosition(node.getStart()).character,
+          endColumn: sf.compilerNode.getLineAndCharacterOfPosition(node.getEnd()).character,
         });
       }
 

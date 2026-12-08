@@ -6,9 +6,10 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { headCommit } from "../src/git.ts";
 import { main } from "../src/main.ts";
+import { crawlToFile } from "../src/crawl.ts";
 import type { DeclarationFact } from "../src/calls.ts";
 import type { Facts } from "../src/crawl.ts";
-import { coversFromRecords, findVitest, refsByV8Name, testsFromReport } from "../src/tests.ts";
+import { coversFromRecords, declarationPlacer, findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -46,44 +47,67 @@ describe("testsFromReport", () => {
 
 describe("covers from the per-test snapshots", () => {
   const repo = path.resolve("/repo");
-  const decl = (key: string, kind: DeclarationFact["kind"]): DeclarationFact => ({
+  // src/a.ts:
+  //  1 export function run() {
+  //  2   return [1].map((x) => x);
+  //  3 }
+  //  4 export const ops = { inc: (x) => x + 1 };
+  //  5 export class Box {
+  //  6   open() { return () => 1; }
+  //  7 }
+  //  8 export class Bag {
+  //  9   open() { return 2; }
+  // 10 }
+  const decl = (key: string, kind: DeclarationFact["kind"], [line, column]: number[], [endLine, endColumn]: number[]): DeclarationFact => ({
     key,
     ref: `${key}@abc123`,
     kind,
     exported: true,
     file: key.slice(0, key.indexOf("#")),
-    line: 1,
-    endLine: 1,
+    line,
+    endLine,
+    column,
+    endColumn,
   });
   const declarations = [
-    decl("src/a.ts#run", "function"),
-    decl("src/a.ts#arrow", "variable"),
-    decl("src/a.ts#Box.constructor", "constructor"),
-    decl("src/a.ts#Box.size", "getter"),
-    decl("src/a.ts#Box.size(set)", "setter"),
-    decl("src/a.ts#Box.open", "method"),
-    decl("src/a.ts#Bag.open", "method"),
+    decl("src/a.ts#run", "function", [1, 0], [3, 1]),
+    decl("src/a.ts#Box.open", "method", [6, 2], [6, 28]),
+    decl("src/a.ts#Bag.open", "method", [9, 2], [9, 22]),
   ];
+  const at = (line: number, column: number, name = "") => ({ file: "src/a.ts", line, column, name });
 
-  it("names each declaration as V8 does, and keeps both when two share a name", () => {
-    expect(Object.fromEntries(refsByV8Name(declarations))).toEqual({
-      "src/a.ts#run": ["src/a.ts#run@abc123"],
-      "src/a.ts#arrow": ["src/a.ts#arrow@abc123"],
-      "src/a.ts#Box": ["src/a.ts#Box.constructor@abc123"],
-      "src/a.ts#get size": ["src/a.ts#Box.size@abc123"],
-      "src/a.ts#set size": ["src/a.ts#Box.size(set)@abc123"],
-      "src/a.ts#open": ["src/a.ts#Box.open@abc123", "src/a.ts#Bag.open@abc123"],
-    });
+  it("places a function in the declaration whose span holds its start", () => {
+    const place = declarationPlacer(declarations);
+    // `run` itself, the arrow inside it, and the arrow inside Box's `open`.
+    expect(place(at(1, 7, "run"))?.key).toBe("src/a.ts#run");
+    expect(place(at(2, 17))?.key).toBe("src/a.ts#run");
+    expect(place(at(6, 18))?.key).toBe("src/a.ts#Box.open");
+    // Two methods V8 names the same are told apart by where they are.
+    expect(place(at(9, 2, "open"))?.key).toBe("src/a.ts#Bag.open");
+    // A span holds its first place and not the one just past its end.
+    expect(place(at(3, 0))?.key).toBe("src/a.ts#run");
+    expect(place(at(3, 1))).toBeNull();
+    // In no declaration: an arrow in a top-level object, a class's own body, a file with none.
+    expect(place(at(4, 26, "inc"))).toBeNull();
+    expect(place(at(5, 17, "<instance_members_initializer>"))).toBeNull();
+    expect(place({ file: "src/b.ts", line: 1, column: 0, name: "" })).toBeNull();
   });
 
-  it("joins the records to the tests' ids, sorts the refs and drops names that aren't declarations", () => {
-    const covers = coversFromRecords(
+  it("takes the innermost declaration when spans nest", () => {
+    const outer = decl("src/a.ts#outer", "function", [1, 0], [10, 1]);
+    expect(declarationPlacer([outer, ...declarations])(at(2, 17))?.key).toBe("src/a.ts#run");
+    expect(declarationPlacer([...declarations, outer])(at(2, 17))?.key).toBe("src/a.ts#run");
+    expect(declarationPlacer([outer, ...declarations])(at(5, 17))?.key).toBe("src/a.ts#outer");
+  });
+
+  it("joins the records to the tests' ids, sorts the refs and lists what is in no declaration", () => {
+    const { covers, unplaced } = coversFromRecords(
       [
         {
           file: path.join(repo, "test", "a.test.ts"),
           tests: [
-            { name: "s › t", ran: ["src/a.ts#run", "src/a.ts#Box", "src/a.ts#helper", "src/b.ts#run"] },
-            { name: "s › t", ran: ["src/a.ts#set size", "src/a.ts#arrow"] },
+            { name: "s › t", ran: [at(6, 18), at(1, 7, "run"), at(2, 17), { file: "test/a.test.ts", line: 3, column: 2, name: "" }] },
+            { name: "s › t", ran: [at(4, 26, "inc"), at(5, 17, "<instance_members_initializer>"), at(4, 20)] },
             { name: "skipped", ran: null },
           ],
         },
@@ -92,10 +116,61 @@ describe("covers from the per-test snapshots", () => {
       declarations,
     );
     expect(Object.fromEntries(covers)).toEqual({
-      "test/a.test.ts::s › t": ["src/a.ts#Box.constructor@abc123", "src/a.ts#run@abc123"],
-      "test/a.test.ts::s › t#2": ["src/a.ts#Box.size(set)@abc123", "src/a.ts#arrow@abc123"],
+      "test/a.test.ts::s › t": ["src/a.ts#Box.open@abc123", "src/a.ts#run@abc123"],
+      "test/a.test.ts::s › t#2": [],
       "test/a.test.ts::skipped": [],
     });
+    // The test file's own callback is not listed: the file has no declarations.
+    expect(unplaced).toEqual(["src/a.ts:4:20 (anonymous)", "src/a.ts:4:26 inc", "src/a.ts:5:17 <instance_members_initializer>"]);
+  });
+});
+
+describe("covers in a repo built from arrow callbacks", () => {
+  const arrows = path.join(here, "fixtures", "arrows");
+  let facts: Facts;
+  let run: ReturnType<typeof testsToFile>;
+  beforeAll(() => {
+    rmSync(path.join(arrows, ".glassbox"), { recursive: true, force: true });
+    facts = crawlToFile(arrows).facts;
+    run = testsToFile(arrows, facts.declarations);
+  });
+  afterAll(() => {
+    rmSync(path.join(arrows, ".glassbox"), { recursive: true, force: true });
+  });
+
+  it("counts each callback in the declaration it is written in, through Vite's source map", () => {
+    if (!run.results) throw new Error(run.reason);
+    const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+    expect(Object.fromEntries(run.results.tests.map((t) => [t.name, t.covers]))).toEqual({
+      // makeAdder's outer arrow ran while the test file loaded; the test ran only the inner one.
+      "arrows › runs only the inner arrow": [ref("src/arrows.ts#makeAdder")],
+      "arrows › totals through a reduce callback": [ref("src/arrows.ts#total")],
+      // `twice` is a named function nested in evens, not a declaration of its own.
+      "arrows › doubles the evens through a named nested function": [ref("src/arrows.ts#evens")],
+      // Bag's `size` is not run, nor Box's `size` of the same name.
+      "arrows › sorts a bag through a compare arrow": [ref("src/arrows.ts#Bag.constructor"), ref("src/arrows.ts#Bag.sorted")].sort(),
+      // Vite's export getter for makeAdder ran, and is dropped.
+      "arrows › reads an export without calling it": [],
+      "arrows › calls an arrow in a top-level object": [],
+      // Vitest's wrapper around lazy.ts ran, and is dropped.
+      "arrows › imports a module during the test": [],
+    });
+  });
+
+  it("drops Vitest's wrapper and Vite's export getters, and lists only the repo's own functions outside declarations", () => {
+    if (!run.results) throw new Error(run.reason);
+    // The column is where the map's nearest mark before the function is (`inc`, `map`), so only lines are checked.
+    const lineOf = (file: string, text: string) =>
+      readFileSync(path.join(arrows, file), "utf8")
+        .split(/\r?\n/)
+        .findIndex((l) => l.includes(text)) + 1;
+    expect(run.unplaced.map((u) => u.replace(/:\d+ /, " "))).toEqual([
+      // Bag's field initialiser starts in its class body, outside its members.
+      `src/arrows.ts:${lineOf("src/arrows.ts", "export class Bag {")} <instance_members_initializer>`,
+      `src/arrows.ts:${lineOf("src/arrows.ts", "inc:")} inc`,
+      // Ran while lazy.ts loaded, during the test.
+      `src/lazy.ts:${lineOf("src/lazy.ts", ".map(")} (anonymous)`,
+    ]);
   });
 });
 
