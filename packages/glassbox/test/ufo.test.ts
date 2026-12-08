@@ -145,6 +145,14 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
       ]);
     });
 
+    it("gives every declaration an evidence ref, and cites every edge that has a repo callee by it", () => {
+      const refs = new Set(facts.declarations.map((d) => d.ref));
+      expect(facts.declarations.every((d) => /^[^@]+@[0-9a-f]{6}$/.test(d.ref) && d.ref.startsWith(`${d.key}@`))).toBe(true);
+      expect(facts.calls.filter((c) => c.toRef !== null).every((c) => refs.has(c.toRef!) || c.toRef!.startsWith(`${c.to}@`))).toBe(true);
+      expect(facts.calls.filter((c) => !c.loose && isInternal(c.to)).every((c) => c.toRef !== null)).toBe(true);
+      expect(facts.calls.every((c) => refs.has(c.fromRef) || c.fromRef.startsWith(`${c.file}#*@`))).toBe(true);
+    });
+
     it("finds the trial's edges, at the same call sites", () => {
       // The trial cited a getter read at the start of `obj.prop`; glassbox cites `prop`'s own line.
       const edge = (from: string, to: string, kind: string, line: number) => `${from} ${to} ${kind}${kind === "getter" ? "" : ` :${line}`}`;

@@ -3,6 +3,7 @@
 import { isBuiltin } from "node:module";
 import { ts } from "ts-morph";
 import { inNodeModules, isTestFile, relativeTo } from "./files.ts";
+import { declarationRef, fileRef } from "./refs.ts";
 
 /** One name an import or re-export brings in: `name` as the other module exports it. */
 export interface ImportedName {
@@ -39,10 +40,14 @@ export interface ExportFact {
   reExported: boolean;
   /** Declared in a package, not in the repo. */
   external: boolean;
+  /** The evidence ref of what it exports, `<file>#<name as declared>@<hash>`; null when `file` is null. */
+  ref: string | null;
 }
 
 export interface ModuleFact {
   file: string;
+  /** The evidence ref of the whole file, `<file>#*@<hash>`. */
+  ref: string;
   /** The number of the file's last line. */
   lines: number;
   imports: ImportFact[];
@@ -171,11 +176,12 @@ export function readModules(program: ts.Program, repo: string): { modules: Modul
         line: decl && declSf && declFile !== null ? line(declSf, decl.getStart(declSf)) : null,
         reExported: declFile !== null && declFile !== file,
         external: !!decl && declFile === null,
+        ref: decl && declFile !== null ? declarationRef(declFile, decl) : null,
       });
     }
     exports.sort((a, b) => compare(a.name, b.name));
 
-    modules.push({ file, lines: line(sf, sf.end), imports, exports });
+    modules.push({ file, ref: fileRef(file, sf), lines: line(sf, sf.end), imports, exports });
   }
   modules.sort((a, b) => compare(a.file, b.file));
 
