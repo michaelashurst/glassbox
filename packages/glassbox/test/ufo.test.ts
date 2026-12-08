@@ -2,11 +2,12 @@
 // (modules.json, call-graph.json, boundary.json).
 // It needs the gitignored clone in .trial/ufo at the top of this repo, and is skipped without it:
 //   git clone https://github.com/unjs/ufo .trial/ufo && git -C .trial/ufo checkout f06c800
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import { crawl } from "../src/crawl.ts";
+import { crawlToFile } from "../src/crawl.ts";
 import type { Facts } from "../src/crawl.ts";
 import type { ImportedName } from "../src/modules.ts";
 
@@ -62,13 +63,22 @@ const isInternal = (to: string): boolean => !to.startsWith("lib:") && !to.starts
 
 describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on unjs/ufo", () => {
   let facts: Facts;
+  let firstText: string;
   // Crawled here, not in the describe body, so a missing clone skips the suite instead of failing it.
   beforeAll(() => {
-    facts = crawl(ufo);
+    const { facts: got, file } = crawlToFile(ufo);
+    facts = got;
+    firstText = readFileSync(file, "utf8");
   });
 
   it("is at the trial's commit", () => {
     expect(facts.commit).toBe(COMMIT);
+  });
+
+  it("writes a byte-identical facts.json on a second crawl, and its hash to crawl-timing.json", () => {
+    const { file, timing } = crawlToFile(ufo);
+    expect(readFileSync(file, "utf8")).toBe(firstText);
+    expect(timing.factsSha256).toBe(createHash("sha256").update(firstText).digest("hex"));
   });
 
   describe("modules", () => {
