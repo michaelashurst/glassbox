@@ -214,7 +214,7 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
   describe.skipIf(!existsSync(path.join(ufo, "node_modules", "vitest", "package.json")))("test results", () => {
     let results: TestResults;
     beforeAll(() => {
-      const run = testsToFile(ufo);
+      const run = testsToFile(ufo, facts.declarations);
       if (!run.results) throw new Error(run.reason);
       results = run.results;
     }, 300_000);
@@ -234,6 +234,26 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
       expect(repeated).toHaveLength(2);
       expect(repeated.every((id) => id.endsWith("#2"))).toBe(true);
       expect(repeated).toContain("test/query.test.ts::withQuery › /?test with {}#2");
+    });
+
+    it("covers 69 of the 71 declarations, all but punycode's s and createURL, as in the trial", () => {
+      const covered = new Set(results.tests.flatMap((t) => t.covers));
+      const refs = new Set(facts.declarations.map((d) => d.ref));
+      expect([...covered].every((r) => refs.has(r))).toBe(true);
+      expect(covered.size).toBe(69);
+      expect(facts.declarations.filter((d) => !covered.has(d.ref)).map((d) => d.key)).toEqual(readTrial("checks.json").perTestCoverage.declarationsNeverRun);
+      expect(facts.declarations.filter((d) => !covered.has(d.ref)).map((d) => d.key)).toEqual(["src/punycode.ts#s", "src/url.ts#createURL"]);
+    });
+
+    it("gives withBase › \"/\" + \"/\" exactly isEmptyURL and withBase", () => {
+      const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+      const test = results.tests.find((t) => t.id === 'test/base.test.ts::withBase › "/" + "/"')!;
+      expect(test.covers).toEqual([ref("src/utils.ts#isEmptyURL"), ref("src/utils.ts#withBase")].sort());
+    });
+
+    it("lists each test's covers sorted, and only for tests that ran", () => {
+      expect(results.tests.every((t) => t.covers.join("\n") === [...t.covers].sort().join("\n"))).toBe(true);
+      expect(results.tests.filter((t) => t.status === "skipped").every((t) => t.covers.length === 0)).toBe(true);
     });
   });
 

@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { headCommit } from "../src/git.ts";
 import { main } from "../src/main.ts";
-import { findVitest, testsFromReport } from "../src/tests.ts";
+import type { DeclarationFact } from "../src/calls.ts";
+import type { Facts } from "../src/crawl.ts";
+import { coversFromRecords, findVitest, refsByV8Name, testsFromReport } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -32,13 +34,68 @@ describe("testsFromReport", () => {
       repo,
     );
     expect(tests).toEqual([
-      { id: "test/a.test.ts::x › y › same", file: "test/a.test.ts", name: "x › y › same", status: "passed" },
-      { id: "test/a.test.ts::top", file: "test/a.test.ts", name: "top", status: "skipped" },
-      { id: "test/a.test.ts::x › y › same#2", file: "test/a.test.ts", name: "x › y › same", status: "skipped" },
-      { id: "test/a.test.ts::x › y › same#3", file: "test/a.test.ts", name: "x › y › same", status: "skipped" },
-      { id: "test/b.test.ts::b › z", file: "test/b.test.ts", name: "b › z", status: "passed" },
-      { id: "test/b.test.ts::b › a", file: "test/b.test.ts", name: "b › a", status: "failed" },
+      { id: "test/a.test.ts::x › y › same", file: "test/a.test.ts", name: "x › y › same", status: "passed", covers: [] },
+      { id: "test/a.test.ts::top", file: "test/a.test.ts", name: "top", status: "skipped", covers: [] },
+      { id: "test/a.test.ts::x › y › same#2", file: "test/a.test.ts", name: "x › y › same", status: "skipped", covers: [] },
+      { id: "test/a.test.ts::x › y › same#3", file: "test/a.test.ts", name: "x › y › same", status: "skipped", covers: [] },
+      { id: "test/b.test.ts::b › z", file: "test/b.test.ts", name: "b › z", status: "passed", covers: [] },
+      { id: "test/b.test.ts::b › a", file: "test/b.test.ts", name: "b › a", status: "failed", covers: [] },
     ]);
+  });
+});
+
+describe("covers from the per-test snapshots", () => {
+  const repo = path.resolve("/repo");
+  const decl = (key: string, kind: DeclarationFact["kind"]): DeclarationFact => ({
+    key,
+    ref: `${key}@abc123`,
+    kind,
+    exported: true,
+    file: key.slice(0, key.indexOf("#")),
+    line: 1,
+    endLine: 1,
+  });
+  const declarations = [
+    decl("src/a.ts#run", "function"),
+    decl("src/a.ts#arrow", "variable"),
+    decl("src/a.ts#Box.constructor", "constructor"),
+    decl("src/a.ts#Box.size", "getter"),
+    decl("src/a.ts#Box.size(set)", "setter"),
+    decl("src/a.ts#Box.open", "method"),
+    decl("src/a.ts#Bag.open", "method"),
+  ];
+
+  it("names each declaration as V8 does, and keeps both when two share a name", () => {
+    expect(Object.fromEntries(refsByV8Name(declarations))).toEqual({
+      "src/a.ts#run": ["src/a.ts#run@abc123"],
+      "src/a.ts#arrow": ["src/a.ts#arrow@abc123"],
+      "src/a.ts#Box": ["src/a.ts#Box.constructor@abc123"],
+      "src/a.ts#get size": ["src/a.ts#Box.size@abc123"],
+      "src/a.ts#set size": ["src/a.ts#Box.size(set)@abc123"],
+      "src/a.ts#open": ["src/a.ts#Box.open@abc123", "src/a.ts#Bag.open@abc123"],
+    });
+  });
+
+  it("joins the records to the tests' ids, sorts the refs and drops names that aren't declarations", () => {
+    const covers = coversFromRecords(
+      [
+        {
+          file: path.join(repo, "test", "a.test.ts"),
+          tests: [
+            { name: "s › t", ran: ["src/a.ts#run", "src/a.ts#Box", "src/a.ts#helper", "src/b.ts#run"] },
+            { name: "s › t", ran: ["src/a.ts#set size", "src/a.ts#arrow"] },
+            { name: "skipped", ran: null },
+          ],
+        },
+      ],
+      repo,
+      declarations,
+    );
+    expect(Object.fromEntries(covers)).toEqual({
+      "test/a.test.ts::s › t": ["src/a.ts#Box.constructor@abc123", "src/a.ts#run@abc123"],
+      "test/a.test.ts::s › t#2": ["src/a.ts#Box.size(set)@abc123", "src/a.ts#arrow@abc123"],
+      "test/a.test.ts::skipped": [],
+    });
   });
 });
 
@@ -70,13 +127,54 @@ describe("glassbox crawl runs the repo's Vitest", () => {
       ["test/add.test.ts::add › wrong on purpose › fails", "failed"],
       ["test/add.test.ts::add › is skipped", "skipped"],
       ["test/add.test.ts::add › is to do", "skipped"],
+      ["test/counter.test.ts::Counter › counts up from its start", "passed"],
+      ["test/counter.test.ts::Counter › can be set", "passed"],
+      ["test/counter.test.ts::doubles a sum", "passed"],
     ]);
-    expect(results.tests[3]).toEqual({ id: "test/add.test.ts::add › adds 0 and 0#2", file: "test/add.test.ts", name: "add › adds 0 and 0", status: "passed" });
+    expect(results.tests[3]).toMatchObject({ id: "test/add.test.ts::add › adds 0 and 0#2", file: "test/add.test.ts", name: "add › adds 0 and 0", status: "passed" });
+  });
+
+  it("gives each test the refs of the declarations it ran, from facts.json, sorted", () => {
+    const facts: Facts = JSON.parse(readFileSync(path.join(fixture, ".glassbox", "facts.json"), "utf8"));
+    const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+    const add = ref("src/add.ts#add");
+    const results: TestResults = JSON.parse(first);
+    expect(Object.fromEntries(results.tests.map((t) => [t.id, t.covers]))).toEqual({
+      "src/add.test.ts::no describe around it": [add],
+      "test/add.test.ts::add › adds two numbers": [add],
+      "test/add.test.ts::add › adds 0 and 0": [add],
+      "test/add.test.ts::add › adds 0 and 0#2": [add],
+      // A failing test ran what it ran.
+      "test/add.test.ts::add › wrong on purpose › fails": [add],
+      "test/add.test.ts::add › is skipped": [],
+      "test/add.test.ts::add › is to do": [],
+      // Constructor, method and getter; the `#n = 0` field initialiser is not a declaration.
+      "test/counter.test.ts::Counter › counts up from its start": [
+        ref("src/counter.ts#Counter.bump"),
+        ref("src/counter.ts#Counter.constructor"),
+        ref("src/counter.ts#Counter.value"),
+      ].sort(),
+      "test/counter.test.ts::Counter › can be set": [
+        ref("src/counter.ts#Counter.constructor"),
+        ref("src/counter.ts#Counter.value"),
+        ref("src/counter.ts#Counter.value(set)"),
+      ].sort(),
+      // `atLoad` ran while the module loaded, which is top-level code: no test covers it.
+      "test/counter.test.ts::doubles a sum": [add, ref("src/counter.ts#double")].sort(),
+    });
+    const covered = new Set(results.tests.flatMap((t) => t.covers));
+    expect(facts.declarations.filter((d) => !covered.has(d.ref)).map((d) => d.key)).toEqual(["src/counter.ts#atLoad", "src/counter.ts#neverCalled"]);
+  });
+
+  it("leaves nothing of its per-test hooks in the repo", () => {
+    expect(existsSync(path.join(fixture, ".glassbox", "per-test"))).toBe(false);
   });
 
   it("doesn't fail the crawl when a test fails, and says what it wrote", () => {
     expect(code).toBe(0);
-    expect(lines[2]).toBe(`glassbox: wrote ${resultsFile}: 7 tests, 4 passed, 1 failed, 2 skipped (vitest ${vitestVersion})`);
+    expect(lines[2]).toBe(
+      `glassbox: wrote ${resultsFile}: 10 tests, 7 passed, 1 failed, 2 skipped (vitest ${vitestVersion}); 6 of 8 declarations run by a test`,
+    );
   });
 
   it("writes sorted keys, no times, and the same bytes on a second run", () => {
