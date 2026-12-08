@@ -155,12 +155,20 @@ function sortedKeys(_key: string, value: unknown): unknown {
 }
 
 /**
+ * Two-space JSON with a final newline and `\n` line ends, every object's keys in code-unit
+ * order, so the same value gives the same bytes on every OS. Lists keep their order.
+ */
+export function stableJsonText(value: unknown): string {
+  return JSON.stringify(value, sortedKeys, 2) + "\n";
+}
+
+/**
  * facts.json's text: two-space JSON with a final newline and `\n` line ends, every object's keys
  * in code-unit order, so the same facts give the same bytes on every OS. Lists keep their order:
  * the crawl sorts each one (or, where order is meaning, such as parameters, keeps source order).
  */
 export function factsText(facts: Facts): string {
-  return JSON.stringify(facts, sortedKeys, 2) + "\n";
+  return stableJsonText(facts);
 }
 
 /** crawl-timing.json for one crawl whose facts.json text is `text`. */
