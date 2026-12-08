@@ -1,0 +1,1480 @@
+{
+  "testFile": "test/encoding.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/path/to/file.html"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/path/to/file.html?foo=bar"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/path/to/file.html?foo=bar&baz=qux"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/path/to/file.html#section1"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/path/to/file.html#section1&section2"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/My Path/File.html"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/file.html?foo=bar|baz"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/file.html#section1|section2"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/file.html?foo=bar&baz=qux|quux"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encode",
+        "https://www.example.com/file.html#section1&section2|section3"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        ""
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        "hello"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        "{}^"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        "!@#$%&*()-_=+[]{};:'\",.<>/?`~"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        "+=&"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeHash",
+        "abc{def}ghi^jkl"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeHash",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "hello world"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "hello+world"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "key=value"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "true"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "42"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "a=1&b=2"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "apple,banana,cherry"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryValue",
+        "!@#$%^&*()_+{}[]|\\:;<>,./?"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryKey",
+        "key"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryKey",
+        "key=value"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryKey",
+        "123"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeQueryKey",
+        "=value"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path/to/resource"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "/path/to/resource"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path?query=value"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path#hash"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path&param=value"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path+to+resource"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path/to/resource/"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path/to/re source"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "p@th"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodePath",
+        "path/to/resource/file.txt"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "hello world"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "a/b"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "1+2=3"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "áéíóú"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "!@#$%^&*()_-+=[]{}\\|;:'\",.<>/?"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "123"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "encodeParam",
+        "true"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeParam",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodePath",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "%7B%7D%5E"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "%2B%3D%26"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "!%40%23%24%25%26%2A%28%29-_%3D%2B%5B%5D%7B%7D%3B%3A%27%22%2C.%3C%3E%2F%3F%60%7C%5C%22"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "hello%20world"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "%3Fkey%3Dvalue%26anotherKey%3DanotherValue"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "http%3A%2F%2Fexample.com%2Fpage%3Fid%3D123%23details"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decode",
+        "foo%2Bbar%2Bbaz"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "key"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "key%3Dvalue"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "123"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "%3Dvalue"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "key+with+space"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "decodeQueryKey",
+        "key%2bwith%2bplus"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 1,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    }
+  ]
+}

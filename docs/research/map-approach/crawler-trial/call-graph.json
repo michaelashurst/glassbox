@@ -1,0 +1,2329 @@
+{
+  "tool": "ts-morph (type checker resolves each callee to its declaration)",
+  "nodes": [
+    {
+      "key": "src/encoding.ts#decode",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        125,
+        131
+      ]
+    },
+    {
+      "key": "src/encoding.ts#decodePath",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        141,
+        143
+      ]
+    },
+    {
+      "key": "src/encoding.ts#decodeQueryKey",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        153,
+        155
+      ]
+    },
+    {
+      "key": "src/encoding.ts#decodeQueryValue",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        165,
+        167
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encode",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        31,
+        33
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodeHash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        43,
+        48
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodeHost",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        174,
+        176
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodeParam",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        112,
+        114
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodePath",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        93,
+        100
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodeQueryKey",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        81,
+        83
+      ]
+    },
+    {
+      "key": "src/encoding.ts#encodeQueryValue",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        59,
+        71
+      ]
+    },
+    {
+      "key": "src/parse.ts#parseAuth",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        133,
+        139
+      ]
+    },
+    {
+      "key": "src/parse.ts#parseFilename",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        220,
+        229
+      ]
+    },
+    {
+      "key": "src/parse.ts#parseHost",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        157,
+        163
+      ]
+    },
+    {
+      "key": "src/parse.ts#parsePath",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        112,
+        122
+      ]
+    },
+    {
+      "key": "src/parse.ts#parseURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        51,
+        95
+      ]
+    },
+    {
+      "key": "src/parse.ts#stringifyParsedURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        182,
+        195
+      ]
+    },
+    {
+      "key": "src/punycode.ts#c",
+      "kind": "VariableDeclaration",
+      "exported": false,
+      "lines": [
+        16,
+        18
+      ]
+    },
+    {
+      "key": "src/punycode.ts#s",
+      "kind": "FunctionDeclaration",
+      "exported": false,
+      "lines": [
+        13,
+        15
+      ]
+    },
+    {
+      "key": "src/punycode.ts#toASCII",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        26,
+        100
+      ]
+    },
+    {
+      "key": "src/punycode.ts#u",
+      "kind": "VariableDeclaration",
+      "exported": false,
+      "lines": [
+        19,
+        25
+      ]
+    },
+    {
+      "key": "src/query.ts#encodeQueryItem",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        94,
+        115
+      ]
+    },
+    {
+      "key": "src/query.ts#parseQuery",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        47,
+        75
+      ]
+    },
+    {
+      "key": "src/query.ts#stringifyQuery",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        132,
+        138
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.append",
+      "kind": "MethodDeclaration",
+      "exported": true,
+      "lines": [
+        117,
+        132
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.constructor",
+      "kind": "Constructor",
+      "exported": true,
+      "lines": [
+        23,
+        38
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.encodedAuth",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        95,
+        104
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.fullpath",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        91,
+        93
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.hasProtocol",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        56,
+        58
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.hostname",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        40,
+        42
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.href",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        106,
+        115
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.isAbsolute",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        60,
+        62
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.origin",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        87,
+        89
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.password",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        52,
+        54
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.port",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        44,
+        46
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.search",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        64,
+        67
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.searchParams",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        69,
+        85
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.toJSON",
+      "kind": "MethodDeclaration",
+      "exported": true,
+      "lines": [
+        134,
+        136
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.toString",
+      "kind": "MethodDeclaration",
+      "exported": true,
+      "lines": [
+        138,
+        140
+      ]
+    },
+    {
+      "key": "src/url.ts#$URL.username",
+      "kind": "GetAccessor",
+      "exported": true,
+      "lines": [
+        48,
+        50
+      ]
+    },
+    {
+      "key": "src/url.ts#createURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        146,
+        148
+      ]
+    },
+    {
+      "key": "src/utils.ts#cleanDoubleSlashes",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        268,
+        273
+      ]
+    },
+    {
+      "key": "src/utils.ts#filterQuery",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        366,
+        381
+      ]
+    },
+    {
+      "key": "src/utils.ts#getQuery",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        394,
+        398
+      ]
+    },
+    {
+      "key": "src/utils.ts#hasLeadingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        220,
+        222
+      ]
+    },
+    {
+      "key": "src/utils.ts#hasProtocol",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        71,
+        85
+      ]
+    },
+    {
+      "key": "src/utils.ts#hasTrailingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        127,
+        135
+      ]
+    },
+    {
+      "key": "src/utils.ts#isEmptyURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        405,
+        407
+      ]
+    },
+    {
+      "key": "src/utils.ts#isEqual",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        707,
+        721
+      ]
+    },
+    {
+      "key": "src/utils.ts#isNonEmptyURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        414,
+        416
+      ]
+    },
+    {
+      "key": "src/utils.ts#isRelative",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        28,
+        30
+      ]
+    },
+    {
+      "key": "src/utils.ts#isSamePath",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        675,
+        677
+      ]
+    },
+    {
+      "key": "src/utils.ts#isScriptProtocol",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        106,
+        108
+      ]
+    },
+    {
+      "key": "src/utils.ts#joinRelativeURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        456,
+        513
+      ]
+    },
+    {
+      "key": "src/utils.ts#joinURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        429,
+        443
+      ]
+    },
+    {
+      "key": "src/utils.ts#normalizeURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        597,
+        604
+      ]
+    },
+    {
+      "key": "src/utils.ts#resolveURL",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        618,
+        663
+      ]
+    },
+    {
+      "key": "src/utils.ts#withBase",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        290,
+        303
+      ]
+    },
+    {
+      "key": "src/utils.ts#withFragment",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        736,
+        743
+      ]
+    },
+    {
+      "key": "src/utils.ts#withHttp",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        526,
+        528
+      ]
+    },
+    {
+      "key": "src/utils.ts#withHttps",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        541,
+        543
+      ]
+    },
+    {
+      "key": "src/utils.ts#withLeadingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        250,
+        252
+      ]
+    },
+    {
+      "key": "src/utils.ts#withProtocol",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        567,
+        576
+      ]
+    },
+    {
+      "key": "src/utils.ts#withQuery",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        348,
+        353
+      ]
+    },
+    {
+      "key": "src/utils.ts#withTrailingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        191,
+        213
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutBase",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        318,
+        335
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutFragment",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        757,
+        759
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutHost",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        772,
+        775
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutLeadingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        235,
+        237
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutProtocol",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        553,
+        555
+      ]
+    },
+    {
+      "key": "src/utils.ts#withoutTrailingSlash",
+      "kind": "FunctionDeclaration",
+      "exported": true,
+      "lines": [
+        152,
+        174
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/encoding.ts#decode",
+      "to": "lib:decodeURIComponent",
+      "kind": "call",
+      "at": "src/encoding.ts:127"
+    },
+    {
+      "from": "src/encoding.ts#decodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:142"
+    },
+    {
+      "from": "src/encoding.ts#decodePath",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/encoding.ts:142"
+    },
+    {
+      "from": "src/encoding.ts#decodeQueryKey",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:154"
+    },
+    {
+      "from": "src/encoding.ts#decodeQueryKey",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/encoding.ts:154"
+    },
+    {
+      "from": "src/encoding.ts#decodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:166"
+    },
+    {
+      "from": "src/encoding.ts#decodeQueryValue",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/encoding.ts:166"
+    },
+    {
+      "from": "src/encoding.ts#encode",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:32"
+    },
+    {
+      "from": "src/encoding.ts#encode",
+      "to": "lib:encodeURI",
+      "kind": "call",
+      "at": "src/encoding.ts:32"
+    },
+    {
+      "from": "src/encoding.ts#encodeHash",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:45"
+    },
+    {
+      "from": "src/encoding.ts#encodeHash",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:46"
+    },
+    {
+      "from": "src/encoding.ts#encodeHash",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:47"
+    },
+    {
+      "from": "src/encoding.ts#encodeHash",
+      "to": "src/encoding.ts#encode",
+      "kind": "call",
+      "at": "src/encoding.ts:44"
+    },
+    {
+      "from": "src/encoding.ts#encodeHost",
+      "to": "src/punycode.ts#toASCII",
+      "kind": "call",
+      "at": "src/encoding.ts:175"
+    },
+    {
+      "from": "src/encoding.ts#encodeParam",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:113"
+    },
+    {
+      "from": "src/encoding.ts#encodeParam",
+      "to": "src/encoding.ts#encodePath",
+      "kind": "call",
+      "at": "src/encoding.ts:113"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:95"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:96"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:97"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:98"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:99"
+    },
+    {
+      "from": "src/encoding.ts#encodePath",
+      "to": "src/encoding.ts#encode",
+      "kind": "call",
+      "at": "src/encoding.ts:94"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryKey",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:82"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryKey",
+      "to": "src/encoding.ts#encodeQueryValue",
+      "kind": "call",
+      "at": "src/encoding.ts:82"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:JSON.stringify",
+      "kind": "call",
+      "at": "src/encoding.ts:61"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:63"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:64"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:65"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:66"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:67"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:68"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/encoding.ts:69"
+    },
+    {
+      "from": "src/encoding.ts#encodeQueryValue",
+      "to": "src/encoding.ts#encode",
+      "kind": "call",
+      "at": "src/encoding.ts:61"
+    },
+    {
+      "from": "src/parse.ts#<module>",
+      "to": "lib:SymbolConstructor.for",
+      "kind": "call",
+      "at": "src/parse.ts:4"
+    },
+    {
+      "from": "src/parse.ts#parseAuth",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/parse.ts:134"
+    },
+    {
+      "from": "src/parse.ts#parseAuth",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/parse.ts:136"
+    },
+    {
+      "from": "src/parse.ts#parseAuth",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/parse.ts:137"
+    },
+    {
+      "from": "src/parse.ts#parseFilename",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:226"
+    },
+    {
+      "from": "src/parse.ts#parseFilename",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:227"
+    },
+    {
+      "from": "src/parse.ts#parseFilename",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/parse.ts:224"
+    },
+    {
+      "from": "src/parse.ts#parseHost",
+      "to": "lib:Array.splice",
+      "kind": "call",
+      "at": "src/parse.ts:158"
+    },
+    {
+      "from": "src/parse.ts#parseHost",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:158"
+    },
+    {
+      "from": "src/parse.ts#parseHost",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/parse.ts:160"
+    },
+    {
+      "from": "src/parse.ts#parsePath",
+      "to": "lib:Array.splice",
+      "kind": "call",
+      "at": "src/parse.ts:115"
+    },
+    {
+      "from": "src/parse.ts#parsePath",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:114"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:Math.max",
+      "kind": "call",
+      "at": "src/parse.ts:88"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:52"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:75"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/parse.ts:78"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/parse.ts:74"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/parse.ts:81"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/parse.ts:88"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.toLowerCase",
+      "kind": "call",
+      "at": "src/parse.ts:58"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "lib:String.toLowerCase",
+      "kind": "call",
+      "at": "src/parse.ts:87"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "src/parse.ts#parsePath",
+      "kind": "call",
+      "at": "src/parse.ts:69"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "src/parse.ts#parsePath",
+      "kind": "call",
+      "at": "src/parse.ts:84"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/parse.ts:69"
+    },
+    {
+      "from": "src/parse.ts#parseURL",
+      "to": "src/utils.ts#hasProtocol",
+      "kind": "call",
+      "at": "src/parse.ts:68"
+    },
+    {
+      "from": "src/parse.ts#stringifyParsedURL",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/parse.ts:185"
+    },
+    {
+      "from": "src/punycode.ts#s",
+      "to": "lib:RangeError",
+      "kind": "new",
+      "at": "src/punycode.ts:14"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/punycode.ts:38"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/punycode.ts:96"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:54"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:55"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:57"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:66"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:70"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:89"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/punycode.ts:91"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/punycode.ts:41"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#c",
+      "kind": "call",
+      "at": "src/punycode.ts:89"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#c",
+      "kind": "call",
+      "at": "src/punycode.ts:91"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:76"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:89"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#r",
+      "kind": "call",
+      "at": "src/punycode.ts:66"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#r",
+      "kind": "call",
+      "at": "src/punycode.ts:89"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#r",
+      "kind": "call",
+      "at": "src/punycode.ts:91"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#s",
+      "kind": "call",
+      "at": "src/punycode.ts:76"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#s",
+      "kind": "call",
+      "at": "src/punycode.ts:80"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#t<Parameter:31>",
+      "kind": "call",
+      "at": "src/punycode.ts:35"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "src/punycode.ts#u",
+      "kind": "call",
+      "at": "src/punycode.ts:91"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:(function (n) { const t = []; const o = (n = (function (n...",
+      "kind": "call",
+      "at": "src/punycode.ts:43"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:(function (n) { const t = []; let o = 0; const e = n.leng...",
+      "kind": "call",
+      "at": "src/punycode.ts:45"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:(function (n, o) { const e = n.split(\"@\"); let r = \"\"; e....",
+      "kind": "call",
+      "at": "src/punycode.ts:27"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:(function (n, t) { const o = []; let e = n.length; for (;...",
+      "kind": "call",
+      "at": "src/punycode.ts:31"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:(n = n.replace(t, \".\")).split",
+      "kind": "call",
+      "at": "src/punycode.ts:38"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:n.charCodeAt",
+      "kind": "call",
+      "at": "src/punycode.ts:50"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:n.charCodeAt",
+      "kind": "call",
+      "at": "src/punycode.ts:52"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:n.replace",
+      "kind": "call",
+      "at": "src/punycode.ts:38"
+    },
+    {
+      "from": "src/punycode.ts#toASCII",
+      "to": "unresolved:n.split",
+      "kind": "call",
+      "at": "src/punycode.ts:28"
+    },
+    {
+      "from": "src/punycode.ts#u",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:21"
+    },
+    {
+      "from": "src/punycode.ts#u",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:21"
+    },
+    {
+      "from": "src/punycode.ts#u",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:22"
+    },
+    {
+      "from": "src/punycode.ts#u",
+      "to": "src/punycode.ts#e",
+      "kind": "call",
+      "at": "src/punycode.ts:24"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/query.ts:111"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "lib:Array.map",
+      "kind": "call",
+      "at": "src/query.ts:107"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "lib:ArrayConstructor.isArray",
+      "kind": "call",
+      "at": "src/query.ts:105"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "lib:String",
+      "kind": "call",
+      "at": "src/query.ts:99"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "src/encoding.ts#encodeQueryKey",
+      "kind": "call",
+      "at": "src/query.ts:102"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "src/encoding.ts#encodeQueryKey",
+      "kind": "call",
+      "at": "src/query.ts:109"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "src/encoding.ts#encodeQueryKey",
+      "kind": "call",
+      "at": "src/query.ts:114"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "src/encoding.ts#encodeQueryValue",
+      "kind": "call",
+      "at": "src/query.ts:109"
+    },
+    {
+      "from": "src/query.ts#encodeQueryItem",
+      "to": "src/encoding.ts#encodeQueryValue",
+      "kind": "call",
+      "at": "src/query.ts:114"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/query.ts:69"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:ArrayConstructor.isArray",
+      "kind": "call",
+      "at": "src/query.ts:68"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:ObjectConstructor.create",
+      "kind": "call",
+      "at": "src/query.ts:52"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/query.ts:57"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/query.ts:54"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/query.ts:56"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "src/encoding.ts#decodeQueryKey",
+      "kind": "call",
+      "at": "src/query.ts:61"
+    },
+    {
+      "from": "src/query.ts#parseQuery",
+      "to": "src/encoding.ts#decodeQueryValue",
+      "kind": "call",
+      "at": "src/query.ts:65"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/query.ts:134"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/query.ts:136"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/query.ts:137"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "lib:Array.map",
+      "kind": "call",
+      "at": "src/query.ts:135"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "lib:ObjectConstructor.keys",
+      "kind": "call",
+      "at": "src/query.ts:133"
+    },
+    {
+      "from": "src/query.ts#stringifyQuery",
+      "to": "src/query.ts#encodeQueryItem",
+      "kind": "call",
+      "at": "src/query.ts:135"
+    },
+    {
+      "from": "src/url.ts#$URL.append",
+      "to": "lib:Error",
+      "kind": "new",
+      "at": "src/url.ts:119"
+    },
+    {
+      "from": "src/url.ts#$URL.append",
+      "to": "lib:ObjectConstructor.assign",
+      "kind": "call",
+      "at": "src/url.ts:122"
+    },
+    {
+      "from": "src/url.ts#$URL.append",
+      "to": "src/url.ts#$URL.hasProtocol",
+      "kind": "getter",
+      "at": "src/url.ts:118"
+    },
+    {
+      "from": "src/url.ts#$URL.append",
+      "to": "src/utils.ts#withTrailingSlash",
+      "kind": "call",
+      "at": "src/url.ts:126"
+    },
+    {
+      "from": "src/url.ts#$URL.append",
+      "to": "src/utils.ts#withoutLeadingSlash",
+      "kind": "call",
+      "at": "src/url.ts:126"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "lib:TypeError",
+      "kind": "new",
+      "at": "src/url.ts:25"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/url.ts:32"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/url.ts:33"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/url.ts:34"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/url.ts:37"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/encoding.ts#decodePath",
+      "kind": "call",
+      "at": "src/url.ts:35"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/url.ts:30"
+    },
+    {
+      "from": "src/url.ts#$URL.constructor",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/url.ts:36"
+    },
+    {
+      "from": "src/url.ts#$URL.encodedAuth",
+      "to": "lib:encodeURIComponent",
+      "kind": "call",
+      "at": "src/url.ts:101"
+    },
+    {
+      "from": "src/url.ts#$URL.encodedAuth",
+      "to": "lib:encodeURIComponent",
+      "kind": "call",
+      "at": "src/url.ts:102"
+    },
+    {
+      "from": "src/url.ts#$URL.encodedAuth",
+      "to": "src/parse.ts#parseAuth",
+      "kind": "call",
+      "at": "src/url.ts:99"
+    },
+    {
+      "from": "src/url.ts#$URL.fullpath",
+      "to": "src/encoding.ts#encodeHash",
+      "kind": "call",
+      "at": "src/url.ts:92"
+    },
+    {
+      "from": "src/url.ts#$URL.fullpath",
+      "to": "src/encoding.ts#encodePath",
+      "kind": "call",
+      "at": "src/url.ts:92"
+    },
+    {
+      "from": "src/url.ts#$URL.fullpath",
+      "to": "src/url.ts#$URL.search",
+      "kind": "getter",
+      "at": "src/url.ts:92"
+    },
+    {
+      "from": "src/url.ts#$URL.hostname",
+      "to": "src/parse.ts#parseHost",
+      "kind": "call",
+      "at": "src/url.ts:41"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/encoding.ts#encodeHost",
+      "kind": "call",
+      "at": "src/url.ts:111"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/url.ts#$URL.encodedAuth",
+      "kind": "getter",
+      "at": "src/url.ts:107"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/url.ts#$URL.fullpath",
+      "kind": "getter",
+      "at": "src/url.ts:113"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/url.ts#$URL.fullpath",
+      "kind": "getter",
+      "at": "src/url.ts:114"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/url.ts#$URL.hasProtocol",
+      "kind": "getter",
+      "at": "src/url.ts:112"
+    },
+    {
+      "from": "src/url.ts#$URL.href",
+      "to": "src/url.ts#$URL.isAbsolute",
+      "kind": "getter",
+      "at": "src/url.ts:112"
+    },
+    {
+      "from": "src/url.ts#$URL.isAbsolute",
+      "to": "src/url.ts#$URL.hasProtocol",
+      "kind": "getter",
+      "at": "src/url.ts:61"
+    },
+    {
+      "from": "src/url.ts#$URL.origin",
+      "to": "src/encoding.ts#encodeHost",
+      "kind": "call",
+      "at": "src/url.ts:88"
+    },
+    {
+      "from": "src/url.ts#$URL.password",
+      "to": "src/parse.ts#parseAuth",
+      "kind": "call",
+      "at": "src/url.ts:53"
+    },
+    {
+      "from": "src/url.ts#$URL.port",
+      "to": "src/parse.ts#parseHost",
+      "kind": "call",
+      "at": "src/url.ts:45"
+    },
+    {
+      "from": "src/url.ts#$URL.search",
+      "to": "src/query.ts#stringifyQuery",
+      "kind": "call",
+      "at": "src/url.ts:65"
+    },
+    {
+      "from": "src/url.ts#$URL.searchParams",
+      "to": "lib:ArrayConstructor.isArray",
+      "kind": "call",
+      "at": "src/url.ts:73"
+    },
+    {
+      "from": "src/url.ts#$URL.searchParams",
+      "to": "lib:JSON.stringify",
+      "kind": "call",
+      "at": "src/url.ts:80"
+    },
+    {
+      "from": "src/url.ts#$URL.searchParams",
+      "to": "lib:URLSearchParams",
+      "kind": "new",
+      "at": "src/url.ts:70"
+    },
+    {
+      "from": "src/url.ts#$URL.searchParams",
+      "to": "lib:URLSearchParams.append",
+      "kind": "call",
+      "at": "src/url.ts:75"
+    },
+    {
+      "from": "src/url.ts#$URL.searchParams",
+      "to": "lib:URLSearchParams.append",
+      "kind": "call",
+      "at": "src/url.ts:78"
+    },
+    {
+      "from": "src/url.ts#$URL.toJSON",
+      "to": "src/url.ts#$URL.href",
+      "kind": "getter",
+      "at": "src/url.ts:135"
+    },
+    {
+      "from": "src/url.ts#$URL.toString",
+      "to": "src/url.ts#$URL.href",
+      "kind": "getter",
+      "at": "src/url.ts:139"
+    },
+    {
+      "from": "src/url.ts#$URL.username",
+      "to": "src/parse.ts#parseAuth",
+      "kind": "call",
+      "at": "src/url.ts:49"
+    },
+    {
+      "from": "src/url.ts#createURL",
+      "to": "src/url.ts#$URL.constructor",
+      "kind": "new",
+      "at": "src/url.ts:147"
+    },
+    {
+      "from": "src/utils.ts#cleanDoubleSlashes",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/utils.ts:272"
+    },
+    {
+      "from": "src/utils.ts#cleanDoubleSlashes",
+      "to": "lib:Array.map",
+      "kind": "call",
+      "at": "src/utils.ts:271"
+    },
+    {
+      "from": "src/utils.ts#cleanDoubleSlashes",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/utils.ts:271"
+    },
+    {
+      "from": "src/utils.ts#cleanDoubleSlashes",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/utils.ts:270"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/utils.ts:377"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "lib:ObjectConstructor.entries",
+      "kind": "call",
+      "at": "src/utils.ts:377"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "lib:ObjectConstructor.fromEntries",
+      "kind": "call",
+      "at": "src/utils.ts:376"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "lib:String.includes",
+      "kind": "call",
+      "at": "src/utils.ts:370"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:374"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:380"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:375"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "src/query.ts#stringifyQuery",
+      "kind": "call",
+      "at": "src/utils.ts:379"
+    },
+    {
+      "from": "src/utils.ts#filterQuery",
+      "to": "src/utils.ts#predicate<Parameter:368>",
+      "kind": "call",
+      "at": "src/utils.ts:377"
+    },
+    {
+      "from": "src/utils.ts#getQuery",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:397"
+    },
+    {
+      "from": "src/utils.ts#getQuery",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:397"
+    },
+    {
+      "from": "src/utils.ts#hasLeadingSlash",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:221"
+    },
+    {
+      "from": "src/utils.ts#hasProtocol",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/utils.ts:79"
+    },
+    {
+      "from": "src/utils.ts#hasProtocol",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/utils.ts:82"
+    },
+    {
+      "from": "src/utils.ts#hasProtocol",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/utils.ts:83"
+    },
+    {
+      "from": "src/utils.ts#hasTrailingSlash",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/utils.ts:134"
+    },
+    {
+      "from": "src/utils.ts#hasTrailingSlash",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:132"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:717"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:718"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/utils.ts#withLeadingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:713"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/utils.ts#withLeadingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:714"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/utils.ts#withTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:709"
+    },
+    {
+      "from": "src/utils.ts#isEqual",
+      "to": "src/utils.ts#withTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:710"
+    },
+    {
+      "from": "src/utils.ts#isRelative",
+      "to": "lib:Array.some",
+      "kind": "call",
+      "at": "src/utils.ts:29"
+    },
+    {
+      "from": "src/utils.ts#isRelative",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:29"
+    },
+    {
+      "from": "src/utils.ts#isSamePath",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:676"
+    },
+    {
+      "from": "src/utils.ts#isSamePath",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:676"
+    },
+    {
+      "from": "src/utils.ts#isSamePath",
+      "to": "src/utils.ts#withoutTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:676"
+    },
+    {
+      "from": "src/utils.ts#isSamePath",
+      "to": "src/utils.ts#withoutTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:676"
+    },
+    {
+      "from": "src/utils.ts#isScriptProtocol",
+      "to": "lib:RegExp.test",
+      "kind": "call",
+      "at": "src/utils.ts:107"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:Array.entries",
+      "kind": "call",
+      "at": "src/utils.ts:470"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/utils.ts:460"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/utils.ts:492"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:Array.pop",
+      "kind": "call",
+      "at": "src/utils.ts:478"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:Array.push",
+      "kind": "call",
+      "at": "src/utils.ts:487"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:483"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:508"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:508"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.repeat",
+      "kind": "call",
+      "at": "src/utils.ts:503"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/utils.ts:470"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:496"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:496"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:498"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:498"
+    },
+    {
+      "from": "src/utils.ts#joinRelativeURL",
+      "to": "src/utils.ts#hasProtocol",
+      "kind": "call",
+      "at": "src/utils.ts:475"
+    },
+    {
+      "from": "src/utils.ts#joinURL",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/utils.ts:432"
+    },
+    {
+      "from": "src/utils.ts#joinURL",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/utils.ts:435"
+    },
+    {
+      "from": "src/utils.ts#joinURL",
+      "to": "src/utils.ts#isNonEmptyURL",
+      "kind": "call",
+      "at": "src/utils.ts:432"
+    },
+    {
+      "from": "src/utils.ts#joinURL",
+      "to": "src/utils.ts#withTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:436"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:600"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#decode",
+      "kind": "call",
+      "at": "src/utils.ts:601"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#decodePath",
+      "kind": "call",
+      "at": "src/utils.ts:599"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#encodeHash",
+      "kind": "call",
+      "at": "src/utils.ts:600"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#encodeHost",
+      "kind": "call",
+      "at": "src/utils.ts:601"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/encoding.ts#encodePath",
+      "kind": "call",
+      "at": "src/utils.ts:599"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:598"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:603"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:602"
+    },
+    {
+      "from": "src/utils.ts#normalizeURL",
+      "to": "src/query.ts#stringifyQuery",
+      "kind": "call",
+      "at": "src/utils.ts:602"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "lib:Array.filter",
+      "kind": "call",
+      "at": "src/utils.ts:625"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "lib:TypeError",
+      "kind": "new",
+      "at": "src/utils.ts:620"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:631"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:634"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:662"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:652"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:653"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/query.ts#stringifyQuery",
+      "kind": "call",
+      "at": "src/utils.ts:651"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/utils.ts#isNonEmptyURL",
+      "kind": "call",
+      "at": "src/utils.ts:625"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/utils.ts#withTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:639"
+    },
+    {
+      "from": "src/utils.ts#resolveURL",
+      "to": "src/utils.ts#withoutLeadingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:640"
+    },
+    {
+      "from": "src/utils.ts#withBase",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:295"
+    },
+    {
+      "from": "src/utils.ts#withBase",
+      "to": "src/utils.ts#hasProtocol",
+      "kind": "call",
+      "at": "src/utils.ts:291"
+    },
+    {
+      "from": "src/utils.ts#withBase",
+      "to": "src/utils.ts#isEmptyURL",
+      "kind": "call",
+      "at": "src/utils.ts:291"
+    },
+    {
+      "from": "src/utils.ts#withBase",
+      "to": "src/utils.ts#joinURL",
+      "kind": "call",
+      "at": "src/utils.ts:302"
+    },
+    {
+      "from": "src/utils.ts#withBase",
+      "to": "src/utils.ts#withoutTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:294"
+    },
+    {
+      "from": "src/utils.ts#withFragment",
+      "to": "src/encoding.ts#encodeHash",
+      "kind": "call",
+      "at": "src/utils.ts:741"
+    },
+    {
+      "from": "src/utils.ts#withFragment",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:740"
+    },
+    {
+      "from": "src/utils.ts#withFragment",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:742"
+    },
+    {
+      "from": "src/utils.ts#withHttp",
+      "to": "src/utils.ts#withProtocol",
+      "kind": "call",
+      "at": "src/utils.ts:527"
+    },
+    {
+      "from": "src/utils.ts#withHttps",
+      "to": "src/utils.ts#withProtocol",
+      "kind": "call",
+      "at": "src/utils.ts:542"
+    },
+    {
+      "from": "src/utils.ts#withLeadingSlash",
+      "to": "src/utils.ts#hasLeadingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:251"
+    },
+    {
+      "from": "src/utils.ts#withProtocol",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/utils.ts:568"
+    },
+    {
+      "from": "src/utils.ts#withProtocol",
+      "to": "lib:String.match",
+      "kind": "call",
+      "at": "src/utils.ts:570"
+    },
+    {
+      "from": "src/utils.ts#withProtocol",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:575"
+    },
+    {
+      "from": "src/utils.ts#withQuery",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:349"
+    },
+    {
+      "from": "src/utils.ts#withQuery",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:352"
+    },
+    {
+      "from": "src/utils.ts#withQuery",
+      "to": "src/query.ts#parseQuery",
+      "kind": "call",
+      "at": "src/utils.ts:350"
+    },
+    {
+      "from": "src/utils.ts#withQuery",
+      "to": "src/query.ts#stringifyQuery",
+      "kind": "call",
+      "at": "src/utils.ts:351"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/utils.ts:212"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:196"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:String.indexOf",
+      "kind": "call",
+      "at": "src/utils.ts:203"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:205"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:206"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/utils.ts:211"
+    },
+    {
+      "from": "src/utils.ts#withTrailingSlash",
+      "to": "src/utils.ts#hasTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:198"
+    },
+    {
+      "from": "src/utils.ts#withoutBase",
+      "to": "lib:String.replace",
+      "kind": "call",
+      "at": "src/utils.ts:333"
+    },
+    {
+      "from": "src/utils.ts#withoutBase",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:333"
+    },
+    {
+      "from": "src/utils.ts#withoutBase",
+      "to": "lib:String.startsWith",
+      "kind": "call",
+      "at": "src/utils.ts:323"
+    },
+    {
+      "from": "src/utils.ts#withoutBase",
+      "to": "src/utils.ts#isEmptyURL",
+      "kind": "call",
+      "at": "src/utils.ts:319"
+    },
+    {
+      "from": "src/utils.ts#withoutBase",
+      "to": "src/utils.ts#withoutTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:322"
+    },
+    {
+      "from": "src/utils.ts#withoutFragment",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:758"
+    },
+    {
+      "from": "src/utils.ts#withoutFragment",
+      "to": "src/parse.ts#stringifyParsedURL",
+      "kind": "call",
+      "at": "src/utils.ts:758"
+    },
+    {
+      "from": "src/utils.ts#withoutHost",
+      "to": "src/parse.ts#parseURL",
+      "kind": "call",
+      "at": "src/utils.ts:773"
+    },
+    {
+      "from": "src/utils.ts#withoutLeadingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:236"
+    },
+    {
+      "from": "src/utils.ts#withoutLeadingSlash",
+      "to": "src/utils.ts#hasLeadingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:236"
+    },
+    {
+      "from": "src/utils.ts#withoutProtocol",
+      "to": "src/utils.ts#withProtocol",
+      "kind": "call",
+      "at": "src/utils.ts:554"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:Array.join",
+      "kind": "call",
+      "at": "src/utils.ts:172"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.endsWith",
+      "kind": "call",
+      "at": "src/utils.ts:170"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.indexOf",
+      "kind": "call",
+      "at": "src/utils.ts:164"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:157"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:166"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:167"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.slice",
+      "kind": "call",
+      "at": "src/utils.ts:170"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "lib:String.split",
+      "kind": "call",
+      "at": "src/utils.ts:169"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "src/utils.ts#hasTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:157"
+    },
+    {
+      "from": "src/utils.ts#withoutTrailingSlash",
+      "to": "src/utils.ts#hasTrailingSlash",
+      "kind": "call",
+      "at": "src/utils.ts:159"
+    }
+  ],
+  "counts": {
+    "declarations": 71,
+    "edges": 277,
+    "internalEdges": 133,
+    "distinctInternalPairs": 107,
+    "libraryEdges": 135,
+    "unresolvedEdges": 9,
+    "internalEdgesToNonDeclarations": 11,
+    "nonDeclarationTargets": [
+      "src/punycode.ts#e",
+      "src/punycode.ts#r",
+      "src/punycode.ts#t<Parameter:31>",
+      "src/utils.ts#predicate<Parameter:368>"
+    ],
+    "byKind": {
+      "call": 122,
+      "new": 1,
+      "reference": 0,
+      "getter": 10
+    }
+  }
+}

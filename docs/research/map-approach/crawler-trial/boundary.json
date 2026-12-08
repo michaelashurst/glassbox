@@ -1,0 +1,2032 @@
+{
+  "tool": "ts-morph",
+  "entry": "src/index.ts",
+  "exports": [
+    {
+      "name": "$URL",
+      "declaredAt": "src/url.ts:15",
+      "summary": null,
+      "tags": [
+        "deprecated"
+      ],
+      "kind": "class",
+      "implements": [
+        "URL"
+      ],
+      "constructor": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "$URL"
+          },
+          "typeParameters": []
+        }
+      ],
+      "members": [
+        {
+          "name": "protocol",
+          "kind": "PropertyDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "host",
+          "kind": "PropertyDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "auth",
+          "kind": "PropertyDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "pathname",
+          "kind": "PropertyDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "query",
+          "kind": "PropertyDeclaration",
+          "type": "QueryObject"
+        },
+        {
+          "name": "hash",
+          "kind": "PropertyDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "constructor",
+          "kind": "Constructor",
+          "type": null
+        },
+        {
+          "name": "hostname",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "port",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "username",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "password",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "hasProtocol",
+          "kind": "GetAccessor",
+          "type": "number"
+        },
+        {
+          "name": "isAbsolute",
+          "kind": "GetAccessor",
+          "type": "number | boolean"
+        },
+        {
+          "name": "search",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "searchParams",
+          "kind": "GetAccessor",
+          "type": "URLSearchParams"
+        },
+        {
+          "name": "origin",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "fullpath",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "encodedAuth",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "href",
+          "kind": "GetAccessor",
+          "type": "string"
+        },
+        {
+          "name": "append",
+          "kind": "MethodDeclaration",
+          "type": "void"
+        },
+        {
+          "name": "toJSON",
+          "kind": "MethodDeclaration",
+          "type": "string"
+        },
+        {
+          "name": "toString",
+          "kind": "MethodDeclaration",
+          "type": "string"
+        }
+      ],
+      "throws": [
+        {
+          "what": "new TypeError",
+          "at": "src/url.ts:25"
+        },
+        {
+          "what": "new Error",
+          "at": "src/url.ts:119"
+        }
+      ]
+    },
+    {
+      "name": "HasProtocolOptions",
+      "declaredAt": "src/utils.ts:32",
+      "summary": null,
+      "tags": [],
+      "kind": "interface",
+      "written": null,
+      "properties": [
+        {
+          "name": "acceptRelative",
+          "type": "boolean | undefined",
+          "optional": true
+        },
+        {
+          "name": "strict",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "ParsedAuth",
+      "declaredAt": "src/parse.ts:19",
+      "summary": null,
+      "tags": [],
+      "kind": "interface",
+      "written": null,
+      "properties": [
+        {
+          "name": "username",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ParsedHost",
+      "declaredAt": "src/parse.ts:24",
+      "summary": null,
+      "tags": [],
+      "kind": "interface",
+      "written": null,
+      "properties": [
+        {
+          "name": "hostname",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "port",
+          "type": "string",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "name": "ParsedPath",
+      "declaredAt": "src/parse.ts:17",
+      "summary": null,
+      "tags": [],
+      "kind": "type",
+      "written": "Pick<ParsedURL, \"pathname\" | \"hash\" | \"search\">",
+      "properties": []
+    },
+    {
+      "name": "ParsedQuery",
+      "declaredAt": "src/query.ts:19",
+      "summary": null,
+      "tags": [],
+      "kind": "type",
+      "written": "Record<string, string | string[]>",
+      "properties": []
+    },
+    {
+      "name": "ParsedURL",
+      "declaredAt": "src/parse.ts:6",
+      "summary": null,
+      "tags": [],
+      "kind": "interface",
+      "written": null,
+      "properties": [
+        {
+          "name": "protocol",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "host",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "auth",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "href",
+          "type": "string | undefined",
+          "optional": true
+        },
+        {
+          "name": "pathname",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "hash",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "[protocolRelative]",
+          "type": "boolean | undefined",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "name": "QueryObject",
+      "declaredAt": "src/query.ts:17",
+      "summary": null,
+      "tags": [],
+      "kind": "type",
+      "written": "Record<string, QueryValue | QueryValue[]>",
+      "properties": []
+    },
+    {
+      "name": "QueryValue",
+      "declaredAt": "src/query.ts:8",
+      "summary": null,
+      "tags": [],
+      "kind": "type",
+      "written": "| string\n  | number\n  | undefined\n  | null\n  | boolean\n  | Array<QueryValue>\n  | Record<string, any>",
+      "properties": []
+    },
+    {
+      "name": "cleanDoubleSlashes",
+      "declaredAt": "src/utils.ts:268",
+      "summary": "Removes double slashes from the URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "createURL",
+      "declaredAt": "src/url.ts:146",
+      "summary": null,
+      "tags": [
+        "deprecated"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "deprecated": true,
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "$URL",
+            "type": "$URL"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "decode",
+      "declaredAt": "src/encoding.ts:125",
+      "summary": "Decodes text using `decodeURIComponent`. Returns the original text if it fails.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string | number",
+              "type": "string | number",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "decodePath",
+      "declaredAt": "src/encoding.ts:141",
+      "summary": "Decodes path section of URL (consistent with encodePath for slash encoding).",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "decodeQueryKey",
+      "declaredAt": "src/encoding.ts:153",
+      "summary": "Decodes query key (consistent with `encodeQueryKey` for plus encoding).",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "decodeQueryValue",
+      "declaredAt": "src/encoding.ts:165",
+      "summary": "Decodes query value (consistent with `encodeQueryValue` for plus encoding).",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encode",
+      "declaredAt": "src/encoding.ts:31",
+      "summary": "Encodes characters that need to be encoded in the path, search and hash sections of the URL.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string | number",
+              "type": "string | number",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeHash",
+      "declaredAt": "src/encoding.ts:43",
+      "summary": "Encodes characters that need to be encoded in the hash section of the URL.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeHost",
+      "declaredAt": "src/encoding.ts:174",
+      "summary": "Encodes hostname with punycode encoding.",
+      "tags": [
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "name",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeParam",
+      "declaredAt": "src/encoding.ts:112",
+      "summary": "Encodes characters that need to be encoded in the path section of the URL as a param. This function encodes everything `encodePath` does plus the slash (`/`) character.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string | number",
+              "type": "string | number",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodePath",
+      "declaredAt": "src/encoding.ts:93",
+      "summary": "Encodes characters that need to be encoded in the path section of the URL.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string | number",
+              "type": "string | number",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeQueryItem",
+      "declaredAt": "src/query.ts:94",
+      "summary": "Encodes a pair of key and value into a url query string value. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "key",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "value",
+              "declared": "QueryValue | QueryValue[]",
+              "type": "QueryValue | QueryValue[]",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeQueryKey",
+      "declaredAt": "src/encoding.ts:81",
+      "summary": "Encodes characters that need to be encoded for query values in the query section of the URL and also encodes the `=` character.",
+      "tags": [
+        "group",
+        "param"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "text",
+              "declared": "string | number",
+              "type": "string | number",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "encodeQueryValue",
+      "declaredAt": "src/encoding.ts:59",
+      "summary": "Encodes characters that need to be encoded for query values in the query section of the URL.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "QueryValue",
+              "type": "QueryValue",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "filterQuery",
+      "declaredAt": "src/utils.ts:366",
+      "summary": "Removes the query section of the URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "predicate",
+              "declared": "(key: string, value: string | string[]) => boolean",
+              "type": "(key: string, value: string | string[]) => boolean",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "getQuery",
+      "declaredAt": "src/utils.ts:394",
+      "summary": "Parses and decodes the query object of an input URL into an object.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "T",
+            "type": "T"
+          },
+          "typeParameters": [
+            "T extends ParsedQuery = ParsedQuery"
+          ]
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "hasLeadingSlash",
+      "declaredAt": "src/utils.ts:220",
+      "summary": "Checks if the input has a leading slash (e.g. `/foo`).",
+      "tags": [
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "boolean",
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "hasProtocol",
+      "declaredAt": "src/utils.ts:71",
+      "summary": "Checks if the input has a protocol. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "inputString",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "opts",
+              "declared": "HasProtocolOptions",
+              "type": "HasProtocolOptions | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "boolean",
+            "type": "boolean"
+          },
+          "typeParameters": []
+        },
+        {
+          "deprecated": true,
+          "params": [
+            {
+              "name": "inputString",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "acceptRelative",
+              "declared": "boolean",
+              "type": "boolean",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "boolean",
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "hasTrailingSlash",
+      "declaredAt": "src/utils.ts:127",
+      "summary": "Checks if the input has a trailing slash.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "respectQueryAndFragment",
+              "declared": "boolean",
+              "type": "boolean | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "boolean",
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isEmptyURL",
+      "declaredAt": "src/utils.ts:405",
+      "summary": "Checks if the input URL is empty or `/`.",
+      "tags": [
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "url",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isEqual",
+      "declaredAt": "src/utils.ts:707",
+      "summary": "Checks if two paths are equal regardless of encoding, trailing slash, and leading slash differences. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "a",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "b",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "options",
+              "declared": "CompareURLOptions",
+              "type": "CompareURLOptions",
+              "optional": true,
+              "rest": false,
+              "default": "{}"
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isNonEmptyURL",
+      "declaredAt": "src/utils.ts:414",
+      "summary": "Checks if the input URL is neither empty nor `/`.",
+      "tags": [
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "url",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean | \"\""
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isRelative",
+      "declaredAt": "src/utils.ts:28",
+      "summary": "Check if a path starts with `./` or `../`.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "inputString",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isSamePath",
+      "declaredAt": "src/utils.ts:675",
+      "summary": "Check if two paths are equal or not. Trailing slash and encoding are normalized before comparison.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "p1",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "p2",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "isScriptProtocol",
+      "declaredAt": "src/utils.ts:106",
+      "summary": "Checks if the input protocol is any of the dangerous `blob:`, `data:`, `javascript`: or `vbscript:` protocols.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "protocol",
+              "declared": "string",
+              "type": "string | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "boolean"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "joinRelativeURL",
+      "declaredAt": "src/utils.ts:456",
+      "summary": "Joins multiple URL segments into a single URL and also handles relative paths with `./` and `../`.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "_input",
+              "declared": "string[]",
+              "type": "string[]",
+              "optional": true,
+              "rest": true,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "joinURL",
+      "declaredAt": "src/utils.ts:429",
+      "summary": "Joins multiple URL segments into a single URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "base",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "input",
+              "declared": "string[]",
+              "type": "string[]",
+              "optional": true,
+              "rest": true,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "normalizeURL",
+      "declaredAt": "src/utils.ts:597",
+      "summary": "Normalizes the input URL: ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parseAuth",
+      "declaredAt": "src/parse.ts:133",
+      "summary": "Takes a string of the form `username:password` and returns an object with the username and password decoded.",
+      "tags": [
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "ParsedAuth",
+            "type": "ParsedAuth"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parseFilename",
+      "declaredAt": "src/parse.ts:220",
+      "summary": "Parses a URL and returns last segment in path as filename. ",
+      "tags": [
+        "group",
+        "example",
+        "param",
+        "param"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "opts",
+              "declared": "{ strict?: boolean }",
+              "type": "{ strict?: boolean; } | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string | undefined",
+            "type": "string | undefined"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parseHost",
+      "declaredAt": "src/parse.ts:157",
+      "summary": "Takes a string, and returns an object with two properties: `hostname` and `port`.",
+      "tags": [
+        "example",
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "ParsedHost",
+            "type": "ParsedHost"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parsePath",
+      "declaredAt": "src/parse.ts:112",
+      "summary": "Splits the input string into three parts, and returns an object with those three parts.",
+      "tags": [
+        "example",
+        "group",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "ParsedPath",
+            "type": "ParsedPath"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parseQuery",
+      "declaredAt": "src/query.ts:47",
+      "summary": "Parses and decodes a query string into an object. ",
+      "tags": [
+        "example",
+        "note",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "parametersString",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "T",
+            "type": "T"
+          },
+          "typeParameters": [
+            "T extends ParsedQuery = ParsedQuery"
+          ]
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "parseURL",
+      "declaredAt": "src/parse.ts:51",
+      "summary": "Takes a URL string and returns an object with the URL's `protocol`, `auth`, `host`, `pathname`, `search`, and `hash`.",
+      "tags": [
+        "example",
+        "group",
+        "param",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "defaultProto",
+              "declared": "string",
+              "type": "string | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "ParsedURL",
+            "type": "ParsedURL"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "resolveURL",
+      "declaredAt": "src/utils.ts:618",
+      "summary": "Resolves multiple URL segments into a single URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "base",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "inputs",
+              "declared": "string[]",
+              "type": "string[]",
+              "optional": true,
+              "rest": true,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": [
+        {
+          "what": "new TypeError",
+          "at": "src/utils.ts:620"
+        }
+      ]
+    },
+    {
+      "name": "stringifyParsedURL",
+      "declaredAt": "src/parse.ts:182",
+      "summary": "Takes a `ParsedURL` object and returns the stringified URL.",
+      "tags": [
+        "group",
+        "example",
+        "param",
+        "returns"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "parsed",
+              "declared": "Partial<ParsedURL>",
+              "type": "Partial<ParsedURL>",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "stringifyQuery",
+      "declaredAt": "src/query.ts:132",
+      "summary": "Stringfies and encodes a query object into a query string.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "query",
+              "declared": "QueryObject",
+              "type": "QueryObject",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withBase",
+      "declaredAt": "src/utils.ts:290",
+      "summary": "Ensures the URL or pathname starts with base. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "base",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withFragment",
+      "declaredAt": "src/utils.ts:736",
+      "summary": "Adds or replaces the fragment section of the URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "hash",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withHttp",
+      "declaredAt": "src/utils.ts:526",
+      "summary": "Adds or replaces the URL protocol to `http://`.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withHttps",
+      "declaredAt": "src/utils.ts:541",
+      "summary": "Adds or replaces the URL protocol to `https://`.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withLeadingSlash",
+      "declaredAt": "src/utils.ts:250",
+      "summary": "Ensures the URL or pathname has a leading slash.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withProtocol",
+      "declaredAt": "src/utils.ts:567",
+      "summary": "Adds or replaces protocol of the input URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "protocol",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withQuery",
+      "declaredAt": "src/utils.ts:348",
+      "summary": "Add/Replace the query section of the URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "query",
+              "declared": "QueryObject",
+              "type": "QueryObject",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withTrailingSlash",
+      "declaredAt": "src/utils.ts:191",
+      "summary": "Ensures the URL ends with a trailing slash. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "respectQueryAndFragment",
+              "declared": "boolean",
+              "type": "boolean | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutBase",
+      "declaredAt": "src/utils.ts:318",
+      "summary": "Removes the base from the URL or pathname. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            },
+            {
+              "name": "base",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutFragment",
+      "declaredAt": "src/utils.ts:757",
+      "summary": "Removes the fragment section from the URL.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutHost",
+      "declaredAt": "src/utils.ts:772",
+      "summary": "Removes the host from the URL while preserving everything else.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": null,
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutLeadingSlash",
+      "declaredAt": "src/utils.ts:235",
+      "summary": "Removes leading slash from the URL or pathname.",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutProtocol",
+      "declaredAt": "src/utils.ts:553",
+      "summary": "Removes the protocol from the input.",
+      "tags": [
+        "example"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": "string",
+              "type": "string",
+              "optional": false,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    },
+    {
+      "name": "withoutTrailingSlash",
+      "declaredAt": "src/utils.ts:152",
+      "summary": "Removes the trailing slash from the URL or pathname. ",
+      "tags": [
+        "example",
+        "group"
+      ],
+      "kind": "function",
+      "signatures": [
+        {
+          "params": [
+            {
+              "name": "input",
+              "declared": null,
+              "type": "string",
+              "optional": true,
+              "rest": false,
+              "default": "\"\""
+            },
+            {
+              "name": "respectQueryAndFragment",
+              "declared": "boolean",
+              "type": "boolean | undefined",
+              "optional": true,
+              "rest": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "declared": "string",
+            "type": "string"
+          },
+          "typeParameters": []
+        }
+      ],
+      "throws": []
+    }
+  ],
+  "runtimeSchemas": []
+}

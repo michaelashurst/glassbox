@@ -1,0 +1,108 @@
+{
+  "testFile": "test/double-slash.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "cleanDoubleSlashes",
+        "//foo//bar//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "cleanDoubleSlashes",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "cleanDoubleSlashes",
+        "http://foo.com//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "cleanDoubleSlashes",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "cleanDoubleSlashes",
+        "http://foo.com/bar//foo/"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "cleanDoubleSlashes",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "cleanDoubleSlashes",
+        "http://example.com/analyze//http://localhost:3000//"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "cleanDoubleSlashes",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    },
+    {
+      "name": [
+        "cleanDoubleSlashes",
+        "no input"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "cleanDoubleSlashes",
+          "calls": 1,
+          "blocksNotRun": 0
+        }
+      ]
+    }
+  ]
+}

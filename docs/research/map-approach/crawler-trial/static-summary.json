@@ -1,0 +1,43 @@
+{
+  "repo": "ufo",
+  "srcFiles": 7,
+  "srcLines": 1578,
+  "publicExports": 60,
+  "callGraph": {
+    "declarations": 71,
+    "edges": 277,
+    "internalEdges": 133,
+    "distinctInternalPairs": 107,
+    "libraryEdges": 135,
+    "unresolvedEdges": 9,
+    "internalEdgesToNonDeclarations": 11,
+    "nonDeclarationTargets": [
+      "src/punycode.ts#e",
+      "src/punycode.ts#r",
+      "src/punycode.ts#t<Parameter:31>",
+      "src/utils.ts#predicate<Parameter:368>"
+    ],
+    "byKind": {
+      "call": 122,
+      "new": 1,
+      "reference": 0,
+      "getter": 10
+    }
+  },
+  "testFiles": 14,
+  "testCallSites": 56,
+  "compilerDiagnostics": 17,
+  "timingsMs": {
+    "load": 272,
+    "compilerApi": 1227,
+    "callGraph": 57,
+    "boundaryTypes": 18,
+    "testsStatic": 13
+  },
+  "outputHashes": {
+    "modules.json": "5715f0971709679f",
+    "call-graph.json": "44c2bdc5b2788716",
+    "boundary.json": "c4d8f1c33ba12aa4",
+    "tests-static.json": "0ddca4c71b8bf3f4"
+  }
+}

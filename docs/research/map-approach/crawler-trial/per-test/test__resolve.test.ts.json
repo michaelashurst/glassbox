@@ -1,0 +1,641 @@
+{
+  "testFile": "test/resolve.test.ts",
+  "scriptUrls": [
+    "file:///<repo>/src/encoding.ts",
+    "file:///<repo>/src/parse.ts",
+    "file:///<repo>/src/query.ts",
+    "file:///<repo>/src/utils.ts"
+  ],
+  "tests": [
+    {
+      "name": [
+        "resolveURL",
+        "[] -> "
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ '/' ] -> /"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ '/a' ] -> /a"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ 'a', 'b' ] -> a/b"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 2,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 2,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ 'a', 'b/', 'c' ] -> a/b/c"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 3,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 3,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 3,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ 'a', 'b/', '/c' ] -> a/b/c"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 3,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 3,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 4
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 3,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ '/a?foo=bar#123', 'b/', 'c/' ] -> /a/b/c/?foo=bar#123"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 3,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 3,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 3,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 2,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 2,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ 'http://foo.com', 'a' ] -> http://foo.com/a"
+      ],
+      "ran": [
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 2,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 7
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 2,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "[ 'a?x=1', 'b?y=2&y=3&z=4' ] -> a/b?x=1&y=2&y=3&z=4"
+      ],
+      "ran": [
+        {
+          "file": "src/encoding.ts",
+          "name": "(anonymous)",
+          "calls": 4,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decode",
+          "calls": 8,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryKey",
+          "calls": 4,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "decodeQueryValue",
+          "calls": 4,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encode",
+          "calls": 8,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryKey",
+          "calls": 4,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/encoding.ts",
+          "name": "encodeQueryValue",
+          "calls": 8,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "(anonymous)",
+          "calls": 2,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parsePath",
+          "calls": 2,
+          "blocksNotRun": 1
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "parseURL",
+          "calls": 2,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/parse.ts",
+          "name": "stringifyParsedURL",
+          "calls": 1,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/query.ts",
+          "name": "(anonymous)",
+          "calls": 5,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/query.ts",
+          "name": "encodeQueryItem",
+          "calls": 3,
+          "blocksNotRun": 2
+        },
+        {
+          "file": "src/query.ts",
+          "name": "parseQuery",
+          "calls": 2,
+          "blocksNotRun": 5
+        },
+        {
+          "file": "src/query.ts",
+          "name": "stringifyQuery",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 3,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "hasProtocol",
+          "calls": 2,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "isNonEmptyURL",
+          "calls": 1,
+          "blocksNotRun": 0
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 6
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withTrailingSlash",
+          "calls": 1,
+          "blocksNotRun": 3
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "withoutLeadingSlash",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "invalid URL (null)"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "invalid URL (array)"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 1
+        }
+      ]
+    },
+    {
+      "name": [
+        "resolveURL",
+        "no arguments"
+      ],
+      "ran": [
+        {
+          "file": "src/utils.ts",
+          "name": "(anonymous)",
+          "calls": 1,
+          "blocksNotRun": null
+        },
+        {
+          "file": "src/utils.ts",
+          "name": "resolveURL",
+          "calls": 1,
+          "blocksNotRun": 2
+        }
+      ]
+    }
+  ]
+}

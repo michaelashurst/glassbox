@@ -1,0 +1,11 @@
+{
+  "components": 5,
+  "behaviours": 61,
+  "citationsThatDontResolve": [],
+  "statusMismatch": [],
+  "filesInTwoComponents": [],
+  "filesLeftOutSilently": [],
+  "testsLeftOutSilently": 0,
+  "testsTotal": 489,
+  "gaps": 6
+}

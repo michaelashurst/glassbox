@@ -22,6 +22,8 @@ Design notes so far:
 - [The map as a file](docs/recommendation/map-file.md): its format, evidence links, regeneration on pull requests, map-level diffs and an MCP server for agents.
 - [Recommendation](docs/recommendation/decision.md): crawler, Claude skill or both, cost and speed per run, main risks, and the first goals to build.
 
+- [How glassbox builds its map](docs/recommendation/map-approach.md): a recommendation in progress. It starts with what the map must show, who reads it, and the checks the approach is judged against. Section 2 reports a crawler trial on a small public TypeScript repository: what static analysis and per-test coverage extract reliably, and what they miss. Its raw output is in [docs/research/map-approach/crawler-trial](docs/research/map-approach/crawler-trial/). Section 3 sets out the Claude trial: Claude names components and writes behaviours from the crawler output and the tests. It has a harness to run it and a check to mark its answer. It hasn't been run yet. Its output will go in [docs/research/map-approach/claude-trial](docs/research/map-approach/claude-trial/).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
