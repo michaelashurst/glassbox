@@ -2,7 +2,7 @@
 
 The closing section of the recommendation on how glassbox builds its map. It names the approach, compares it with the other options on cost, speed and risk, and lists the first goals to build, in order.
 
-> **How firm the numbers are.** The crawler trial (#5) and the Claude trial (#6) were not merged when this was written, so there were no measured times, token counts or hand-check results to quote. Every cost and time below is an **estimate**, worked out from the shape of the work (what goes into each Claude call, what the crawler has to do) and labelled as one. The first build goals re-measure them on a real repo of ours, and [What would change this](#6-what-would-change-this) lists the results that would reverse the choice.
+> **Where the numbers come from.** Every figure marked *measured* is from the two trials on [unjs/ufo](https://github.com/unjs/ufo) at `f06c800`, saved on this branch and not run again: the crawler trial ([section 2 of the approach](map-approach.md#2-hard-facts-a-crawler-can-extract), [`run-timing.json`](../research/map-approach/crawler-trial/run-timing.json)) and the Claude trial ([section 3](map-approach.md#3-what-claude-adds), [`run.json`](../research/map-approach/claude-trial/run.json)). ufo is small (about 1,500 lines in 7 source files, 489 tests), so figures for bigger repos are *projected* from those measurements and labelled as such. The first build goals measure them at size, and [What would change this](#6-what-would-change-this) lists the results that would reverse the choice.
 
 ## 1. The choice
 
@@ -10,75 +10,91 @@ The closing section of the recommendation on how glassbox builds its map. It nam
 
 | Part | Does | Never does |
 |---|---|---|
-| Crawler | Reads the TypeScript repo with the compiler API: modules, exports, call graph, types at boundaries, a content hash per symbol. Runs the tests with per-test coverage. Writes `facts.json` and `test-results.json`. Same input, same output. | Names, groups or describes anything |
+| Crawler | Reads the TypeScript repo with the compiler API: modules, exports, call graph, types at boundaries, a content hash per symbol. Runs the tests with per-test coverage. Proposes clusters of symbols from the call graph for Claude to group from. Writes `facts.json` and `test-results.json`. Same input, same output. | Names or describes anything |
 | Claude | Groups symbols into named components, writes behaviours, inputs, outputs and connections in plain words, links tests to behaviours. Each claim cites refs the crawler produced. | Sets a test status, invents a ref, decides a gap |
 | Generator | Checks every claim against the facts, drops what it cannot cite, works out status and gaps, sorts and writes `.glassbox/map.yaml` ([the map as a file](map-file.md)). | Calls a model to fix a rule failure |
 
 The boundary is the one the architecture note set: **facts come from the crawler, meaning comes from Claude, and every piece of meaning cites facts.** It is the only option that meets both checks the recommendation is judged against (every claim cites its evidence; a behaviour with no test is `unverified`) by construction rather than by trusting the model.
+
+**What the trials showed, in one paragraph.** The crawler's facts were reliable and repeatable: byte-identical output on two runs, a call graph that missed nothing the tests ran, and per-test coverage that joined all 489 tests to the functions they ran, in about 4 s for the whole pipeline. Claude, given those facts and the source, wrote 61 plain-words behaviours: 59 right, 2 wrong, 0 invented, with every citation resolving. Its weakest part was grouping: four of five components were just files, and one was a grab-bag. Each part did what the other can't, which is the case for both.
 
 ## 2. Against the other options
 
 | | Crawler only | Claude skill only | **Both (chosen)** |
 |---|---|---|---|
 | What it is | Static analysis plus test run; components are folders, behaviours are test names | Claude Code reads the repo with its file tools and writes the map | Crawler facts → Claude meaning → generator checks |
-| Plain-words components and behaviours | No. Folder names and test names are the best it has; untested code has no behaviours at all, so the `unverified` check has nothing to find | Yes | Yes |
-| Every claim cites evidence | Yes, trivially | Only as far as the model cites well. Nothing checks a path or symbol it writes, and it cannot know which code a test runs | Yes, enforced: refs must resolve and hash-match, test links must be backed by coverage |
-| Which tests verify a behaviour | From coverage, but with no behaviours to attach them to | Guessed from test names and reading; no coverage | Claude proposes, coverage confirms |
-| Same map twice | Yes | No: wording, grouping and ids drift each run, so PR diffs are noisy | Facts and status yes; wording held stable by copying unchanged components |
-| Cost per full map (est., ~30-component repo) | ~$0 | ~$5–20: reads most of the source every run, plus tool-call turns | ~$3–6 |
-| Cost per pull request (est.) | ~$0 | Same as a full map: there is nothing to tell it what changed | ~$0.20–0.60: only changed components go to Claude |
-| Time per PR (est.) | Test suite × 1.5–3 (coverage) + under a minute | 10–30 min | Test suite × 1.5–3 + 1–3 min |
-| Time to a first map | Short | Shortest: a prompt and a skill file | Longest: crawler, coverage and generator first |
-| Main weakness | Doesn't deliver the product: no meaning | Can't be trusted or diffed: no facts | More to build; per-test coverage is the hard part |
+| Plain-words components and behaviours | No. ufo's best test names are `withQuery › /?foo=1 with {}`, and 433 of its 489 tests are generated from tables, so their names are expressions. Untested code has no behaviours at all, so the `unverified` check has nothing to find. | Yes | Yes: 61 on ufo, 59 right (measured) |
+| Every claim cites evidence | Yes, trivially | Only as far as the model cites well. Nothing checks a path or symbol it writes. | Yes, enforced. On ufo all of Claude's citations resolved against the crawler's facts (measured). |
+| Which tests verify a behaviour | From coverage, but with no behaviours to attach them to | Guessed from test names and reading; it can't know which code a test runs | Claude proposes, coverage confirms. Coverage alone can't tell *ran* from *checked*: `$URL › getters` ran 34 declarations (measured). |
+| Same map twice | Yes: byte-identical on ufo (measured) | No: wording, grouping and ids drift each run, so PR diffs are noisy | Facts and status yes; wording held stable by copying unchanged components |
+| Cost on ufo, one full map | $0 | at least the Claude trial's $1.06: the trial was one call with tools off and everything in the prompt, the cheapest a skill could be (measured) | $1.06 (measured; one call, as in the trial) |
+| Time on ufo, one full map | 4–9 s (measured) | at least 114 s (measured, as above) | 4–9 s + 114 s (measured) |
+| Cost per pull request, ~50k-line repo (projected) | $0 | ~$35 or more: nothing tells it what changed, so every PR is a full map, and the repo doesn't fit one call | ~$2–5: only changed components go to Claude; $0 when no component's facts changed |
+| Time to a first map | Short | Shortest: a prompt and a skill file | Longest: crawler, coverage and generator first. The trial scripts are a start for all three. |
+| Main weakness | Doesn't deliver the product: no meaning | Can't be trusted or diffed: no facts | More to build; Claude's input must be trimmed to keep per-PR cost down |
 
-**Why not crawler only.** It produces a reliable index, not a map a person can read without the code. The README's promise ("Payment gateway", "rejects an expired card") needs language, and the gaps glassbox exists to show (a behaviour with no test) can't be found if the only behaviours are the tests.
+**Why not crawler only.** It produces a reliable index, not a map a person can read without the code. The trial shows how far off it is: the crawler can't name ufo's components, its test names are often JSON, and the 6 behaviours with no test (such as the guard against prototype pollution) only appear because Claude read the code.
 
-**Why not a Claude skill only.** It is the quickest way to something that looks right, which is the problem: a reviewer of agent-written code is the reader, and the map would be one more piece of unverified model output. It has no way to know which code a test runs, so "verified by" would be a guess. It can't regenerate incrementally, so every PR costs a full read of the repo and the diff shows churn rather than change. It also breaks the stated boundary.
+**Why not a Claude skill only.** It is the quickest way to something that looks right, which is the problem: a reviewer of agent-written code is the reader, and the map would be one more piece of unchecked model output. In the trial Claude was accurate *because* it was handed the crawler's list of tests and what each one ran, and every claim was checked against it. A skill without those facts has no way to know which code a test runs, so "verified by" would be a guess. It can't regenerate incrementally either, so every PR costs a full read of the repo and the diff shows churn rather than change.
 
 **Why a skill at all, later.** People will want to ask "what does this repo do?" from inside Claude Code. A skill that runs `glassbox map` and then reads the map (or uses the MCP server) gives them that without a second way of building the map. Same facts, same rules, same file.
 
 ## 3. Cost and speed per run
 
-Estimates for a TypeScript repo of about 50k lines, 30 components and 400 tests. They are what the first goals measure, not results.
+### Measured on ufo
 
-**Per Claude call (one component).** Input: the component's facts slice (symbols, signatures, call edges, boundary types) ~3–6k tokens, the source of the tests that cover it ~4–12k, its existing map entry ~1k, prompt and schema ~2k. Total ~10–20k in, ~1.5–3k out.
-
-**Full map.** One grouping call over a summary of the whole repo's facts (~50–100k in, ~5k out), then one call per component.
-
-| Run | Claude tokens (est.) | Cost (est.) | Wall clock (est.) |
+| Run | Tokens | Cost | Wall clock |
 |---|---|---|---|
-| Crawl only (facts, hashes) | none | $0 | 10–40 s |
-| Tests with per-test coverage | none | CI minutes only | 1.5–3 × the normal suite |
-| Full map, ~30 components | ~350–700k in, ~50–95k out | ~$3–6 | crawl + tests + 3–6 min (6–8 components in parallel) |
-| Pull request touching 2–4 components | ~20–80k in, ~3–12k out | ~$0.20–0.60 | crawl + tests + 1–2 min |
+| Crawl: static facts (modules, exports, call graph, boundary types) | none | $0 | 1.8–7.1 s, mostly loading and type-checking |
+| Tests alone | none | $0 | 0.55–0.8 s |
+| Whole-suite coverage | none | $0 | about 1.1 s |
+| Per-test coverage (one V8 snapshot per test) | none | $0 | about 1.1 s, so roughly 1.4–2× the plain test run |
+| Whole crawler pipeline, five runs | none | $0 | 4.0–9.4 s, usually about 4 s |
+| Claude, one call for the whole map (`claude-opus-5-5`) | 95,480 in (written to a 1-hour prompt cache), 15,000 out (5,240 of them thinking) | $1.06 at list prices | 114 s |
+| MCP query | none: reads the file | $0 | not measured; a file read |
+
+The Claude call's input was a 194,374-character prompt: the crawler's facts, then all 7 source files and all 14 test files in full. Almost all of the cost is that input. Its time is mostly output: 15,000 tokens in 114 s.
+
+### Projected for a bigger repo
+
+Measured rates from the one Claude call: about **64 input tokens, $0.70 and 75 s per 1,000 source lines**, with tests and facts included, for 61 behaviours from 1,500 lines. Projected for a TypeScript repo of about 50k lines, 30 components of about 1,700 lines each, sending Claude one component at a time with the same kind of input:
+
+| Run | Claude tokens (projected) | Cost (projected) | Wall clock (projected) |
+|---|---|---|---|
+| Crawl and tests with per-test coverage | none | $0, CI minutes only | static facts plus 1.4–2× the normal suite; at size, unmeasured |
+| Full map, 30 components | ~3.2M in, ~0.5M out | ~$35 | crawl + tests + about 8–10 min with 6–8 calls in parallel (about an hour one at a time) |
+| Pull request touching 2–4 components | ~220–440k in, ~35–70k out | ~$2.40–4.80 | crawl + tests + about 2–3 min (calls in parallel) |
 | PR with no component's facts changed | none: statuses refresh, wording is copied | $0 | crawl + tests |
-| MCP query | none: reads the file | $0 | milliseconds |
 
-Dollar figures assume about $5 per million input tokens and $25 per million output tokens for the model in the `generator` block; recompute from the token columns with the current price list. A full regeneration happens only when the crawler, model or prompt changes, as its own pull request ([§4 of the map file](map-file.md#4-regenerating-the-map-on-each-pull-request)), so the cost that recurs is the per-PR row.
+These assume the trial's input: whole source files and whole test files per component. That is the one thing to change. **The per-PR projection is above the $2 a PR that §6 set as the line for "reduce what goes into each call"**, so the first Claude goal sends, per component, the crawler's facts slice, signatures instead of bodies where it can, and only the tests that ran the component's code. How much that saves is not measured yet; goal 4 measures it. A cheaper model for wording, and reading the prompt cache on repeated runs within the hour, are two further levers, also unmeasured.
 
-The slow part of every run is the test suite with per-test coverage, not Claude. A repo whose suite already takes 10 minutes will take 15–30 with per-test coverage; for those repos, the first version should allow reusing the test job's coverage output instead of running the suite twice.
+A full regeneration happens only when the crawler, model or prompt changes, as its own pull request ([§4 of the map file](map-file.md#4-regenerating-the-map-on-each-pull-request)), so the cost that recurs is the per-PR row.
+
+On ufo the slow part was Claude (114 s against about 4 s for the crawler). On a repo with a long test suite, the suite with per-test coverage will be the slow part instead; for those repos the first version should be able to reuse the test job's coverage output rather than run the suite twice.
 
 ## 4. Main risks
 
-| Risk | Why it matters | What reduces it |
-|---|---|---|
-| **Per-test coverage is unreliable or slow** | It is the fact that turns "Claude says this test checks this" into evidence. If Vitest/Jest can't attribute coverage to single tests cheaply, `verified_by` loses its check. | Build it second, before Claude, and measure it on our repo. Fallback: per-file coverage plus the test's imports, marked as weaker evidence in the map. |
-| **Plausible but wrong behaviours** | The rules catch claims with no citation, not a sentence that cites the right code and says the wrong thing. This is the residual risk of the chosen approach. | Hand-check behaviours on the trial repo with an accuracy bar (goal 4). Show the cited code next to the text in the diff and viewer so a reviewer can check a claim in one click. |
-| **Broad tests inflate "verified"** | An integration test runs most of the code, so coverage confirms almost any link Claude proposes. | Keep the coverage check, but have Claude name the assertion that checks the behaviour, and show integration tests apart from unit tests. Measure on the trial. |
-| **Grouping drift** | If Claude regroups code between runs, ids churn and diffs fill with noise. | Copy unchanged components; pass existing ids and grouping to every call; measure how much a forced full regeneration regroups. |
-| **Call graph gaps** | Dependency injection, callbacks, event emitters and dynamic imports hide connections from static analysis. | Record `kind` and mark connections the crawler inferred loosely; accept missing edges in v1 and list them as a known limit per repo. |
-| **Cost on large repos** | The first full map of a big repo is the expensive run. | Incremental by default; full runs only on generator changes; cap components per call. |
-| **The trials disagree with these estimates** | All numbers here are estimates (see top). | Goals 1, 2 and 4 each record measured time and tokens; [§6](#6-what-would-change-this) says which results reverse the choice. |
+| Risk | Why it matters | What the trials showed | What reduces it |
+|---|---|---|---|
+| **Claude's input costs too much at size** | Whole files per component projects to $2–5 a PR on a 50k-line repo, above the line set for it. | One call for all of ufo cost $1.06, and nearly all of it was input. A 50k-line repo doesn't fit one call at all. | Send facts, signatures and only the tests that ran the component; measure on a larger repo (goals 4 and 5); cache and a cheaper model as further levers. |
+| **Grouping into components is weak** | Components are the top layer of the map. A grab-bag component is hard to read, and regrouping between runs churns ids and diffs. | Four of five components were just files; "URL manipulation helpers" held all 31 symbols of `utils.ts`. `withQuery`, `getQuery` and `filterQuery` arguably belong with "Query strings". | The crawler proposes clusters from the call graph and export structure; Claude names and adjusts them; unchanged components are copied. Goal 4 hand-checks grouping. |
+| **Plausible but wrong behaviours** | The rules catch claims with no citation, not a sentence that cites the right code and says the wrong thing. This is the residual risk of the chosen approach. | 2 of 61 wrong, 0 invented. Both wrong ones claimed a wider rule than the code follows (file URLs, `..` steps). | Hand-check on each trial repo with a bar (goal 4). Show the cited code and test next to the text in the diff and viewer, so a reviewer can check a claim in one click. |
+| **"Ran" taken for "checked"** | Coverage confirms almost any link Claude proposes for a broad test. | `$URL › getters` ran 34 declarations, punycode's encoder among them. Claude judged *checks* rather than *ran* well: 3 of 55 verified behaviours cite tests that only partly check them. | Keep the coverage check as a floor; ask Claude to name the assertion; show integration tests apart from unit tests. |
+| **Generated and duplicate test names** | A citation by file and test name is ambiguous or unreadable. | 433 of 489 tests come from tables; 2 full names occur twice; Claude cited a whole `describe` group 39 times. | Test refs can name a group; duplicates get a case index ([map file §2](map-file.md#evidence-links)). Names come from the reporter, never from reading the test file. |
+| **Per-test coverage on other code** | It is the fact that turns "Claude says this test checks this" into evidence. | Reliable on ufo for named functions, and as fast as whole-suite coverage. Anonymous functions can't be placed without source maps. | Goal 2 adds the source-map step that `@vitest/coverage-v8` already does, and is measured on a codebase built from arrow callbacks. |
+| **Call graph gaps** | Dependency injection, callbacks, event emitters and dynamic imports hide connections from static analysis. | Nothing missing against what ran on ufo; 9 unresolved calls, all in a minified file; 11 edges to callbacks or aliased library functions. | Record `kind` and mark loose edges; accept missing edges in v1 and list them per repo. |
+| **TypeScript's compiler API is splitting** | The `typescript` package's latest (7, the native port) has no classic JavaScript compiler API. | The crawler used the TypeScript 6.0 bundled in ts-morph 28. | Build on ts-morph's bundled `ts`; watch the native API and plan a port when it is stable. |
+| **One small repo** | Every measurement is from ufo, a public library of about 1,500 lines, not from a codebase like the ones glassbox is for. | ufo has no runtime schemas, no functions passed as values and little untested code, so those paths weren't tried. | Goals 4 and 5 add a larger TypeScript repo, and record tokens, cost and time per component there. |
 
 ## 5. First goals to build, in order
 
-Each is sized to come back as its own goal to plan. TypeScript only; no screens. One map per repo in this first version (monorepos with one map per package come later). The trial repo is the one #5 and #6 use.
+Each is sized to come back as its own goal to plan. TypeScript only; no screens. One map per repo in this first version (monorepos with one map per package come later). The trial repo is ufo at `f06c800`, as in #5 and #6, because glassbox has no TypeScript code of its own yet. Goals 4 and 5 add one larger public TypeScript repo (20k lines or more) to measure cost at size. The scripts in [`tools/crawler-trial/`](../../tools/crawler-trial/) and [`tools/claude-trial/`](../../tools/claude-trial/) are the starting point for goals 1 to 4.
 
-1. **Crawler: the facts of a TypeScript repo.** Done when `glassbox crawl` on the trial repo writes `facts.json` (modules, exports, call graph, boundary types, an evidence ref with content hash for every symbol), two runs on the same commit give byte-identical files, and the run time is recorded.
-2. **Tests and per-test coverage.** Done when `glassbox crawl` also runs the trial repo's Vitest or Jest suite and records each test's id, status and the evidence refs it covers, a hand check of 20 tests finds their coverage right, and the added time over a plain test run is recorded.
-3. **Generator and map file, no model yet.** Done when `glassbox map --claims <file>` turns `facts.json`, `test-results.json` and a hand-written claims file into a `.glassbox/map.yaml` that validates against `map.schema.json`, works out every status and gap, and drops (and logs) any claim with no resolvable evidence or a test link coverage doesn't back.
-4. **Claude writes the claims.** Done when `glassbox map` produces the trial repo's full map with Claude, nothing in it is uncited, a hand check of every component and at least 50 behaviours reports right, wrong and invented counts (target: no invented behaviours, 80% or more right), and tokens, cost and wall-clock time for the run are recorded.
-5. **Regenerate on pull requests, with a map-level diff.** Done when a pull request on the trial repo gets an updated `map.yaml` committed and a map-level diff posted as a comment, only components whose facts changed are sent to Claude, and a PR that changes no component's facts calls Claude zero times.
+1. **Crawler: the facts of a TypeScript repo.** Done when `glassbox crawl` on ufo writes `facts.json` (modules, exports, call graph, boundary types, an evidence ref with content hash for every symbol, and proposed clusters of symbols from the call graph), two runs on the same commit give byte-identical files, and the run time is recorded.
+2. **Tests and per-test coverage.** Done when `glassbox crawl` also runs ufo's Vitest suite and records each test's id (with a case index for duplicate names), status and the evidence refs it covers, anonymous functions are placed through source maps, a hand check of 20 tests finds their coverage right, and the added time over a plain test run is recorded.
+3. **Generator and map file, no model yet.** Done when `glassbox map --claims <file>` turns `facts.json`, `test-results.json` and a claims file (the Claude trial's `output.json` will do) into a `.glassbox/map.yaml` that validates against `map.schema.json`, expands group refs, fills evidence from coverage where a behaviour cites only tests, works out every status and gap, and drops (and logs) any claim with no resolvable evidence or a test link coverage doesn't back.
+4. **Claude writes the claims, one component at a time.** Done when `glassbox map` produces ufo's full map and a larger repo's with Claude, grouping from the crawler's clusters and asking for inputs, outputs and connections too; nothing in either map is uncited; a hand check of every component and at least 50 behaviours reports right, wrong and invented counts (target: no invented behaviours, 90% or more right, no component that is a whole file of unrelated helpers); and tokens, cost and wall-clock time per component are recorded.
+5. **Regenerate on pull requests, with a map-level diff.** Done when a pull request on each trial repo gets an updated `map.yaml` committed and a map-level diff posted as a comment, only components whose facts changed are sent to Claude, a PR that changes no component's facts calls Claude zero times, and a PR touching up to 4 components costs under $2 on the larger repo.
 6. **MCP server for agents.** Done when `glassbox mcp` answers `list_components`, `get_component`, `find_behaviour`, `tests_for`, `connections`, `impact_of` and `gaps` from `map.yaml` alone, every answer carries its evidence refs with line ranges and the map's commit, and a ref whose hash no longer matches the code is reported as stale.
 7. **Claude skill front end.** Done when a Claude Code skill in the glassbox repo runs `glassbox map` on the open repo if its map is missing or stale and answers "what does this do?" questions from the map, citing the same refs.
 
@@ -86,9 +102,9 @@ The interactive viewer comes after these: it needs designs, and goals 3 to 6 giv
 
 ## 6. What would change this
 
-Read these against the trial results (#5, #6) and goals 1, 2 and 4 when they land:
+Read these against goals 2, 4 and 5 when they land. The trials have already settled two of the earlier ones: per-test coverage worked on ufo, and Claude invented nothing when every citation was checked.
 
-- **Per-test coverage can't be made to work on our repos** (goal 2): keep the approach, but `verified_by` becomes "Claude's link plus per-file coverage", marked as weaker in the map. If even that fails, the `unverified` check rests on Claude alone, and the choice should be revisited.
-- **Claude invents behaviours often despite the citation rules** (goal 4, more than a few per repo): add a second, checking pass before going further, or narrow Claude to naming components and wording test names, closer to crawler only.
-- **Per-PR Claude cost or time is far above the estimates** (goal 5, say more than $2 or 10 min for a typical PR): reduce what goes into each call (signatures, not bodies) before changing the approach.
-- **Claude, reading code directly, matches the crawler's facts closely in the #6 trial**: still not a reason for skill only, since nothing would check it on the next run, but it would make the crawler's call graph a lower priority than coverage.
+- **Per-test coverage can't be made to work on a larger repo** (goal 2): keep the approach, but `verified_by` becomes "Claude's link plus per-file coverage", marked as weaker in the map. If even that fails, the `unverified` check rests on Claude alone, and the choice should be revisited.
+- **Claude invents behaviours on the larger repo** (goal 4, more than a few): add a second, checking pass before going further, or narrow Claude to naming components and wording test names, closer to crawler only.
+- **Per-PR cost stays above $2, or time above 10 min, after trimming the input** (goal 5): try a cheaper model for wording and cached prompts before changing the approach; if still too high, regenerate on merge to `main` rather than on every PR push.
+- **Grouping stays weak even with the crawler's clusters** (goal 4): let components be the crawler's clusters, with Claude only naming them, and accept a less readable top layer.
