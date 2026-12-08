@@ -64,7 +64,20 @@ Each cluster, sorted by `id`, has:
 - `calls`: the call edges between members (`from`, `to` by key, and `count`, the number of call sites).
 - `imports`: each imported `name` two or more members use, with the members that use it (`by`). The name is `file#name` where it is declared in the repo, following re-exports, or `<specifier>#<name>` for a package (`default`, or `*` for a namespace import).
 
-Paths are relative to the repo with `/`. Lines start at 1. The same commit gives the same file, byte for byte.
+Paths are relative to the repo with `/`. Lines start at 1. The same commit gives the same file, byte for byte, on any OS and whatever line endings the checkout has: every object's keys are written in code-unit order, every list is sorted (by key, by path, or by line; parameters, overloads and type parameters keep their source order, which is their meaning), lines end in `\n`, and the file holds no times or dates.
+
+## .glassbox/crawl-timing.json
+
+Each crawl also writes what it took, beside facts.json and apart from it, so facts.json stays the same from run to run:
+
+| Key | What it holds |
+|---|---|
+| `commit` | As in facts.json. |
+| `tools` | The versions of `glassbox`, `typescript`, `tsMorph` and `node`, and the `platform`. |
+| `factsSha256` | The SHA-256 of facts.json's text: two runs on the same commit give the same hash. |
+| `steps` | Milliseconds per step: `loadAndTypeCheck` (reading the tsconfig and files and type-checking them), `modules`, `callGraph`, `boundary`, `clusters`, and the `total`. |
+
+On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking.
 
 ## Tests
 

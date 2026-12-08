@@ -1,6 +1,6 @@
 // glassbox command line.
 //
-//   glassbox crawl <repo>   write <repo>/.glassbox/facts.json
+//   glassbox crawl <repo>   write <repo>/.glassbox/facts.json (and crawl-timing.json)
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
@@ -32,7 +32,7 @@ export function main(args: string[], out = console.log, err = console.error): nu
     err(`glassbox: no such folder: ${rest[0]}`);
     return 2;
   }
-  const { facts, file } = crawlToFile(repo);
+  const { facts, file, timing } = crawlToFile(repo);
   const imports = facts.modules.reduce((n, m) => n + m.imports.length, 0);
   const exports = facts.modules.reduce((n, m) => n + m.exports.length, 0);
   out(
@@ -41,5 +41,6 @@ export function main(args: string[], out = console.log, err = console.error): nu
       `${facts.boundary.exports.length} public exports, ${facts.diagnostics.length} type errors` +
       (facts.commit ? ` (commit ${facts.commit.slice(0, 7)})` : " (not in a git repo)"),
   );
+  out(`glassbox: took ${timing.steps.total} ms; times per step in crawl-timing.json`);
   return 0;
 }

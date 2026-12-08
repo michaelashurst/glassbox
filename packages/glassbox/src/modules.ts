@@ -110,7 +110,11 @@ function isTypeOnlyExport(exp: ts.Symbol, target: ts.Symbol): boolean {
  * Reads every non-test source file of the program under `repo`, with its imports and its exports.
  * Type errors don't stop it: they are returned as diagnostics.
  */
-export function readModules(program: ts.Program, repo: string): { modules: ModuleFact[]; diagnostics: DiagnosticFact[] } {
+export function readModules(
+  program: ts.Program,
+  repo: string,
+  preEmit: readonly ts.Diagnostic[] = ts.getPreEmitDiagnostics(program),
+): { modules: ModuleFact[]; diagnostics: DiagnosticFact[] } {
   const options = program.getCompilerOptions();
   const checker = program.getTypeChecker();
   const roots = new Set(program.getRootFileNames().map((f) => relativeTo(repo, f)));
@@ -188,7 +192,7 @@ export function readModules(program: ts.Program, repo: string): { modules: Modul
   const listed = new Set(modules.map((m) => m.file));
   const repoPrefix = repo.split("\\").join("/") + "/";
   const diagnostics: DiagnosticFact[] = [];
-  for (const d of ts.getPreEmitDiagnostics(program)) {
+  for (const d of preEmit) {
     const file = d.file ? repoFile(d.file.fileName) : null;
     if (d.file && (file === null || !listed.has(file))) continue;
     diagnostics.push({

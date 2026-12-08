@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ts } from "ts-morph";
 import { afterAll, describe, expect, it } from "vitest";
 import { crawl, factsText } from "../src/crawl.ts";
-import type { Facts } from "../src/crawl.ts";
+import type { CrawlTiming, Facts } from "../src/crawl.ts";
 import { isTestFile } from "../src/files.ts";
 import { headCommit } from "../src/git.ts";
 import { main } from "../src/main.ts";
@@ -186,6 +187,65 @@ describe("glassbox crawl <repo>", () => {
     expect(main(["crawl", repo], () => {})).toBe(0);
     expect(readFileSync(file, "utf8")).toBe(first);
     expect(first).toBe(factsText(crawl(repo)));
+  });
+
+  it("writes every object's keys in sorted order, and no times or dates", () => {
+    const text = factsText(facts);
+    const keys = new Set<string>();
+    const walk = (v: unknown): void => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") {
+        const own = Object.keys(v);
+        expect(own).toEqual([...own].sort());
+        own.forEach((k) => keys.add(k));
+        Object.values(v).forEach(walk);
+      }
+    };
+    walk(JSON.parse(text));
+    expect(text.slice(0, 40)).toMatch(/^\{\n {2}"boundary": \{/);
+    expect([...keys].filter((k) => /time|date|duration|elapsed/i.test(k))).toEqual([]);
+    expect(text).not.toMatch(/\d{4}-\d\d-\d\dT\d\d:/);
+  });
+
+  it("gives the same text for a checkout with CRLF line endings as for one with LF", () => {
+    const copy = (name: string, eol: string): string => {
+      const repo = path.join(tmp, name);
+      cpSync(sample, repo, { recursive: true });
+      for (const f of readdirSync(repo, { recursive: true, encoding: "utf8" })) {
+        const file = path.join(repo, f);
+        if (!statSync(file).isFile()) continue;
+        writeFileSync(file, readFileSync(file, "utf8").replace(/\r\n/g, "\n").replace(/\n/g, eol));
+      }
+      return repo;
+    };
+    const lf = factsText(crawl(copy("lf", "\n")));
+    const crlf = factsText(crawl(copy("crlf", "\r\n")));
+    expect(lf).not.toContain("\r");
+    expect(crlf).toBe(lf);
+  });
+
+  it("writes what each step took, the tool versions and the hash of facts.json to crawl-timing.json", () => {
+    const repo = path.join(tmp, "timing");
+    cpSync(sample, repo, { recursive: true });
+    const lines: string[] = [];
+    expect(main(["crawl", repo], (l) => lines.push(l))).toBe(0);
+    expect(lines[1]).toMatch(/took [\d.]+ ms/);
+    const text = readFileSync(path.join(repo, ".glassbox", "facts.json"));
+    const timing: CrawlTiming = JSON.parse(readFileSync(path.join(repo, ".glassbox", "crawl-timing.json"), "utf8"));
+    expect(timing.format).toBe(1);
+    expect(timing.commit).toBeNull(); // the copy is not in a git repo
+    expect(timing.factsSha256).toBe(createHash("sha256").update(text).digest("hex"));
+    expect(timing.tools).toEqual({
+      glassbox: pkg.version,
+      typescript: ts.version,
+      tsMorph: pkg.dependencies["ts-morph"],
+      node: process.versions.node,
+      platform: process.platform,
+    });
+    expect(Object.keys(timing.steps)).toEqual(["loadAndTypeCheck", "modules", "callGraph", "boundary", "clusters", "total"]);
+    const { total, ...steps } = timing.steps;
+    expect(Object.values(timing.steps).every((t) => typeof t === "number" && t >= 0)).toBe(true);
+    expect(total).toBeGreaterThanOrEqual(Object.values(steps).reduce((s, t) => s + t, 0) - 0.5);
   });
 
   it("runs as a command", () => {
