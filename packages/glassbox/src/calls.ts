@@ -45,6 +45,17 @@ export interface CallFact {
   loose: boolean;
 }
 
+/** A declaration uses a name it imports: in its body, its signature or its types. */
+export interface ImportUse {
+  /** The declaration's key. Top-level code is left out. */
+  from: string;
+  /**
+   * What it imports: `file#name` where the name is declared in the repo (following re-exports),
+   * or `<specifier>#<name as exported>` for a package (`default`, or `*` for a namespace).
+   */
+  name: string;
+}
+
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 function isFunctionLike(n: Node): boolean {
@@ -77,7 +88,7 @@ export function readCalls(
   sources: SourceFile[],
   repo: string,
   listed: Set<string>,
-): { declarations: DeclarationFact[]; calls: CallFact[] } {
+): { declarations: DeclarationFact[]; calls: CallFact[]; uses: ImportUse[] } {
   const fileOf = (node: Node): string => relativeTo(repo, node.getSourceFile().getFilePath()) ?? "";
   const isListed = (node: Node): boolean => {
     const rel = relativeTo(repo, node.getSourceFile().getFilePath());
@@ -151,6 +162,29 @@ export function readCalls(
     return { key: `lib:${symbol.getFullyQualifiedName().replace(/^".*"\./, "")}`, internal: false };
   };
 
+  // What an identifier names, when it is a name the file imports: see ImportUse.name.
+  const importedName = (id: Node): string | null => {
+    const symbol = id.getSymbol();
+    if (!symbol || !symbol.isAlias()) return null;
+    const local = symbol.getDeclarations()[0];
+    if (!local || local.getSourceFile() !== id.getSourceFile()) return null;
+    let imported: string;
+    if (Node.isImportSpecifier(local)) imported = (local.compilerNode.propertyName ?? local.compilerNode.name).text;
+    else if (Node.isImportClause(local)) imported = "default";
+    else if (Node.isNamespaceImport(local) || Node.isImportEqualsDeclaration(local)) imported = "*";
+    else return null;
+    const statement = local.getFirstAncestor((a) => Node.isImportDeclaration(a) || Node.isImportEqualsDeclaration(a));
+    if (!statement) return null;
+    const target = symbol.getAliasedSymbol();
+    const decl = target?.getDeclarations()[0];
+    if (target && decl && isListed(decl)) return `${fileOf(decl)}#${imported === "*" ? "*" : target.getName()}`;
+    const specifier = Node.isImportDeclaration(statement)
+      ? statement.getModuleSpecifierValue()
+      : statement.getModuleReference().getText().replace(/^require\((["'`])(.*)\1\)$/, "$2");
+    return `${specifier}#${imported}`;
+  };
+  const uses = new Set<string>();
+
   const declarations: DeclarationFact[] = [];
   const calls: Pick<CallFact, "from" | "to" | "kind" | "file" | "line">[] = [];
   const edge = (node: Node, site: Node, to: string, kind: CallFact["kind"]): void => {
@@ -203,6 +237,11 @@ export function readCalls(
       if (Node.isIdentifier(node)) {
         const parent = node.getParent();
         if (!parent) return;
+        const from = ownerKey(node);
+        if (!from.endsWith("#<module>")) {
+          const name = importedName(node);
+          if (name !== null) uses.add(`${from}\n${name}`);
+        }
         if ((Node.isCallExpression(parent) || Node.isNewExpression(parent)) && parent.getExpression() === node) return;
         if (Node.isImportSpecifier(parent) || Node.isExportSpecifier(parent)) return;
         if (nameNodeOf(parent) === node) return;
@@ -243,5 +282,9 @@ export function readCalls(
 
   declarations.sort((a, b) => compare(a.key, b.key) || a.line - b.line);
   withLoose.sort((a, b) => compare(a.from, b.from) || compare(a.to, b.to) || compare(a.file, b.file) || a.line - b.line || compare(a.kind, b.kind));
-  return { declarations, calls: withLoose };
+  const useList = [...uses].sort(compare).map((u): ImportUse => {
+    const [from, name] = u.split("\n");
+    return { from, name };
+  });
+  return { declarations, calls: withLoose, uses: useList };
 }

@@ -197,4 +197,19 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
       expect(facts.boundary.exports.every((e) => e.schemaImports.length === 0)).toBe(true);
     });
   });
+
+  describe("clusters", () => {
+    const saved = JSON.parse(readFileSync(path.join(top, "docs", "research", "map-approach", "clusters", "clusters.json"), "utf8"));
+
+    it("puts each of the 71 declarations in exactly one cluster", () => {
+      const members = facts.clusters.flatMap((c) => c.members);
+      expect(members).toHaveLength(71);
+      expect([...members].sort()).toEqual(facts.declarations.map((d) => d.ref).sort());
+    });
+
+    it("gives the clusters saved in docs/research/map-approach/clusters/", () => {
+      expect(saved.commit).toBe(COMMIT);
+      expect(facts.clusters).toEqual(saved.clusters);
+    });
+  });
 });

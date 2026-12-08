@@ -25,6 +25,7 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 | `declarations` | Every module-level function, const holding a function, and member of a module-level class, sorted by `key`. |
 | `calls` | The call graph: every call, `new`, getter read and function reference in those files, with loose edges marked. |
 | `boundary` | The public API: the `entries` and every export of them, with signatures, docs and `throw`s. |
+| `clusters` | Proposed groups of declarations, from the call graph and shared imports: every declaration is in exactly one. |
 
 **Evidence refs.** Every module, export, declaration and call edge cites the code it is about by an evidence ref, `<path>#<symbol>@<hash>` ([the map file, §2](../../docs/recommendation/map-file.md#evidence-links)): `src/a.ts#parse@3f9c1a`. The symbol is the declaration's key as below (`Class.method` for a member), or `*` for a whole file. The hash is the first 6 hex characters of a SHA-256 of the symbol's source text, with every run of whitespace (line endings too) read as one space; the doc comment above it is not part of it, and an overloaded function's text is all its overloads. So a ref changes when its code changes, and not when the code moves in the file.
 
@@ -48,11 +49,26 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 
 An export declared in a package has only its name, kind and `file: null`.
 
+**Clusters** are a proposal for the map's components, for Claude to name and adjust; they carry no names. Every declaration is in exactly one. They are made in four steps, all deterministic:
+
+1. A class's members count as one unit, as the class is one export; every other declaration is a unit of its own.
+2. Two units are tied with weight 1 when a call edge that is not `loose` runs between them, either way. Declarations that use the same imported name (in their body, signature or types, such as a shared `QueryObject` type) are tied too: a name used by *n* of them adds 1/(*n*−1) to each pair, so it gives each user weight 1 however widely it is shared. Top-level code and loose edges tie nothing.
+3. Louvain modularity grouping runs on those ties, visiting units in key order and breaking every tie by order.
+4. Declarations with no ties at all can't be placed by the graph: they are grouped by file.
+
+Each cluster, sorted by `id`, has:
+
+- `id`: `cluster:<key>`, after its anchor, the member with the most call partners inside the cluster (exported first, then by key); `cluster:<file>#*` for a file's declarations with no ties.
+- `members`: their evidence refs, sorted.
+- `files`: the files they are in.
+- `calls`: the call edges between members (`from`, `to` by key, and `count`, the number of call sites).
+- `imports`: each imported `name` two or more members use, with the members that use it (`by`). The name is `file#name` where it is declared in the repo, following re-exports, or `<specifier>#<name>` for a package (`default`, or `*` for a namespace import).
+
 Paths are relative to the repo with `/`. Lines start at 1. The same commit gives the same file, byte for byte.
 
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports); it runs only when ufo is cloned in `.trial/ufo`:
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`:
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo

@@ -7,6 +7,8 @@ import { readBoundary } from "./boundary.ts";
 import type { BoundaryFact } from "./boundary.ts";
 import { readCalls } from "./calls.ts";
 import type { CallFact, DeclarationFact } from "./calls.ts";
+import { readClusters } from "./clusters.ts";
+import type { ClusterFact } from "./clusters.ts";
 import { relativeTo } from "./files.ts";
 import { headCommit } from "./git.ts";
 import { readModules } from "./modules.ts";
@@ -29,6 +31,8 @@ export interface Facts {
   calls: CallFact[];
   /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
   boundary: BoundaryFact;
+  /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
+  clusters: ClusterFact[];
 }
 
 function loadProject(repo: string): Project {
@@ -66,7 +70,7 @@ export function crawl(repoDir: string): Facts {
     const rel = relativeTo(repo, sf.getFilePath());
     return rel !== null && listed.has(rel);
   });
-  const { declarations, calls } = readCalls(sources, repo, listed);
+  const { declarations, calls, uses } = readCalls(sources, repo, listed);
   return {
     format: 1,
     commit: headCommit(repo),
@@ -76,6 +80,7 @@ export function crawl(repoDir: string): Facts {
     declarations,
     calls,
     boundary: readBoundary(project, repo, listed),
+    clusters: readClusters(declarations, calls, uses),
   };
 }
 
