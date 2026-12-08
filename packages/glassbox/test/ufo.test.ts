@@ -10,6 +10,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { crawlToFile } from "../src/crawl.ts";
 import type { Facts } from "../src/crawl.ts";
 import type { ImportedName } from "../src/modules.ts";
+import { testsFromReport, testsToFile } from "../src/tests.ts";
+import type { TestResults } from "../src/tests.ts";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -205,6 +207,33 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
 
     it("finds no runtime-schema imports, as the trial didn't", () => {
       expect(facts.boundary.exports.every((e) => e.schemaImports.length === 0)).toBe(true);
+    });
+  });
+
+  // Runs ufo's own Vitest, so it also needs `pnpm install` in .trial/ufo.
+  describe.skipIf(!existsSync(path.join(ufo, "node_modules", "vitest", "package.json")))("test results", () => {
+    let results: TestResults;
+    beforeAll(() => {
+      const run = testsToFile(ufo);
+      if (!run.results) throw new Error(run.reason);
+      results = run.results;
+    }, 300_000);
+
+    it("lists ufo's 489 tests with the statuses in the trial's Vitest JSON report", () => {
+      const report: { testResults: { name: string; assertionResults: { ancestorTitles: string[]; title: string; status: string }[] }[] } =
+        readTrial("vitest-results.json");
+      const want = testsFromReport(report, ufo);
+      expect(results.commit).toBe(COMMIT);
+      expect(results.runner.name).toBe("vitest");
+      expect(results.tests).toHaveLength(489);
+      expect(results.tests.map((t) => [t.id, t.status])).toEqual(want.map((t) => [t.id, t.status]));
+    });
+
+    it("gives the 2 repeated full names #2 ids", () => {
+      const repeated = results.tests.filter((t) => /#\d+$/.test(t.id)).map((t) => t.id);
+      expect(repeated).toHaveLength(2);
+      expect(repeated.every((id) => id.endsWith("#2"))).toBe(true);
+      expect(repeated).toContain("test/query.test.ts::withQuery › /?test with {}#2");
     });
   });
 

@@ -1,0 +1,8 @@
+{
+  "name": "glassbox-fixture-vitest",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "vitest": "*"
+  }
+}

@@ -260,7 +260,7 @@ describe("glassbox crawl <repo>", () => {
     const errors: string[] = [];
     expect(main([], () => {}, (l) => errors.push(l))).toBe(2);
     expect(main(["crawl", path.join(tmp, "missing")], () => {}, (l) => errors.push(l))).toBe(2);
-    expect(errors.join("\n")).toContain("usage: glassbox crawl <repo>");
+    expect(errors.join("\n")).toContain("usage: glassbox crawl [--no-tests] <repo>");
     expect(errors.join("\n")).toContain("no such folder");
   });
 });
