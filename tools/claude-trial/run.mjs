@@ -3,17 +3,21 @@
 // raw answer, the token counts, cost and wall-clock time, and a machine check of its citations.
 //
 //   pnpm run trial:claude                      render the prompt, call Claude, save everything
-//   pnpm run trial:claude --prompt-only        render and save the prompt only (no API call)
+//   pnpm run trial:claude --prompt-only        render and save the prompt only (no call)
+//
+// Claude is called through the signed-in Claude Code CLI (`claude -p --output-format json`), so
+// no API key is needed. Its JSON gives the tokens (`usage`), the cost (`total_cost_usd`) and the
+// time (`duration_ms`) recorded in run.json.
 //
 // Options: --model <id> (default claude-opus-5-5), --max-tokens <n> (default 32000),
-// --price-in <USD per million input tokens>, --price-out <USD per million output tokens>.
-// Prices are given by whoever runs it, from Anthropic's published price list on that day, so
-// the cost recorded says which prices it used. The API key is read from ANTHROPIC_API_KEY in
-// the environment; it is never written anywhere.
+// --max-budget-usd <n> (default 5), --claude <command> (default `claude`; on Windows with an npm
+// install of Claude Code, give `claude.cmd`).
 //
 // Needs ufo cloned at the trial's commit in .trial/ufo (see docs/research/map-approach/crawler-trial).
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { check, loadFacts, parseAnswer } from "./check.mjs";
@@ -33,8 +37,10 @@ const flag = (name, fallback) => {
 const promptOnly = args.includes("--prompt-only");
 const model = flag("model", "claude-opus-5-5");
 const maxTokens = Number(flag("max-tokens", "32000"));
-const priceIn = flag("price-in") === undefined ? null : Number(flag("price-in"));
-const priceOut = flag("price-out") === undefined ? null : Number(flag("price-out"));
+const budget = flag("max-budget-usd", "5");
+const claudeCommand = flag("claude", "claude");
+// Replaces Claude Code's own coding-agent system prompt, so the call is one map and nothing else.
+const systemPrompt = "You map code repositories. Answer with the one JSON object asked for, and nothing else.";
 
 if (!existsSync(path.join(repo, ".git"))) {
   console.error(`No ufo clone in .trial/ufo. Clone https://github.com/unjs/ufo there and check out ${expectedCommit}.`);
@@ -93,48 +99,73 @@ console.log(`prompt: ${prompt.length} characters, sha ${sha(prompt)}`);
 if (promptOnly) process.exit(0);
 
 // --- The call ---------------------------------------------------------------------------------
-const key = process.env.ANTHROPIC_API_KEY;
-if (!key) {
-  console.error("Set ANTHROPIC_API_KEY in the environment to call Claude (or use --prompt-only).");
-  process.exit(1);
-}
+// One turn, no tools, run from an empty folder so no project files or CLAUDE.md are read in.
+const claudeArgs = [
+  "-p",
+  "--output-format", "json",
+  "--model", model,
+  "--max-budget-usd", budget,
+  "--tools", "",
+  "--system-prompt", systemPrompt,
+];
+const scratch = mkdtempSync(path.join(tmpdir(), "claude-trial-"));
 const startedAt = new Date().toISOString();
 const t0 = performance.now();
-const res = await fetch("https://api.anthropic.com/v1/messages", {
-  method: "POST",
-  headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-  body: JSON.stringify({ model, max_tokens: maxTokens, messages: [{ role: "user", content: prompt }] }),
+const { code, stdout, stderr } = await new Promise((resolve, reject) => {
+  const child = spawn(claudeCommand, claudeArgs, {
+    cwd: scratch,
+    env: { ...process.env, CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(maxTokens) },
+    stdio: ["pipe", "pipe", "pipe"],
+  });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (d) => (stdout += d));
+  child.stderr.on("data", (d) => (stderr += d));
+  child.on("error", reject);
+  child.on("close", (code) => resolve({ code, stdout, stderr }));
+  child.stdin.end(prompt);
+}).catch((e) => {
+  console.error(`Could not start \`${claudeCommand}\` (${e.message}). Is Claude Code installed and signed in? Use --claude <command> to name it.`);
+  process.exit(1);
 });
-const body = await res.json();
 const wallMs = Math.round(performance.now() - t0);
-if (!res.ok) {
-  console.error(`Claude API answered ${res.status}: ${JSON.stringify(body.error ?? body)}`);
+rmSync(scratch, { recursive: true, force: true });
+
+let body;
+try {
+  body = JSON.parse(stdout);
+} catch {
+  console.error(`claude exited ${code} without JSON.\nstdout: ${stdout.slice(0, 2000)}\nstderr: ${stderr.slice(0, 2000)}`);
   process.exit(1);
 }
-const answer = body.content.filter((c) => c.type === "text").map((c) => c.text).join("");
+// The sign-in's expiry says nothing about the trial, so it is not saved.
+const { credential_expires_at: _expiry, ...saved } = body;
+writeFileSync(path.join(out, "response.json"), JSON.stringify(saved, null, 2) + "\n");
+if (body.is_error || body.subtype !== "success") {
+  console.error(`claude did not finish the answer (${body.subtype}): ${String(body.result ?? "").slice(0, 2000)}`);
+  process.exit(1);
+}
+const answer = body.result;
 writeFileSync(path.join(out, "output.raw.md"), answer);
-writeFileSync(path.join(out, "response.json"), JSON.stringify(body, null, 2) + "\n");
 
 // --- The record -------------------------------------------------------------------------------
-const usage = body.usage;
-const cost =
-  priceIn === null || priceOut === null
-    ? null
-    : {
-        usd: Number(((usage.input_tokens * priceIn + usage.output_tokens * priceOut) / 1e6).toFixed(4)),
-        usdPerMillionInput: priceIn,
-        usdPerMillionOutput: priceOut,
-      };
 const record = {
   target: { repo: "https://github.com/unjs/ufo", commit },
-  model: body.model,
+  via: "claude -p (Claude Code CLI, signed in)",
+  claudeArgs: claudeArgs.map((a) => (a === systemPrompt ? "<systemPrompt>" : a)),
+  systemPrompt,
   modelAsked: model,
+  models: Object.keys(body.modelUsage ?? {}),
   maxTokens,
-  stopReason: body.stop_reason,
+  maxBudgetUsd: Number(budget),
+  numTurns: body.num_turns,
   startedAt,
+  durationMs: body.duration_ms,
+  durationApiMs: body.duration_api_ms,
   wallMs,
-  usage,
-  cost,
+  usage: body.usage,
+  modelUsage: body.modelUsage,
+  totalCostUsd: body.total_cost_usd,
   promptSha: sha(prompt),
   answerSha: sha(answer),
   node: process.version,
