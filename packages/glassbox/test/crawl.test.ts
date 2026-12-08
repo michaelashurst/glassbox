@@ -148,8 +148,8 @@ describe("crawl: modules", () => {
       "Shape src/shapes.ts:4",
     ]);
     expect(moduleOf("src/math.ts").exports).toEqual([
-      { name: "PI", kind: "variable", typeOnly: false, file: "src/math.ts", line: 5, reExported: false, external: false },
-      { name: "add", kind: "function", typeOnly: false, file: "src/math.ts", line: 1, reExported: false, external: false },
+      { name: "PI", kind: "variable", typeOnly: false, file: "src/math.ts", line: 5, reExported: false, external: false, ref: expect.stringMatching(/^src\/math\.ts#PI@[0-9a-f]{6}$/) },
+      { name: "add", kind: "function", typeOnly: false, file: "src/math.ts", line: 1, reExported: false, external: false, ref: expect.stringMatching(/^src\/math\.ts#add@[0-9a-f]{6}$/) },
     ]);
     expect(moduleOf("src/side-effect.ts").exports).toEqual([]);
   });

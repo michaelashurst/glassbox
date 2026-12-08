@@ -4,10 +4,13 @@
 import { Node } from "ts-morph";
 import type { SourceFile } from "ts-morph";
 import { relativeTo } from "./files.ts";
+import { fileRef, symbolRef } from "./refs.ts";
 
 export interface DeclarationFact {
   /** `file#name`, or `file#Class.member` (`file#Class.constructor`; a setter is `file#Class.name(set)`). */
   key: string;
+  /** The evidence ref, `<key>@<hash>`: the hash covers its source text (every overload, for an overloaded one). */
+  ref: string;
   kind: "function" | "variable" | "constructor" | "method" | "getter" | "setter";
   /** Exported from its file: the function or const itself, or, for a member, its class. */
   exported: boolean;
@@ -19,6 +22,8 @@ export interface DeclarationFact {
 export interface CallFact {
   /** The declaration the call site sits in, or `file#<module>` for top-level code. */
   from: string;
+  /** `from`'s evidence ref: the declaration's, or the whole file's (`file#*@<hash>`) for top-level code. */
+  fromRef: string;
   /**
    * A declaration's key when the callee is in the repo; `lib:Name` for a library or the standard
    * library (`lib:Array.filter`); `unresolved:<the callee's text>` when the checker can't say.
@@ -26,6 +31,8 @@ export interface CallFact {
    * holds a library function, `file#name<Parameter:line>` for a callback parameter.
    */
   to: string;
+  /** `to`'s evidence ref when it is a declaration or a class in the repo; null for a library, unresolved or loose callee. */
+  toRef: string | null;
   /** `call`, `new`, `getter` (reading a property that is a getter), `reference` (a function used as a value). */
   kind: "call" | "new" | "getter" | "reference";
   /** The call site: for `a.b()` the line of `b`, so each call in a multi-line chain has its own line. */
@@ -116,6 +123,8 @@ export function readCalls(
 
   // Classes `new` can reach with no constructor of their own: the edge goes to the class.
   const classKeys = new Set<string>();
+  // The evidence ref of every declaration, class above and file (as `file#<module>`) an edge can cite.
+  const refs = new Map<string, string>();
 
   const targetOf = (expr: Node): { key: string; internal: boolean; decl?: Node } => {
     let symbol = Node.isPropertyAccessExpression(expr) ? expr.getNameNode().getSymbol() : expr.getSymbol();
@@ -130,7 +139,10 @@ export function readCalls(
       if (Node.isClassDeclaration(decl)) {
         const hasConstructor = decl.getConstructors().some((c) => c.hasBody());
         key = hasConstructor ? `${declKey(decl)}.constructor` : declKey(decl)!;
-        if (!hasConstructor) classKeys.add(key);
+        if (!hasConstructor && !classKeys.has(key)) {
+          classKeys.add(key);
+          refs.set(key, symbolRef(key, decl.compilerNode));
+        }
       } else {
         key = declKey(decl) ?? `${fileOf(decl)}#${symbol.getName()}<${decl.getKindName()}:${decl.getStartLineNumber()}>`;
       }
@@ -140,17 +152,23 @@ export function readCalls(
   };
 
   const declarations: DeclarationFact[] = [];
-  const calls: Omit<CallFact, "loose">[] = [];
+  const calls: Pick<CallFact, "from" | "to" | "kind" | "file" | "line">[] = [];
   const edge = (node: Node, site: Node, to: string, kind: CallFact["kind"]): void => {
     calls.push({ from: ownerKey(node), to, kind, file: fileOf(site), line: site.getStartLineNumber() });
   };
 
   for (const sf of sources) {
+    const file = fileOf(sf);
+    refs.set(`${file}#<module>`, fileRef(file, sf.compilerNode));
     sf.forEachDescendant((node) => {
       if (isOwner(node)) {
         const cls = node.getParent();
+        const key = declKey(node)!;
+        const ref = symbolRef(key, node.compilerNode);
+        refs.set(key, ref);
         declarations.push({
-          key: declKey(node)!,
+          key,
+          ref,
           kind: Node.isFunctionDeclaration(node)
             ? "function"
             : Node.isVariableDeclaration(node)
@@ -209,10 +227,19 @@ export function readCalls(
   }
 
   const known = new Set([...declarations.map((d) => d.key), ...classKeys]);
-  const withLoose: CallFact[] = calls.map((c) => ({
-    ...c,
-    loose: c.to.startsWith("unresolved:") || (!c.to.startsWith("lib:") && !known.has(c.to)),
-  }));
+  const withLoose: CallFact[] = calls.map((c) => {
+    const loose = c.to.startsWith("unresolved:") || (!c.to.startsWith("lib:") && !known.has(c.to));
+    return {
+      from: c.from,
+      fromRef: refs.get(c.from)!,
+      to: c.to,
+      toRef: known.has(c.to) ? refs.get(c.to)! : null,
+      kind: c.kind,
+      file: c.file,
+      line: c.line,
+      loose,
+    };
+  });
 
   declarations.sort((a, b) => compare(a.key, b.key) || a.line - b.line);
   withLoose.sort((a, b) => compare(a.from, b.from) || compare(a.to, b.to) || compare(a.file, b.file) || a.line - b.line || compare(a.kind, b.kind));

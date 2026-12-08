@@ -6,6 +6,7 @@ import { Node, SyntaxKind, ts } from "ts-morph";
 import type { FunctionDeclaration, JSDoc, Project, SourceFile, Type } from "ts-morph";
 import { relativeTo } from "./files.ts";
 import type { ExportFact } from "./modules.ts";
+import { declarationRef } from "./refs.ts";
 
 export interface ParameterFact {
   name: string;
@@ -59,6 +60,8 @@ export interface BoundaryExport {
   /** The repo file and line of the declaration (the implementation, for an overloaded function); null when it is in a package. */
   file: string | null;
   line: number | null;
+  /** The evidence ref of its declaration, `<file>#<name as declared>@<hash>`; null when it is in a package. */
+  ref: string | null;
   /** The first paragraph of its doc comment, on one line. */
   summary: string | null;
   tags: DocTagFact[];
@@ -254,6 +257,7 @@ export function readBoundary(project: Project, repo: string, listed: Set<string>
         kind: kindOf(decl),
         file,
         line: file === null ? null : decl.getStartLineNumber(),
+        ref: file === null ? null : declarationRef(file, decl.compilerNode),
       };
       if (file === null) {
         // Declared in a package: its types are the package's own, not read here.
