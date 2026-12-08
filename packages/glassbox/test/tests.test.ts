@@ -8,7 +8,7 @@ import { headCommit } from "../src/git.ts";
 import { main } from "../src/main.ts";
 import { crawlToFile } from "../src/crawl.ts";
 import type { DeclarationFact } from "../src/calls.ts";
-import type { Facts } from "../src/crawl.ts";
+import type { CrawlTiming, Facts } from "../src/crawl.ts";
 import { coversFromRecords, declarationPlacer, findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 
@@ -133,7 +133,7 @@ describe("covers in a repo built from arrow callbacks", () => {
     rmSync(path.join(arrows, ".glassbox"), { recursive: true, force: true });
     facts = crawlToFile(arrows).facts;
     run = testsToFile(arrows, facts.declarations);
-  });
+  }, 60_000);
   afterAll(() => {
     rmSync(path.join(arrows, ".glassbox"), { recursive: true, force: true });
   });
@@ -183,7 +183,8 @@ describe("glassbox crawl runs the repo's Vitest", () => {
     rmSync(path.join(fixture, ".glassbox"), { recursive: true, force: true });
     code = main(["crawl", fixture], (l) => lines.push(l));
     first = readFileSync(resultsFile, "utf8");
-  });
+    // Past Vitest's 10 s default when ufo's suite runs beside it.
+  }, 60_000);
   afterAll(() => {
     rmSync(tmp, { recursive: true, force: true });
     rmSync(path.join(fixture, ".glassbox"), { recursive: true, force: true });
@@ -250,6 +251,17 @@ describe("glassbox crawl runs the repo's Vitest", () => {
     expect(lines[2]).toBe(
       `glassbox: wrote ${resultsFile}: 10 tests, 7 passed, 1 failed, 2 skipped (vitest ${vitestVersion}); 6 of 8 declarations run by a test`,
     );
+    expect(lines[3]).toMatch(/^glassbox: the test run took [\d.]+ ms; in crawl-timing\.json as tests$/);
+  });
+
+  it("adds the test run's time to crawl-timing.json, keeping the crawl's", () => {
+    const timing: CrawlTiming = JSON.parse(readFileSync(path.join(fixture, ".glassbox", "crawl-timing.json"), "utf8"));
+    expect(Object.keys(timing)).toEqual(["format", "commit", "tools", "factsSha256", "steps", "tests"]);
+    expect(timing.steps.total).toBeGreaterThan(0);
+    expect(Object.keys(timing.tests!)).toEqual(["vitest", "run", "total"]);
+    expect(timing.tests!.vitest).toBe(vitestVersion);
+    expect(timing.tests!.run).toBeGreaterThan(0);
+    expect(timing.tests!.total).toBeGreaterThanOrEqual(timing.tests!.run);
   });
 
   it("writes sorted keys, no times, and the same bytes on a second run", () => {
@@ -257,7 +269,7 @@ describe("glassbox crawl runs the repo's Vitest", () => {
     expect(first).not.toMatch(/duration|time/i);
     expect(main(["crawl", fixture], () => {})).toBe(0);
     expect(readFileSync(resultsFile, "utf8")).toBe(first);
-  });
+  }, 60_000);
 
   it("skips the run with --no-tests", () => {
     rmSync(resultsFile);
@@ -266,6 +278,8 @@ describe("glassbox crawl runs the repo's Vitest", () => {
     expect(existsSync(resultsFile)).toBe(false);
     expect(existsSync(path.join(fixture, ".glassbox", "facts.json"))).toBe(true);
     expect(out[2]).toBe("glassbox: tests not run (--no-tests)");
+    const timing: CrawlTiming = JSON.parse(readFileSync(path.join(fixture, ".glassbox", "crawl-timing.json"), "utf8"));
+    expect(timing.tests).toBeNull();
   });
 
   it("writes no file for a repo without Vitest, and says why", () => {

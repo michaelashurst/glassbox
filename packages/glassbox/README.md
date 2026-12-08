@@ -76,8 +76,9 @@ Each crawl also writes what it took, beside facts.json and apart from it, so fac
 | `tools` | The versions of `glassbox`, `typescript`, `tsMorph` and `node`, and the `platform`. |
 | `factsSha256` | The SHA-256 of facts.json's text: two runs on the same commit give the same hash. |
 | `steps` | Milliseconds per step: `loadAndTypeCheck` (reading the tsconfig and files and type-checking them), `modules`, `callGraph`, `boundary`, `clusters`, and the `total`. |
+| `tests` | The test run below, once it has given results: the `vitest` version, `run` (milliseconds of Vitest's process, with glassbox's per-test hook in it) and `total` (the whole step: the run, copying the hook in, reading the reports and placing each test's covers). `null` with `--no-tests` or when the run gave no results. Not in `steps.total`. |
 
-On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking. The test run below is not in these times.
+On unjs/ufo at `f06c800` a crawl takes about 0.95 s on a Windows laptop (Node 22.23), nearly all of it loading and type-checking. What the test run adds over a plain `vitest run` is measured in [docs/research/test-run-time/](../../docs/research/test-run-time/); `pnpm run trial:test-time` measures it again.
 
 ## .glassbox/test-results.json
 
@@ -106,7 +107,7 @@ For the run, the snapshot hook is copied into `<repo>/.glassbox/per-test/` (so i
 
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs ufo's own Vitest, so it also needs ufo's dependencies installed:
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo

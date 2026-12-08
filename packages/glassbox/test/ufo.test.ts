@@ -8,9 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { crawlToFile } from "../src/crawl.ts";
-import type { Facts } from "../src/crawl.ts";
+import type { CrawlTiming, Facts } from "../src/crawl.ts";
 import type { ImportedName } from "../src/modules.ts";
-import { testsFromReport, testsToFile } from "../src/tests.ts";
+import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -210,15 +210,28 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
     });
   });
 
-  // Runs ufo's own Vitest, so it also needs `pnpm install` in .trial/ufo.
-  describe.skipIf(!existsSync(path.join(ufo, "node_modules", "vitest", "package.json")))("test results", () => {
+  // Runs the Vitest the crawl finds from ufo: its own after `pnpm install` in .trial/ufo, else this workspace's.
+  describe.skipIf("reason" in findVitest(ufo))("test results", () => {
     let results: TestResults;
     let unplaced: string[];
+    let resultsText: string;
     beforeAll(() => {
       const run = testsToFile(ufo, facts.declarations);
       if (!run.results) throw new Error(run.reason);
       results = run.results;
       unplaced = run.unplaced;
+      resultsText = readFileSync(run.file!, "utf8");
+    }, 300_000);
+
+    it("writes a byte-identical test-results.json on a second crawl, and the test run's time to crawl-timing.json", () => {
+      const again = crawlToFile(ufo);
+      expect(readFileSync(again.file, "utf8")).toBe(firstText);
+      const run = testsToFile(ufo, again.facts.declarations);
+      if (!run.results) throw new Error(run.reason);
+      expect(readFileSync(run.file!, "utf8")).toBe(resultsText);
+      const timing: CrawlTiming = JSON.parse(readFileSync(again.timingFile, "utf8"));
+      expect(timing.tests).toEqual({ vitest: run.results.runner.version, ...run.times });
+      expect(timing.tests!.run).toBeGreaterThan(0);
     }, 300_000);
 
     it("lists ufo's 489 tests with the statuses in the trial's Vitest JSON report", () => {
@@ -232,10 +245,12 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
     });
 
     it("gives the 2 repeated full names #2 ids", () => {
-      const repeated = results.tests.filter((t) => /#\d+$/.test(t.id)).map((t) => t.id);
-      expect(repeated).toHaveLength(2);
-      expect(repeated.every((id) => id.endsWith("#2"))).toBe(true);
-      expect(repeated).toContain("test/query.test.ts::withQuery › /?test with {}#2");
+      // Compared with `file::name`, not matched on `#n`: a resolveURL case's own name ends in `#123`.
+      const repeated = results.tests.filter((t) => t.id !== `${t.file}::${t.name}`).map((t) => t.id);
+      expect(repeated).toEqual([
+        "test/query.test.ts::withQuery › /?test with {}#2",
+        "test/utilities.test.ts::stringifyParsedURL › [object Object]#2",
+      ]);
     });
 
     it("covers 69 of the 71 declarations, all but punycode's s and createURL, as in the trial", () => {
