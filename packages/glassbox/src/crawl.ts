@@ -1,0 +1,74 @@
+// `glassbox crawl <repo>`: reads a TypeScript repo and writes its facts to .glassbox/facts.json.
+// Facts only, no names or descriptions, and the same commit always gives the same file.
+import { existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { Project, ts } from "ts-morph";
+import { headCommit } from "./git.ts";
+import { readModules } from "./modules.ts";
+import type { DiagnosticFact, ModuleFact } from "./modules.ts";
+import { version } from "./version.ts";
+
+/** The shape of facts.json. Bump `format` when it changes in a way readers must know about. */
+export interface Facts {
+  format: 1;
+  /** The commit checked out in the repo, or null outside git. */
+  commit: string | null;
+  crawler: { name: "glassbox"; version: string; typescript: string };
+  /** Every non-test source file, sorted by path. */
+  modules: ModuleFact[];
+  /** Type errors in those files. The crawl carries on past them. */
+  diagnostics: DiagnosticFact[];
+}
+
+function loadProject(repo: string): Project {
+  const tsconfig = path.join(repo, "tsconfig.json");
+  if (existsSync(tsconfig)) return new Project({ tsConfigFilePath: tsconfig });
+  // No tsconfig: take every TypeScript file, as a bundler-style ES module project would.
+  const project = new Project({
+    compilerOptions: {
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      allowImportingTsExtensions: true,
+      noEmit: true,
+      strict: true,
+    },
+  });
+  const root = repo.split(path.sep).join("/");
+  project.addSourceFilesAtPaths([
+    `${root}/**/*.{ts,tsx,mts,cts}`,
+    `!${root}/**/node_modules/**`,
+    `!${root}/**/dist/**`,
+    `!${root}/.glassbox/**`,
+  ]);
+  return project;
+}
+
+/** Reads the repo at `repoDir` and returns its facts. */
+export function crawl(repoDir: string): Facts {
+  const repo = realpathSync(path.resolve(repoDir));
+  const program = loadProject(repo).getProgram().compilerObject;
+  const { modules, diagnostics } = readModules(program, repo);
+  return {
+    format: 1,
+    commit: headCommit(repo),
+    crawler: { name: "glassbox", version, typescript: ts.version },
+    modules,
+    diagnostics,
+  };
+}
+
+/** facts.json's text: two-space JSON with a final newline, the same on every OS. */
+export function factsText(facts: Facts): string {
+  return JSON.stringify(facts, null, 2) + "\n";
+}
+
+/** Crawls the repo and writes `<repo>/.glassbox/facts.json`. Returns the facts and the file written. */
+export function crawlToFile(repoDir: string): { facts: Facts; file: string } {
+  const facts = crawl(repoDir);
+  const dir = path.join(path.resolve(repoDir), ".glassbox");
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, "facts.json");
+  writeFileSync(file, factsText(facts));
+  return { facts, file };
+}
