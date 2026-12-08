@@ -15,9 +15,13 @@ You never have to open the code to understand the system, but every claim on the
 
 ## Status
 
-An idea being explored. How it's built is still open: a crawler that reads the code and its tests, a Claude skill, or both.
+An idea being explored. The recommendation is **both**: a crawler for the facts (structure, calls, types, which code each test runs), Claude for the meaning (components and behaviours in plain words), and a generator that only writes claims it can cite. Its figures are measured on one small public TypeScript repository ([unjs/ufo](https://github.com/unjs/ufo)) and projected from there for bigger ones.
 
-- [How glassbox builds its map](docs/recommendation/map-approach.md): a recommendation in progress. It starts with what the map must show, who reads it, and the checks the approach is judged against. Section 2 reports a crawler trial on a small public TypeScript repository: what static analysis and per-test coverage extract reliably, and what they miss. Its raw output is in [docs/research/map-approach/crawler-trial](docs/research/map-approach/crawler-trial/). Section 3 sets out the Claude trial: Claude names components and writes behaviours from the crawler output and the tests. It has a harness to run it and a check to mark its answer. It hasn't been run yet. Its output will go in [docs/research/map-approach/claude-trial](docs/research/map-approach/claude-trial/).
+Design notes:
+
+- [How glassbox builds its map](docs/recommendation/map-approach.md): what the map must show, who reads it, and the checks the approach is judged against. Section 2 reports the crawler trial on ufo: what static analysis and per-test coverage extract reliably, and what they miss. Section 3 reports the Claude trial: Claude named components and wrote behaviours from the crawler's output and the tests, and the answer was checked by machine and by hand. The raw output of both is in [docs/research/map-approach](docs/research/map-approach/).
+- [The map as a file](docs/recommendation/map-file.md): its format and evidence links, with a worked example from the trials, regeneration on pull requests, map-level diffs and an MCP server for agents.
+- [Recommendation](docs/recommendation/decision.md): crawler, Claude skill or both, cost and speed per run, main risks, and the first goals to build.
 
 ## Licence
 
