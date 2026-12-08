@@ -1,0 +1,246 @@
+{
+  "repo": "unjs/ufo",
+  "commit": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+  "made": "pnpm run glassbox crawl .trial/ufo, the `clusters` of .trial/ufo/.glassbox/facts.json",
+  "clusters": [
+    {
+      "id": "cluster:src/encoding.ts#decode",
+      "members": [
+        "src/encoding.ts#decode@a503c3",
+        "src/encoding.ts#decodeQueryKey@42288e",
+        "src/encoding.ts#decodeQueryValue@ef0fc6",
+        "src/parse.ts#parseAuth@268f33",
+        "src/parse.ts#parseHost@7f9b07",
+        "src/query.ts#parseQuery@0331a7",
+        "src/utils.ts#isEqual@f2ebb0",
+        "src/utils.ts#isSamePath@0b3199"
+      ],
+      "files": ["src/encoding.ts", "src/parse.ts", "src/query.ts", "src/utils.ts"],
+      "calls": [
+        { "from": "src/encoding.ts#decodeQueryKey", "to": "src/encoding.ts#decode", "count": 1 },
+        { "from": "src/encoding.ts#decodeQueryValue", "to": "src/encoding.ts#decode", "count": 1 },
+        { "from": "src/parse.ts#parseAuth", "to": "src/encoding.ts#decode", "count": 2 },
+        { "from": "src/parse.ts#parseHost", "to": "src/encoding.ts#decode", "count": 1 },
+        { "from": "src/query.ts#parseQuery", "to": "src/encoding.ts#decodeQueryKey", "count": 1 },
+        { "from": "src/query.ts#parseQuery", "to": "src/encoding.ts#decodeQueryValue", "count": 1 },
+        { "from": "src/utils.ts#isEqual", "to": "src/encoding.ts#decode", "count": 2 },
+        { "from": "src/utils.ts#isSamePath", "to": "src/encoding.ts#decode", "count": 2 }
+      ],
+      "imports": [
+        { "name": "src/encoding.ts#decode", "by": ["src/parse.ts#parseAuth", "src/parse.ts#parseHost", "src/utils.ts#isEqual", "src/utils.ts#isSamePath"] }
+      ]
+    },
+    {
+      "id": "cluster:src/encoding.ts#encodeQueryKey",
+      "members": [
+        "src/encoding.ts#encodeQueryKey@c35cab",
+        "src/encoding.ts#encodeQueryValue@1110bd",
+        "src/query.ts#encodeQueryItem@eb7a9b"
+      ],
+      "files": ["src/encoding.ts", "src/query.ts"],
+      "calls": [
+        { "from": "src/encoding.ts#encodeQueryKey", "to": "src/encoding.ts#encodeQueryValue", "count": 1 },
+        { "from": "src/query.ts#encodeQueryItem", "to": "src/encoding.ts#encodeQueryKey", "count": 3 },
+        { "from": "src/query.ts#encodeQueryItem", "to": "src/encoding.ts#encodeQueryValue", "count": 2 }
+      ],
+      "imports": []
+    },
+    {
+      "id": "cluster:src/parse.ts#parseURL",
+      "members": [
+        "src/parse.ts#parseFilename@9b2606",
+        "src/parse.ts#parsePath@e2110f",
+        "src/parse.ts#parseURL@524bab",
+        "src/parse.ts#stringifyParsedURL@314e49",
+        "src/query.ts#stringifyQuery@3d1a9c",
+        "src/utils.ts#filterQuery@b6d1ee",
+        "src/utils.ts#getQuery@9d790f",
+        "src/utils.ts#resolveURL@75aa73",
+        "src/utils.ts#withFragment@eb46be",
+        "src/utils.ts#withQuery@82a7de",
+        "src/utils.ts#withoutFragment@184451",
+        "src/utils.ts#withoutHost@727fc0"
+      ],
+      "files": ["src/parse.ts", "src/query.ts", "src/utils.ts"],
+      "calls": [
+        { "from": "src/parse.ts#parseFilename", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/parse.ts#parseURL", "to": "src/parse.ts#parsePath", "count": 2 },
+        { "from": "src/parse.ts#parseURL", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#filterQuery", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#filterQuery", "to": "src/parse.ts#stringifyParsedURL", "count": 1 },
+        { "from": "src/utils.ts#filterQuery", "to": "src/query.ts#stringifyQuery", "count": 1 },
+        { "from": "src/utils.ts#getQuery", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#resolveURL", "to": "src/parse.ts#parseURL", "count": 2 },
+        { "from": "src/utils.ts#resolveURL", "to": "src/parse.ts#stringifyParsedURL", "count": 1 },
+        { "from": "src/utils.ts#resolveURL", "to": "src/query.ts#stringifyQuery", "count": 1 },
+        { "from": "src/utils.ts#withFragment", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#withFragment", "to": "src/parse.ts#stringifyParsedURL", "count": 1 },
+        { "from": "src/utils.ts#withQuery", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#withQuery", "to": "src/parse.ts#stringifyParsedURL", "count": 1 },
+        { "from": "src/utils.ts#withQuery", "to": "src/query.ts#stringifyQuery", "count": 1 },
+        { "from": "src/utils.ts#withoutFragment", "to": "src/parse.ts#parseURL", "count": 1 },
+        { "from": "src/utils.ts#withoutFragment", "to": "src/parse.ts#stringifyParsedURL", "count": 1 },
+        { "from": "src/utils.ts#withoutHost", "to": "src/parse.ts#parseURL", "count": 1 }
+      ],
+      "imports": [
+        { "name": "src/parse.ts#parseURL", "by": ["src/utils.ts#filterQuery", "src/utils.ts#getQuery", "src/utils.ts#resolveURL", "src/utils.ts#withFragment", "src/utils.ts#withQuery", "src/utils.ts#withoutFragment", "src/utils.ts#withoutHost"] },
+        { "name": "src/parse.ts#stringifyParsedURL", "by": ["src/utils.ts#filterQuery", "src/utils.ts#resolveURL", "src/utils.ts#withFragment", "src/utils.ts#withQuery", "src/utils.ts#withoutFragment"] },
+        { "name": "src/query.ts#parseQuery", "by": ["src/utils.ts#filterQuery", "src/utils.ts#getQuery", "src/utils.ts#resolveURL", "src/utils.ts#withQuery"] },
+        { "name": "src/query.ts#stringifyQuery", "by": ["src/utils.ts#filterQuery", "src/utils.ts#resolveURL", "src/utils.ts#withQuery"] }
+      ]
+    },
+    {
+      "id": "cluster:src/punycode.ts#toASCII",
+      "members": [
+        "src/punycode.ts#c@08c523",
+        "src/punycode.ts#s@ad241f",
+        "src/punycode.ts#toASCII@107b2d",
+        "src/punycode.ts#u@1c0186"
+      ],
+      "files": ["src/punycode.ts"],
+      "calls": [
+        { "from": "src/punycode.ts#toASCII", "to": "src/punycode.ts#c", "count": 2 },
+        { "from": "src/punycode.ts#toASCII", "to": "src/punycode.ts#s", "count": 2 },
+        { "from": "src/punycode.ts#toASCII", "to": "src/punycode.ts#u", "count": 1 }
+      ],
+      "imports": []
+    },
+    {
+      "id": "cluster:src/url.ts#$URL.href",
+      "members": [
+        "src/encoding.ts#decodePath@618d05",
+        "src/encoding.ts#encode@a37013",
+        "src/encoding.ts#encodeHash@579538",
+        "src/encoding.ts#encodeHost@8cd1f2",
+        "src/encoding.ts#encodeParam@d26934",
+        "src/encoding.ts#encodePath@acb585",
+        "src/url.ts#$URL.append@5046f0",
+        "src/url.ts#$URL.constructor@1862e8",
+        "src/url.ts#$URL.encodedAuth@f4d62a",
+        "src/url.ts#$URL.fullpath@93d9b5",
+        "src/url.ts#$URL.hasProtocol@c40d1a",
+        "src/url.ts#$URL.hostname@cad28c",
+        "src/url.ts#$URL.href@416631",
+        "src/url.ts#$URL.isAbsolute@1dfc32",
+        "src/url.ts#$URL.origin@e939b1",
+        "src/url.ts#$URL.password@a7b3a0",
+        "src/url.ts#$URL.port@bbda40",
+        "src/url.ts#$URL.search@f51190",
+        "src/url.ts#$URL.searchParams@19ac89",
+        "src/url.ts#$URL.toJSON@5a22b0",
+        "src/url.ts#$URL.toString@88be58",
+        "src/url.ts#$URL.username@e10a61",
+        "src/url.ts#createURL@cda682",
+        "src/utils.ts#normalizeURL@edbd3b"
+      ],
+      "files": ["src/encoding.ts", "src/url.ts", "src/utils.ts"],
+      "calls": [
+        { "from": "src/encoding.ts#encodeHash", "to": "src/encoding.ts#encode", "count": 1 },
+        { "from": "src/encoding.ts#encodeParam", "to": "src/encoding.ts#encodePath", "count": 1 },
+        { "from": "src/encoding.ts#encodePath", "to": "src/encoding.ts#encode", "count": 1 },
+        { "from": "src/url.ts#$URL.append", "to": "src/url.ts#$URL.hasProtocol", "count": 1 },
+        { "from": "src/url.ts#$URL.constructor", "to": "src/encoding.ts#decodePath", "count": 1 },
+        { "from": "src/url.ts#$URL.fullpath", "to": "src/encoding.ts#encodeHash", "count": 1 },
+        { "from": "src/url.ts#$URL.fullpath", "to": "src/encoding.ts#encodePath", "count": 1 },
+        { "from": "src/url.ts#$URL.fullpath", "to": "src/url.ts#$URL.search", "count": 1 },
+        { "from": "src/url.ts#$URL.href", "to": "src/encoding.ts#encodeHost", "count": 1 },
+        { "from": "src/url.ts#$URL.href", "to": "src/url.ts#$URL.encodedAuth", "count": 1 },
+        { "from": "src/url.ts#$URL.href", "to": "src/url.ts#$URL.fullpath", "count": 2 },
+        { "from": "src/url.ts#$URL.href", "to": "src/url.ts#$URL.hasProtocol", "count": 1 },
+        { "from": "src/url.ts#$URL.href", "to": "src/url.ts#$URL.isAbsolute", "count": 1 },
+        { "from": "src/url.ts#$URL.isAbsolute", "to": "src/url.ts#$URL.hasProtocol", "count": 1 },
+        { "from": "src/url.ts#$URL.origin", "to": "src/encoding.ts#encodeHost", "count": 1 },
+        { "from": "src/url.ts#$URL.toJSON", "to": "src/url.ts#$URL.href", "count": 1 },
+        { "from": "src/url.ts#$URL.toString", "to": "src/url.ts#$URL.href", "count": 1 },
+        { "from": "src/url.ts#createURL", "to": "src/url.ts#$URL.constructor", "count": 1 },
+        { "from": "src/utils.ts#normalizeURL", "to": "src/encoding.ts#decodePath", "count": 1 },
+        { "from": "src/utils.ts#normalizeURL", "to": "src/encoding.ts#encodeHash", "count": 1 },
+        { "from": "src/utils.ts#normalizeURL", "to": "src/encoding.ts#encodeHost", "count": 1 },
+        { "from": "src/utils.ts#normalizeURL", "to": "src/encoding.ts#encodePath", "count": 1 }
+      ],
+      "imports": [
+        { "name": "src/encoding.ts#decode", "by": ["src/url.ts#$URL.constructor", "src/utils.ts#normalizeURL"] },
+        { "name": "src/encoding.ts#decodePath", "by": ["src/url.ts#$URL.constructor", "src/utils.ts#normalizeURL"] },
+        { "name": "src/encoding.ts#encodeHash", "by": ["src/url.ts#$URL.fullpath", "src/utils.ts#normalizeURL"] },
+        { "name": "src/encoding.ts#encodeHost", "by": ["src/url.ts#$URL.href", "src/url.ts#$URL.origin", "src/utils.ts#normalizeURL"] },
+        { "name": "src/encoding.ts#encodePath", "by": ["src/url.ts#$URL.fullpath", "src/utils.ts#normalizeURL"] },
+        { "name": "src/parse.ts#parseAuth", "by": ["src/url.ts#$URL.encodedAuth", "src/url.ts#$URL.password", "src/url.ts#$URL.username"] },
+        { "name": "src/parse.ts#parseHost", "by": ["src/url.ts#$URL.hostname", "src/url.ts#$URL.port"] },
+        { "name": "src/parse.ts#parseURL", "by": ["src/url.ts#$URL.constructor", "src/utils.ts#normalizeURL"] },
+        { "name": "src/query.ts#parseQuery", "by": ["src/url.ts#$URL.constructor", "src/utils.ts#normalizeURL"] },
+        { "name": "src/query.ts#stringifyQuery", "by": ["src/url.ts#$URL.search", "src/utils.ts#normalizeURL"] }
+      ]
+    },
+    {
+      "id": "cluster:src/utils.ts#*",
+      "members": [
+        "src/utils.ts#cleanDoubleSlashes@6378d4",
+        "src/utils.ts#isRelative@20110d",
+        "src/utils.ts#isScriptProtocol@a4caae"
+      ],
+      "files": ["src/utils.ts"],
+      "calls": [],
+      "imports": []
+    },
+    {
+      "id": "cluster:src/utils.ts#hasLeadingSlash",
+      "members": [
+        "src/utils.ts#hasLeadingSlash@a6bcc6",
+        "src/utils.ts#withLeadingSlash@1cdacd",
+        "src/utils.ts#withoutLeadingSlash@c9757b"
+      ],
+      "files": ["src/utils.ts"],
+      "calls": [
+        { "from": "src/utils.ts#withLeadingSlash", "to": "src/utils.ts#hasLeadingSlash", "count": 1 },
+        { "from": "src/utils.ts#withoutLeadingSlash", "to": "src/utils.ts#hasLeadingSlash", "count": 1 }
+      ],
+      "imports": []
+    },
+    {
+      "id": "cluster:src/utils.ts#withBase",
+      "members": [
+        "src/utils.ts#hasProtocol@af8de3",
+        "src/utils.ts#hasTrailingSlash@b307c3",
+        "src/utils.ts#isEmptyURL@66b1fa",
+        "src/utils.ts#isNonEmptyURL@77efdf",
+        "src/utils.ts#joinRelativeURL@b9a326",
+        "src/utils.ts#joinURL@9512a8",
+        "src/utils.ts#withBase@6ab756",
+        "src/utils.ts#withTrailingSlash@d35542",
+        "src/utils.ts#withoutBase@c10786",
+        "src/utils.ts#withoutTrailingSlash@4ce392"
+      ],
+      "files": ["src/utils.ts"],
+      "calls": [
+        { "from": "src/utils.ts#joinRelativeURL", "to": "src/utils.ts#hasProtocol", "count": 1 },
+        { "from": "src/utils.ts#joinURL", "to": "src/utils.ts#isNonEmptyURL", "count": 1 },
+        { "from": "src/utils.ts#joinURL", "to": "src/utils.ts#withTrailingSlash", "count": 1 },
+        { "from": "src/utils.ts#withBase", "to": "src/utils.ts#hasProtocol", "count": 1 },
+        { "from": "src/utils.ts#withBase", "to": "src/utils.ts#isEmptyURL", "count": 1 },
+        { "from": "src/utils.ts#withBase", "to": "src/utils.ts#joinURL", "count": 1 },
+        { "from": "src/utils.ts#withBase", "to": "src/utils.ts#withoutTrailingSlash", "count": 1 },
+        { "from": "src/utils.ts#withTrailingSlash", "to": "src/utils.ts#hasTrailingSlash", "count": 1 },
+        { "from": "src/utils.ts#withoutBase", "to": "src/utils.ts#isEmptyURL", "count": 1 },
+        { "from": "src/utils.ts#withoutBase", "to": "src/utils.ts#withoutTrailingSlash", "count": 1 },
+        { "from": "src/utils.ts#withoutTrailingSlash", "to": "src/utils.ts#hasTrailingSlash", "count": 2 }
+      ],
+      "imports": []
+    },
+    {
+      "id": "cluster:src/utils.ts#withProtocol",
+      "members": [
+        "src/utils.ts#withHttp@af99e8",
+        "src/utils.ts#withHttps@e0ba4c",
+        "src/utils.ts#withProtocol@8c3e32",
+        "src/utils.ts#withoutProtocol@d05ea3"
+      ],
+      "files": ["src/utils.ts"],
+      "calls": [
+        { "from": "src/utils.ts#withHttp", "to": "src/utils.ts#withProtocol", "count": 1 },
+        { "from": "src/utils.ts#withHttps", "to": "src/utils.ts#withProtocol", "count": 1 },
+        { "from": "src/utils.ts#withoutProtocol", "to": "src/utils.ts#withProtocol", "count": 1 }
+      ],
+      "imports": []
+    }
+  ]
+}
