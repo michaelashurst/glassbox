@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glassbox</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+  body { margin: 0 auto; max-width: 60rem; padding: 1.5rem; }
+  header p, .muted { color: GrayText; }
+  code { font-family: ui-monospace, monospace; }
+  .card { border: 1px solid GrayText; border-radius: .5rem; padding: .75rem 1rem; margin: .75rem 0; }
+  .card h2 { margin: 0; font-size: 1.1rem; }
+  #missing h1 { font-size: 1.4rem; }
+  #missing pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Loading the map…</p></main>
+<template id="missing">
+  <section id="missing" role="alert">
+    <h1>No map to show</h1>
+    <pre class="muted"></pre>
+    <p>Make the map with <code>glassbox crawl &lt;repo&gt;</code> and <code>glassbox map &lt;repo&gt; --claims &lt;file&gt;</code>, then refresh this page.</p>
+  </section>
+</template>
+<script type="module">
+// A first page for `glassbox view`: the map's header and its components. The full map comes later.
+const app = document.getElementById("app");
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+
+function showMissing(message) {
+  const screen = document.getElementById("missing").content.cloneNode(true);
+  screen.querySelector("pre").textContent = message;
+  app.replaceChildren(screen);
+}
+
+async function load() {
+  let res;
+  try {
+    res = await fetch("map.json", { cache: "no-store" });
+  } catch {
+    return showMissing("The glassbox view server isn't answering: start it again with `glassbox view`.");
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) return showMissing(body.error ?? `The map can't be loaded (${res.status}).`);
+  const map = body;
+  const behaviours = map.components.flatMap((c) => c.behaviours);
+  const verified = behaviours.filter((b) => b.status === "verified").length;
+  const header = el("header");
+  header.append(el("h1", map.repo), el("p", `commit ${map.commit.slice(0, 7)} · ${verified} of ${behaviours.length} behaviours verified · ${map.gaps.length} gaps`));
+  const list = el("section");
+  for (const c of map.components) {
+    const card = el("article", undefined, "card");
+    card.append(el("h2", c.name), el("p", c.summary), el("p", `${c.behaviours.length} behaviours`, "muted"));
+    list.append(card);
+  }
+  app.replaceChildren(header, list);
+}
+load();
+</script>
+</body>
+</html>

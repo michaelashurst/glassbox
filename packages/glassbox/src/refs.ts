@@ -25,7 +25,7 @@ function nameText(node: ts.Node): string | undefined {
  * constructor is all its overloads and its implementation; merged interfaces or namespaces in one
  * file are all of them. Anything else is the node alone (a getter and its setter are two symbols).
  */
-function symbolNodes(node: ts.Node): ts.Node[] {
+export function symbolNodes(node: ts.Node): ts.Node[] {
   const merges =
     ts.isFunctionDeclaration(node) ||
     ts.isMethodDeclaration(node) ||

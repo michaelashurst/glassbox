@@ -188,6 +188,24 @@ Claude's meaning comes in as a claims file, `--claims`: JSON in the shape of the
 
 `test/claims.test.ts` reads the trial's output.json, and resolves [`test/fixtures/claims/geometry.claims.json`](test/fixtures/claims/geometry.claims.json) against a crawl of `test/fixtures/refs`.
 
+## glassbox view [repo] [--port n] [--no-open]
+
+After `glassbox map`, from the top of this repository:
+
+```
+pnpm run glassbox view path/to/repo
+```
+
+It reads `<repo>/.glassbox/map.yaml` (the current folder's when `repo` is left out) and checks it against [`map.schema.json`](map.schema.json). If the map is missing or doesn't fit, it says which and exits 2. Otherwise it serves the viewer on `http://127.0.0.1:4400/` (any free port when 4400 is taken; `--port n` picks one, and fails with exit 1 if it is taken), prints the URL and opens it in the default browser; `--no-open` only prints it. Ctrl+C stops it. It uses `node:http` alone, answers only on 127.0.0.1, and refuses a request whose `Host` isn't `127.0.0.1`, `localhost` or `[::1]` (403), so another site can't read the repo's code through it.
+
+| Request | Answer |
+|---|---|
+| `GET /` | The viewer page, [`viewer/index.html`](viewer/index.html), and the files beside it. |
+| `GET /map.json` | map.yaml as JSON, read and checked again on every request, so re-running `glassbox map` shows on refresh. Each behaviour's `fromCoverage` lists the evidence written `# from coverage`. If the map has gone since the server started: 404 `{ "problem": "missing", "error": "There is no map: …" }`; if it isn't YAML or doesn't fit the schema: 500 `{ "problem": "unreadable", "error": "The map can't be read: …" }`. The page then shows its "No map to show" screen. |
+| `GET /code?ref=<ref>` | The code an evidence ref in the map cites (any `code`, `evidence` or `covers` ref, or a gap's ref), read from the working copy: `{ ref, path, startLine, endLine, text, hash, stale }`. The symbol is found by name, not by line: a function, const, class, interface, type or enum, `Class.member`, `Class.constructor`, `Class.name(set)`, or `*` for the whole file. `text` is its whole lines (every overload, for an overloaded one) with `\n` line ends; `hash` is its hash now, worked out as the crawler does; `stale` is `true` when that differs from the ref's. 404 for a ref the map doesn't cite; 410 when the file or the symbol is no longer in the working copy; 400 with no `ref`; and the `/map.json` errors when the map can't be loaded. |
+
+The server is [`src/view/server.ts`](src/view/server.ts), the code lookup [`src/view/code.ts`](src/view/code.ts) and the command [`src/view/command.ts`](src/view/command.ts). `test/view.test.ts` runs it on a copy of `test/fixtures/refs` with [`geometry.map.yaml`](test/fixtures/map/geometry.map.yaml) as its map.
+
 ## Tests
 
 `pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` also runs `glassbox map` on ufo with the Claude trial's [`output.json`](../../docs/research/map-approach/claude-trial/output.json) as the claims, after its test run: the map validates against map.schema.json, a second run gives byte-identical map.yaml and map-log.json, every source file is placed once, and every component, behaviour, code citation and test link of output.json that the map doesn't hold has a `dropped` entry in the log. It checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):
