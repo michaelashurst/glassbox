@@ -6,7 +6,9 @@ Claude is called through the signed-in Claude Code CLI (`claude -p --output-form
 
 **Run on 8 Dec 2026** with `claude-opus-5-5`: 95,480 input tokens, 15,000 output tokens, $1.06, 114 s. The files below are from that run. The results and hand check are in section 3 of the recommendation. (`response.json` leaves out one field, `credential_expires_at`, the sign-in's expiry date.)
 
-Running it writes these files here:
+> **The tool has moved on since.** `tools/claude-trial` now also asks for each component's inputs and outputs and the connections between components, and writes to [`../claude-claims/`](../claude-claims/), so the files here stay the record of this first run. The prompt sent is saved in full in `prompt.md` below; the steps below are how it was run, and `pnpm run trial:claude --out docs/research/map-approach/claude-trial` would write here again, with the new prompt.
+
+Running it wrote these files here:
 
 | File | What it holds |
 |---|---|

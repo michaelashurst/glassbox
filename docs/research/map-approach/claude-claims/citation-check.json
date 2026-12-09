@@ -1,0 +1,27 @@
+{
+  "components": 5,
+  "behaviours": 57,
+  "inputs": 15,
+  "outputs": 15,
+  "connections": 10,
+  "componentsWithoutInputs": [],
+  "componentsWithoutOutputs": [],
+  "citationsThatDontResolve": [
+    {
+      "component": "URL encoding",
+      "kind": "symbol",
+      "cite": "src/punycode.ts#e"
+    },
+    {
+      "component": "URL encoding",
+      "kind": "symbol",
+      "cite": "src/punycode.ts#r"
+    }
+  ],
+  "statusMismatch": [],
+  "filesInTwoComponents": [],
+  "filesLeftOutSilently": [],
+  "testsLeftOutSilently": 0,
+  "testsTotal": 489,
+  "gaps": 6
+}
