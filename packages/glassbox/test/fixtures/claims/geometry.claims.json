@@ -1,0 +1,94 @@
+{
+  "generator": { "model": "claude-opus-5-5", "prompt": "5f137275d5287f28" },
+  "components": [
+    {
+      "name": "Geometry",
+      "purpose": "Works out sums and areas.",
+      "files": ["src/geometry.ts"],
+      "symbols": [
+        "src/geometry.ts#add",
+        "src/geometry.ts#add",
+        "src/geometry.ts#area@000000",
+        "src/geometry.ts#Shape",
+        "src/geometry.ts#Box.size",
+        "src/geometry.ts#nothing"
+      ],
+      "inputs": [
+        { "name": "Width and height", "type": "number", "evidence": ["src/geometry.ts#area"] },
+        { "name": "Nothing at all", "type": "never", "evidence": ["src/geometry.ts#missing"] }
+      ],
+      "outputs": [{ "id": "area", "name": "The area", "type": "number", "evidence": ["src/geometry.ts#area"] }],
+      "behaviours": [
+        {
+          "text": "Adds two numbers.",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "test": "add › 1 + 2" }],
+          "code": ["src/geometry.ts#add"]
+        },
+        {
+          "text": "Adds two numbers!",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "group": "add" }],
+          "code": []
+        },
+        {
+          "text": "Adds  two numbers",
+          "status": "unverified",
+          "tests": [],
+          "code": ["src/geometry.ts#add", "src/geometry.ts#*"]
+        },
+        {
+          "id": "geometry/works-out-an-area",
+          "text": "Works out an area from a width and a height.",
+          "status": "unverified",
+          "tests": [],
+          "code": ["src/geometry.ts#area", "src/gone.ts#area"]
+        }
+      ]
+    },
+    {
+      "name": "Geometry",
+      "purpose": "The package entry point.",
+      "files": ["src/index.ts"],
+      "symbols": ["src/index.ts#four"],
+      "behaviours": []
+    },
+    {
+      "name": "Ghost",
+      "purpose": "Cites nothing that exists.",
+      "files": ["src/ghost.ts"],
+      "symbols": ["src/geometry.ts#nope"],
+      "behaviours": [{ "text": "Haunts.", "status": "unverified", "tests": [], "code": ["src/geometry.ts#add"] }]
+    }
+  ],
+  "connections": [
+    {
+      "from": "geometry-2",
+      "to": "Geometry",
+      "carries": "A number to double",
+      "type": "number",
+      "kind": "call",
+      "evidence": ["src/index.ts#*", "src/geometry.ts#double"]
+    },
+    {
+      "from": "Ghost",
+      "to": "Geometry",
+      "carries": "Nothing",
+      "type": "never",
+      "kind": "call",
+      "evidence": ["src/geometry.ts#add"]
+    },
+    {
+      "id": "geometry--geometry-2--elsewhere",
+      "from": "Geometry",
+      "to": "geometry-2",
+      "carries": "Something elsewhere",
+      "type": "string",
+      "kind": "event",
+      "evidence": ["src/nowhere.ts#x"]
+    }
+  ],
+  "unassigned": [],
+  "unlinkedTests": [{ "file": "test/geometry.test.ts", "test": "snapshot" }],
+  "gaps": ["Nothing says whether pick is tested."]
+}
