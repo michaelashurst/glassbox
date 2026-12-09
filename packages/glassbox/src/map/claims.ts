@@ -246,13 +246,15 @@ export interface ClaimsLogEntry {
    * The rule in map-file.md §2: 1, a ref must resolve to a real symbol with a matching hash; 2, a
    * component needs code and a behaviour, input, output or connection evidence; 3, a connection
    * must name kept components and a test ref must name a test that ran. `coverage`: a test link is
-   * kept only if the test's coverage touches the behaviour's evidence (§2, Behaviour status).
+   * kept only if the test's coverage touches the behaviour's evidence (§2, Behaviour status). 5,
+   * every non-test source file is in exactly one component's code or in `unassigned`.
    */
-  rule: 1 | 2 | 3 | "coverage";
-  action: "dropped" | "kept";
-  /** What was dropped or kept: one citation or test link, or the whole component, behaviour, input, output or connection. */
-  what: "ref" | "test" | "component" | "behaviour" | "input" | "output" | "connection";
-  /** The id of the component, behaviour, input, output or connection it sits in or is. */
+  rule: 1 | 2 | 3 | 5 | "coverage";
+  /** `added`: a file the claims left out, put in `unassigned`. */
+  action: "dropped" | "kept" | "added";
+  /** What was dropped, kept or added: one citation, test link or unassigned file, or the whole component, behaviour, input, output or connection. */
+  what: "ref" | "test" | "file" | "component" | "behaviour" | "input" | "output" | "connection";
+  /** The id of the component, behaviour, input, output or connection it sits in or is; `unassigned` for a file. */
   at: string;
   /** The citation or test ref, as the claims wrote it. */
   ref?: string;
