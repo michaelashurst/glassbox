@@ -1,5 +1,5 @@
 // glassbox crawl on unjs/ufo at f06c800, checked against the crawler trial's output
-// (modules.json, call-graph.json, boundary.json).
+// (modules.json, call-graph.json, boundary.json), then glassbox map with the Claude trial's output.json.
 // It needs the gitignored clone in .trial/ufo at the top of this repo, and is skipped without it:
 //   git clone https://github.com/unjs/ufo .trial/ufo && git -C .trial/ufo checkout f06c800
 import { createHash } from "node:crypto";
@@ -9,6 +9,11 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { crawlToFile } from "../src/crawl.ts";
 import type { CrawlTiming, Facts } from "../src/crawl.ts";
+import { main } from "../src/main.ts";
+import type { Claims } from "../src/map/claims.ts";
+import type { MapLog } from "../src/map/command.ts";
+import { parseMapText, validateMap } from "../src/map/map.ts";
+import type { GlassboxMap } from "../src/map/map.ts";
 import type { ImportedName } from "../src/modules.ts";
 import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
@@ -284,6 +289,81 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
     it("lists each test's covers sorted, and only for tests that ran", () => {
       expect(results.tests.every((t) => t.covers.join("\n") === [...t.covers].sort().join("\n"))).toBe(true);
       expect(results.tests.filter((t) => t.status === "skipped").every((t) => t.covers.length === 0)).toBe(true);
+    });
+
+    // After the crawl and test run above: glassbox map with the Claude trial's output.json as the claims.
+    describe("glassbox map --claims with the Claude trial's output.json", () => {
+      const claimsFile = path.join(top, "docs", "research", "map-approach", "claude-trial", "output.json");
+      const claims: Claims = JSON.parse(readFileSync(claimsFile, "utf8"));
+      const mapFile = path.join(ufo, ".glassbox", "map.yaml");
+      const logFile = path.join(ufo, ".glassbox", "map-log.json");
+      const unhashed = (ref: string): string => ref.replace(/@[0-9a-f]{6}$/, "");
+      let text: string;
+      let logText: string;
+      let map: GlassboxMap;
+      let log: MapLog;
+      beforeAll(() => {
+        const err: string[] = [];
+        const code = main(["map", ufo, "--claims", claimsFile], () => {}, (s) => err.push(s));
+        if (code !== 0) throw new Error(`glassbox map exited ${code}: ${err.join("\n")}`);
+        text = readFileSync(mapFile, "utf8");
+        logText = readFileSync(logFile, "utf8");
+        map = parseMapText(text);
+        log = JSON.parse(logText);
+      });
+
+      it("writes a map.yaml of ufo at f06c800 that fits map.schema.json", () => {
+        expect(map.commit).toBe(COMMIT);
+        expect(log.commit).toBe(COMMIT);
+        expect(validateMap(JSON.parse(JSON.stringify(map, (k, v) => (k === "fromCoverage" ? undefined : v))))).toEqual([]);
+        expect(map.tests).toHaveLength(489);
+      });
+
+      it("writes byte-identical map.yaml and map-log.json on a second run", () => {
+        expect(main(["map", ufo, "--claims", claimsFile], () => {}, () => {})).toBe(0);
+        expect(readFileSync(mapFile, "utf8")).toBe(text);
+        expect(readFileSync(logFile, "utf8")).toBe(logText);
+      });
+
+      it("puts every non-test source file in exactly one component or unassigned", () => {
+        const owned = map.components.flatMap((c) => [...new Set(c.code.map((r) => r.slice(0, r.indexOf("#"))))]);
+        expect([...owned, ...map.unassigned.map((u) => u.file)].sort()).toEqual(facts.modules.map((m) => m.file).sort());
+      });
+
+      it("logs every claim it dropped: each component, behaviour, code citation and test link the map doesn't hold", () => {
+        const logged = (what: string, at: string | undefined, test: (e: MapLog["entries"][number]) => boolean): boolean =>
+          log.entries.some((e) => e.action === "dropped" && e.what === what && (at === undefined || e.at === at) && test(e));
+        const missing: string[] = [];
+        const need = (ok: boolean, what: string): void => void (ok || missing.push(what));
+        for (const c of claims.components) {
+          const component = map.components.find((m) => m.name === c.name);
+          if (!component) {
+            need(logged("component", undefined, (e) => e.note.startsWith(`"${c.name}"`)), `component ${c.name}`);
+            continue;
+          }
+          const code = new Set(component.code.map(unhashed));
+          for (const cite of [...c.files, ...c.symbols]) {
+            if (!code.has(cite.includes("#") ? unhashed(cite) : `${cite}#*`)) need(logged("ref", component.id, (e) => e.ref === cite), `${component.id} code ${cite}`);
+          }
+          for (const b of c.behaviours) {
+            const behaviour = component.behaviours.find((x) => x.text === b.text);
+            if (!behaviour) {
+              need(logged("behaviour", undefined, (e) => e.note.startsWith(`"${b.text}"`)), `behaviour ${b.text}`);
+              continue;
+            }
+            const evidence = new Set(behaviour.evidence.map(unhashed));
+            for (const cite of b.code) {
+              if (!evidence.has(cite.includes("#") ? unhashed(cite) : `${cite}#*`)) need(logged("ref", behaviour.id, (e) => e.ref === cite), `${behaviour.id} code ${cite}`);
+            }
+            for (const t of b.tests) {
+              const ref = t.group !== undefined ? `${t.file}::${t.group} › *` : `${t.file}::${t.test}`;
+              if (!behaviour.verified_by.includes(ref)) need(logged("test", behaviour.id, (e) => e.ref === ref), `${behaviour.id} test ${ref}`);
+            }
+          }
+        }
+        expect(missing).toEqual([]);
+        expect(log.counts.dropped).toBe(log.entries.filter((e) => e.action === "dropped").length);
+      });
     });
   });
 

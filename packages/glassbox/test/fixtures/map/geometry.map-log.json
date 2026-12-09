@@ -1,0 +1,96 @@
+{
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "counts": {
+    "added": 1,
+    "dropped": 9,
+    "kept": 1
+  },
+  "entries": [
+    {
+      "action": "kept",
+      "at": "geometry",
+      "note": "the code has changed since it was cited: it is src/geometry.ts#area@0e3ce0 now",
+      "ref": "src/geometry.ts#area@000000",
+      "rule": 1,
+      "what": "ref"
+    },
+    {
+      "action": "dropped",
+      "at": "geometry",
+      "note": "src/geometry.ts has no symbol nothing in facts.json",
+      "ref": "src/geometry.ts#nothing",
+      "rule": 1,
+      "what": "ref"
+    },
+    {
+      "action": "dropped",
+      "at": "geometry/inputs/nothing-at-all",
+      "note": "src/geometry.ts has no symbol missing in facts.json",
+      "ref": "src/geometry.ts#missing",
+      "rule": 1,
+      "what": "ref"
+    },
+    {
+      "action": "dropped",
+      "at": "geometry/inputs/nothing-at-all",
+      "note": "input \"Nothing at all\" has no evidence that resolves",
+      "rule": 2,
+      "what": "input"
+    },
+    {
+      "action": "dropped",
+      "at": "ghost",
+      "note": "src/ghost.ts is not a source file in facts.json",
+      "ref": "src/ghost.ts",
+      "rule": 1,
+      "what": "ref"
+    },
+    {
+      "action": "dropped",
+      "at": "ghost",
+      "note": "\"Ghost\" cites no code that resolves; dropped with its 1 behaviour",
+      "rule": 2,
+      "what": "component"
+    },
+    {
+      "action": "dropped",
+      "at": "ghost--geometry--nothing",
+      "note": "names no kept component: \"Ghost\"",
+      "rule": 3,
+      "what": "connection"
+    },
+    {
+      "action": "dropped",
+      "at": "geometry/adds-two-numbers",
+      "note": "no test with this id in test-results.json",
+      "ref": "test/geometry.test.ts::add › gone",
+      "rule": 3,
+      "what": "test"
+    },
+    {
+      "action": "dropped",
+      "at": "geometry/doubles-a-number",
+      "note": "the test ran none of the behaviour's evidence",
+      "ref": "test/geometry.test.ts::add › 1 + 2",
+      "rule": "coverage",
+      "what": "test"
+    },
+    {
+      "action": "dropped",
+      "at": "unassigned",
+      "note": "it is not a non-test source file in facts.json",
+      "ref": "test/helpers.ts",
+      "rule": 5,
+      "what": "file"
+    },
+    {
+      "action": "added",
+      "at": "unassigned",
+      "note": "the claims leave it out",
+      "ref": "src/index.ts",
+      "rule": 5,
+      "what": "file"
+    }
+  ],
+  "format": 1
+}

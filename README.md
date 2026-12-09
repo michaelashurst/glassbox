@@ -23,7 +23,7 @@ Design notes:
 - [The map as a file](docs/recommendation/map-file.md): its format and evidence links, with a worked example from the trials, regeneration on pull requests, map-level diffs and an MCP server for agents.
 - [Recommendation](docs/recommendation/decision.md): crawler, Claude skill or both, cost and speed per run, main risks, and the first goals to build.
 
-The first part is being built: [`packages/glassbox`](packages/glassbox/), whose `glassbox crawl <repo>` writes a repo's modules, imports and exports to `.glassbox/facts.json`.
+The first part is being built: [`packages/glassbox`](packages/glassbox/), whose `glassbox crawl <repo>` writes a repo's modules, imports and exports to `.glassbox/facts.json` and its test results to `.glassbox/test-results.json`, and whose `glassbox map <repo> --claims <file>` holds a claims file to them and writes `.glassbox/map.yaml`.
 
 ## Licence
 
