@@ -5,7 +5,7 @@
 // `file#symbol` becomes its facts ref with `@hash`, a file `path#*@hash`; a citation that names
 // nothing in facts.json is dropped and logged, one whose hash no longer matches is kept with a
 // stale-evidence gap, and a component with no code left is dropped. Test citations are carried
-// through as they are: holding them to coverage is a later step.
+// through as they are: verify.ts holds them to coverage.
 import { readFileSync } from "node:fs";
 import type { Facts } from "../crawl.ts";
 import type { ConnectionKind, EvidenceRef, MapConnection, MapGap, MapPort, MapUnassigned } from "./map.ts";
@@ -244,15 +244,17 @@ function uniqueIds(wanted: { given?: string; base: string }[]): string[] {
 export interface ClaimsLogEntry {
   /**
    * The rule in map-file.md §2: 1, a ref must resolve to a real symbol with a matching hash; 2, a
-   * component needs code and an input, output or connection evidence; 3, a connection must name kept components.
+   * component needs code and a behaviour, input, output or connection evidence; 3, a connection
+   * must name kept components and a test ref must name a test that ran. `coverage`: a test link is
+   * kept only if the test's coverage touches the behaviour's evidence (§2, Behaviour status).
    */
-  rule: 1 | 2 | 3;
+  rule: 1 | 2 | 3 | "coverage";
   action: "dropped" | "kept";
-  /** What was dropped or kept: one citation, or the whole component, input, output or connection. */
-  what: "ref" | "component" | "input" | "output" | "connection";
+  /** What was dropped or kept: one citation or test link, or the whole component, behaviour, input, output or connection. */
+  what: "ref" | "test" | "component" | "behaviour" | "input" | "output" | "connection";
   /** The id of the component, behaviour, input, output or connection it sits in or is. */
   at: string;
-  /** The citation, as the claims wrote it. */
+  /** The citation or test ref, as the claims wrote it. */
   ref?: string;
   note: string;
 }
