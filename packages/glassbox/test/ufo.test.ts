@@ -17,6 +17,8 @@ import type { GlassboxMap } from "../src/map/map.ts";
 import type { ImportedName } from "../src/modules.ts";
 import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
+import { layout } from "../viewer/lib/layout.js";
+import { connectionGroups, gapSections } from "../viewer/lib/model.js";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -428,6 +430,20 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
           const claimed = claims.components.filter((c) => map.components.some((m) => m.name === c.name)).flatMap((c) => c[side] ?? []).length;
           expect(kept + log.entries.filter((e) => e.action === "dropped" && e.what === side.slice(0, -1) && map.components.some((m) => e.at.startsWith(`${m.id}/`))).length, side).toBe(claimed);
         }
+      });
+
+      it("gives the viewer's whole map a card for every component, an arrow for every connection and an entry for every gap", () => {
+        const groups = connectionGroups(map);
+        const drawn = layout(map, groups);
+        expect([...drawn.cards.keys()].sort()).toEqual(map.components.map((c) => c.id).sort());
+        expect(groups.flatMap((g) => g.connections.map((c) => c.id)).sort()).toEqual(map.connections.map((c) => c.id).sort());
+        expect(drawn.edges.map((e) => `${e.from}>${e.to}`)).toEqual(groups.filter((g) => g.from !== g.to).map((g) => `${g.from}>${g.to}`));
+        const sections = gapSections(map);
+        const gapIndexes = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i) => i.index));
+        expect(gapIndexes.sort((a, b) => a - b)).toEqual(map.gaps.map((_, i) => i));
+        expect(sections.find((s) => s.kind === "unassigned")?.items.map((i) => i.text)).toEqual(map.unassigned.map((u) => u.file));
+        for (const item of sections.find((s) => s.kind === "unverified-behaviour")?.items ?? []) expect(item.component, item.text).toBeDefined();
+        expect(layout(map, groups)).toEqual(drawn);
       });
     });
   });
