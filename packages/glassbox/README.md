@@ -1,6 +1,6 @@
 # glassbox (command line)
 
-The glassbox tool. For now it has one command, `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
+The glassbox tool. It has two commands: `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results; and `map`, which holds a claims file (the meaning, from Claude) to those facts and writes the map. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
 
 It is written in TypeScript on the compiler API that ts-morph bundles (TypeScript 6; the `typescript` package's 7.x has no JavaScript API). Node 22.18 or later runs the source directly, so there is no build step.
 
@@ -105,9 +105,92 @@ After the facts, `crawl` runs the repo's own Vitest suite once (`vitest run` in 
 
 For the run, the snapshot hook is copied into `<repo>/.glassbox/per-test/` (so it uses the repo's own Vitest) and added after the repo's own `setupFiles` by a reporter that reports nothing; the folder is removed afterwards. The hook and reporter are [`src/per-test/`](src/per-test/). The hook reads Vitest's worker state (`__vitest_worker__.evaluatedModules`) for the source maps, which is Vitest's own, not a public API; it was written against Vitest 5.1.
 
+## glassbox map &lt;repo&gt; --claims &lt;file&gt;
+
+After a crawl, from the top of this repository:
+
+```
+pnpm run glassbox crawl path/to/repo
+pnpm run glassbox map path/to/repo --claims path/to/claims.json
+```
+
+It reads the crawl's `<repo>/.glassbox/facts.json` and `test-results.json` (it doesn't crawl or run tests itself) and the claims file below, holds every claim to them by the rules of [the map file, §2](../../docs/recommendation/map-file.md#rules-the-generator-enforces-before-it-writes-the-file), and writes `<repo>/.glassbox/map.yaml` and, beside it, `<repo>/.glassbox/map-log.json`. In order:
+
+1. The claims' code citations are resolved to evidence refs (`resolveClaims`, below): what doesn't resolve is dropped (rule 1), a component with no code left is dropped (rule 2).
+2. Each behaviour's test citations are held to the tests' coverage (`holdTestsToCoverage`, [`src/map/verify.ts`](src/map/verify.ts)): a group (`{ "file", "group" }`) becomes `<file>::<group> › *` and stands for its tests; a test or group that isn't in test-results.json is dropped (rule 3); a behaviour citing tests but no code gets the component's code its tests ran, marked `# from coverage`; a link whose tests ran none of the behaviour's evidence is dropped (`coverage`); a behaviour left with no evidence is dropped (rule 2); and each `status` is worked out from the tests kept, by the §2 table.
+3. The map is put together (`assembleMap`, [`src/map/assemble.ts`](src/map/assemble.ts)): the `tests` list (every test, with the behaviours it verifies), the gaps (`unverified-behaviour`, `test-verifies-nothing-stated`, `uncovered-code` for each declaration no test ran, and the claims' `stale-evidence` and `open-question`), and rule 5: every non-test source file is in exactly one component's code or in `unassigned`; one the claims leave out is added to `unassigned`.
+
+The map's header: `repo` is package.json's `repository` as `owner/name`, else its `name`, else the folder's name; `commit` is facts.json's; `generator.crawler` is `glassbox <version> (typescript <version>, vitest <version>)` from facts.json and test-results.json, and `generator.model` and `prompt` are the claims file's `generator`, or `unknown`.
+
+**Exit codes.** Nothing is written unless it exits 0.
+
+| Code | When |
+|---|---|
+| 0 | map.yaml and map-log.json are written. |
+| 1 | The claims put a file in two components (rule 5; it names the file and the components), or the map doesn't fit map.schema.json. |
+| 2 | Bad usage; no such repo folder; facts.json or test-results.json missing, not JSON or not the shape `crawl` writes; facts.json has no `commit` (the repo isn't in git); the two files are for different commits; or the claims file is missing, not JSON, or not the claims shape (every problem is listed). |
+
+The same facts, test results and claims give the same bytes in both files, on any OS. `test/map-command.test.ts` runs the command on a copy of `test/fixtures/refs` with a made-up test run and [`test/fixtures/map/geometry.claims.json`](test/fixtures/map/geometry.claims.json), and holds the files it writes, byte for byte, to [`geometry.map.yaml`](test/fixtures/map/geometry.map.yaml) and [`geometry.map-log.json`](test/fixtures/map/geometry.map-log.json).
+
+### .glassbox/map-log.json
+
+What the generator dropped, kept or added on the way, so no claim leaves the map unseen. Written like facts.json (sorted keys, `\n`, no times).
+
+| Key | What it holds |
+|---|---|
+| `format` | The shape of the file, `1`. |
+| `commit` | The commit the map describes. |
+| `counts` | How many entries are `dropped`, `kept` (a ref cited with a hash the code no longer has) and `added` (a file put in `unassigned`). |
+| `entries` | Every entry, in the order the steps above made them. |
+
+**Each entry**: the `rule` of §2 it is about (`1`, `2`, `3`, `5`, or `coverage` for a test link its tests' coverage doesn't back); the `action` (`dropped`, `kept`, `added`); `what` it is about (`ref`, `test`, `file`, `component`, `behaviour`, `input`, `output`, `connection`); `at`, the id of the component, behaviour, input (`<component>/inputs/<id>`), output or connection it sits in or is, or `unassigned`; `ref`, the citation or test ref as the claims wrote it, when it is about one; and a `note` in plain words. For example:
+
+```json
+{ "action": "dropped", "at": "geometry/doubles-a-number", "note": "the test ran none of the behaviour's evidence",
+  "ref": "test/geometry.test.ts::add › 1 + 2", "rule": "coverage", "what": "test" }
+```
+
+## .glassbox/map.yaml
+
+The map file's shape ([the map file, §2](../../docs/recommendation/map-file.md#2-shape-of-the-file)) is [`map.schema.json`](map.schema.json), a JSON Schema (draft-07) at the top of this package, which publishes it. Beyond the shape, it holds the map to what it promises: every component has a `code` ref, every behaviour, input, output and connection an `evidence` ref, every evidence ref a 6-hex hash, and every gap but an `open-question` a `ref`. [`src/map/map.ts`](src/map/map.ts) writes the file with the `yaml` package:
+
+- `mapText(map)` gives the text: keys in the §2 order, every list of things with an `id` sorted by it, ref lists sorted, `unassigned` by file and `gaps` by kind, ref and note (code-unit order), no line folding, `\n` line ends. A ref a behaviour's `fromCoverage` names (evidence the generator took from its tests' coverage) is written with `# from coverage`. The same map gives the same bytes, whatever order it was built in.
+- `parseMapText(text)` reads it back, `# from coverage` comments into `fromCoverage`, so writing what it reads gives the same bytes.
+- `validateMap(data)` checks plain data against the schema with Ajv and lists what doesn't fit; `writeMap(file, map)` writes only a map that fits.
+
+`test/map.test.ts` writes the [§3 worked example](../../docs/recommendation/map-file.md#3-worked-example), with hashes, to [`test/fixtures/map/ufo-query-strings.map.yaml`](test/fixtures/map/ufo-query-strings.map.yaml).
+
+### The claims file
+
+Claude's meaning comes in as a claims file, `--claims`: JSON in the shape of the Claude trial's [`output.json`](../../docs/research/map-approach/claude-trial/output.json) (`components` with `name`, `purpose`, `files`, `symbols` and `behaviours` of `text`, `status`, `tests` and `code`; `unassigned`, `unlinkedTests`, `gaps`), which may also give an `id` to a component, behaviour, input, output or connection, `inputs` and `outputs` on a component (`name`, `type`, `evidence`), top-level `connections` (`from` and `to` by component id or name, `carries`, `type`, `kind`, `evidence`) and a `generator` (`model`, `prompt`). Code is cited as `file#symbol` (optionally with `@hash`) or as a bare file; a test as `{ "file", "test" }` (its full name, after `::` in its id) or a whole `describe` group as `{ "file", "group" }`. Claude's `status` is read but not used: the generator works out its own. Keys it doesn't know are ignored. A small one:
+
+```json
+{
+  "generator": { "model": "claude-opus-5-5", "prompt": "5f137275d5287f28" },
+  "components": [{
+    "name": "Geometry", "purpose": "Works out sums and areas.",
+    "files": [], "symbols": ["src/geometry.ts#add", "src/geometry.ts#area"],
+    "behaviours": [
+      { "text": "Adds two numbers.", "status": "verified", "tests": [{ "file": "test/geometry.test.ts", "test": "add › 1 + 2" }], "code": ["src/geometry.ts#add"] },
+      { "text": "Multiplies width by height.", "status": "verified", "tests": [{ "file": "test/geometry.test.ts", "group": "area" }], "code": [] }
+    ]
+  }],
+  "unassigned": [{ "file": "src/index.ts", "why": "It only re-exports." }],
+  "unlinkedTests": [{ "file": "test/geometry.test.ts", "test": "snapshot" }],
+  "gaps": ["Is the setter for a box's size tested anywhere?"]
+}
+```
+
+[`src/map/claims.ts`](src/map/claims.ts):
+
+- `readClaims(file)` / `parseClaims(data)` read it, and throw a `ClaimsError` listing every problem when it doesn't fit.
+- `resolveClaims(claims, facts)` holds it to facts.json. Components, behaviours (`<component>/<slug>`), inputs, outputs and connections (`<from>--<to>--<slug>`) get the id given, else a slug of their name or text (at most 48 characters), with `-2`, `-3` on clashes. Each cited `file#symbol` becomes its facts ref with `@hash`, and each file `path#*@hash` (a component's `code` is its files, then its symbols). A citation that names nothing in facts.json is dropped and logged (rule 1); one cited with a hash the code no longer has is kept as cited, with a `stale-evidence` gap; a component with no code left, or an input, output or connection with no evidence left, is dropped and logged (rule 2), as is a connection to a component not kept (rule 3). Tests and Claude's status are carried through for the generator to hold to coverage; the claims' `gaps` become `open-question`s.
+
+`test/claims.test.ts` reads the trial's output.json, and resolves [`test/fixtures/claims/geometry.claims.json`](test/fixtures/claims/geometry.claims.json) against a crawl of `test/fixtures/refs`.
+
 ## Tests
 
-`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):
+`pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` also runs `glassbox map` on ufo with the Claude trial's [`output.json`](../../docs/research/map-approach/claude-trial/output.json) as the claims, after its test run: the map validates against map.schema.json, a second run gives byte-identical map.yaml and map-log.json, every source file is placed once, and every component, behaviour, code citation and test link of output.json that the map doesn't hold has a `dropped` entry in the log. It checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):
 
 ```
 git clone https://github.com/unjs/ufo .trial/ufo

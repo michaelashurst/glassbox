@@ -1,0 +1,74 @@
+{
+  "generator": { "model": "claude-opus-5-5", "prompt": "5f137275d5287f28" },
+  "components": [
+    {
+      "name": "Geometry",
+      "purpose": "Works out sums and areas.",
+      "files": [],
+      "symbols": ["src/geometry.ts#add", "src/geometry.ts#area@000000", "src/geometry.ts#double", "src/geometry.ts#Box", "src/geometry.ts#nothing"],
+      "inputs": [
+        { "name": "Width and height", "type": "number", "evidence": ["src/geometry.ts#area"] },
+        { "name": "Nothing at all", "type": "never", "evidence": ["src/geometry.ts#missing"] }
+      ],
+      "outputs": [{ "id": "area", "name": "The area", "type": "number", "evidence": ["src/geometry.ts#area"] }],
+      "behaviours": [
+        {
+          "text": "Adds two numbers.",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "test": "add › 1 + 2" }, { "file": "test/geometry.test.ts", "test": "add › gone" }],
+          "code": ["src/geometry.ts#add"]
+        },
+        {
+          "text": "Multiplies width by height.",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "group": "area" }, { "file": "test/geometry.test.ts", "test": "box › size" }],
+          "code": []
+        },
+        {
+          "text": "Doubles a number.",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "test": "add › 1 + 2" }, { "file": "test/geometry.test.ts", "test": "double › twice" }],
+          "code": ["src/geometry.ts#double"]
+        },
+        {
+          "text": "Picks a value.",
+          "status": "unverified",
+          "tests": [],
+          "code": ["src/geometry.ts#pick"]
+        },
+        {
+          "text": "Fails on purpose.",
+          "status": "verified",
+          "tests": [{ "file": "test/geometry.test.ts", "test": "box › broken" }],
+          "code": ["src/geometry.ts#Box.size"]
+        },
+        {
+          "text": "Is not written yet.",
+          "status": "unverified",
+          "tests": [{ "file": "test/geometry.test.ts", "test": "later" }],
+          "code": ["src/geometry.ts#Box.constructor"]
+        }
+      ]
+    },
+    {
+      "name": "Ghost",
+      "purpose": "Cites nothing that exists.",
+      "files": ["src/ghost.ts"],
+      "symbols": [],
+      "behaviours": [{ "text": "Haunts.", "status": "unverified", "tests": [], "code": ["src/geometry.ts#add"] }]
+    }
+  ],
+  "connections": [
+    {
+      "from": "Ghost",
+      "to": "Geometry",
+      "carries": "Nothing",
+      "type": "never",
+      "kind": "call",
+      "evidence": ["src/geometry.ts#add"]
+    }
+  ],
+  "unassigned": [{ "file": "test/helpers.ts", "why": "A test helper." }],
+  "unlinkedTests": [{ "file": "test/geometry.test.ts", "test": "snapshot" }],
+  "gaps": ["Is the setter for a box's size tested anywhere?"]
+}

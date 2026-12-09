@@ -1,19 +1,27 @@
 // glassbox command line.
 //
-//   glassbox crawl [--no-tests] <repo>   write <repo>/.glassbox/facts.json (and crawl-timing.json),
-//                                        then run its Vitest suite into test-results.json
+//   glassbox crawl [--no-tests] <repo>     write <repo>/.glassbox/facts.json (and crawl-timing.json),
+//                                          then run its Vitest suite into test-results.json
+//   glassbox map <repo> --claims <file>    write <repo>/.glassbox/map.yaml and map-log.json from
+//                                          facts.json, test-results.json and a claims file
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
+import { OwnershipError } from "./map/assemble.ts";
+import { MapInputError, mapToFiles } from "./map/command.ts";
 import { testsToFile } from "./tests.ts";
 import { version } from "./version.ts";
 
 const USAGE = `usage: glassbox crawl [--no-tests] <repo>
+       glassbox map <repo> --claims <file>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
                  then run its own Vitest suite and write <repo>/.glassbox/test-results.json
   --no-tests     crawl only: don't run the tests
+  map <repo>     hold a claims file to facts.json and test-results.json and write
+                 <repo>/.glassbox/map.yaml, and what was dropped to map-log.json
+  --claims       the claims file (JSON, the shape of the Claude trial's output.json)
   --version      print glassbox's version`;
 
 /** Runs the command line with `args` (no node or script path); returns the exit code. */
@@ -27,6 +35,7 @@ export function main(args: string[], out = console.log, err = console.error): nu
     out(USAGE);
     return 0;
   }
+  if (command === "map") return map(rest, out, err);
   const flags = rest.filter((a) => a.startsWith("--"));
   const positional = rest.filter((a) => !a.startsWith("--"));
   if (command !== "crawl" || positional.length !== 1 || flags.some((f) => f !== "--no-tests")) {
@@ -67,4 +76,51 @@ export function main(args: string[], out = console.log, err = console.error): nu
   );
   out(`glassbox: the test run took ${run.times.total} ms; in crawl-timing.json as tests`);
   return 0;
+}
+
+/** `glassbox map <repo> --claims <file>`: 0 when written, 2 for bad usage or inputs, 1 when the claims can't make a map. */
+function map(args: string[], out: (s: string) => void, err: (s: string) => void): number {
+  const positional: string[] = [];
+  let claims: string | undefined;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!;
+    if (a === "--claims" && claims === undefined && i + 1 < args.length) claims = args[++i];
+    else if (a.startsWith("--claims=") && claims === undefined) claims = a.slice("--claims=".length);
+    else if (a.startsWith("--")) return usage(err);
+    else positional.push(a);
+  }
+  if (positional.length !== 1 || !claims) return usage(err);
+  const repo = path.resolve(positional[0]!);
+  if (!existsSync(repo) || !statSync(repo).isDirectory()) {
+    err(`glassbox: no such folder: ${positional[0]}`);
+    return 2;
+  }
+  try {
+    const run = mapToFiles(repo, path.resolve(claims));
+    const { map: m, mapLog } = run;
+    const behaviours = m.components.flatMap((c) => c.behaviours);
+    const status = (s: string) => behaviours.filter((b) => b.status === s).length;
+    out(
+      `glassbox: wrote ${run.file}: ${m.components.length} components, ${behaviours.length} behaviours ` +
+        `(${status("verified")} verified, ${status("failing")} failing, ${status("skipped")} skipped, ${status("unverified")} unverified), ` +
+        `${m.connections.length} connections, ${m.tests.length} tests, ${m.unassigned.length} unassigned files, ${m.gaps.length} gaps ` +
+        `(commit ${m.commit.slice(0, 7)})`,
+    );
+    out(`glassbox: wrote ${run.logFile}: ${mapLog.counts.dropped} dropped, ${mapLog.counts.kept} kept stale, ${mapLog.counts.added} files added to unassigned`);
+    return 0;
+  } catch (e) {
+    if (e instanceof MapInputError || e instanceof OwnershipError) {
+      err(`glassbox: ${e.message}`);
+      err("glassbox: nothing written");
+      return e.exitCode;
+    }
+    err(`glassbox: ${(e as Error).message}`);
+    err("glassbox: nothing written");
+    return 1;
+  }
+}
+
+function usage(err: (s: string) => void): number {
+  err(USAGE);
+  return 2;
 }
