@@ -6,9 +6,11 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseMapText } from "../src/map/map.ts";
 import type { GlassboxMap, MapComponent } from "../src/map/map.ts";
+import { colourLines, lineSpan, tokenize } from "../viewer/lib/code.js";
 import { SIZE, layers, layout } from "../viewer/lib/layout.js";
 import {
-  cardConnections, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, panelModel, parseRoute, pillLines, refName, statusCounts,
+  behaviourModel, cardConnections, codeProblem, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, panelModel, parseRoute,
+  pillLines, refName, statusCounts, testEntries, testHref, testModel,
 } from "../viewer/lib/model.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -131,6 +133,123 @@ describe("routes", () => {
     });
     expect(parseRoute("#/c/no-such-component", ufo)).toEqual({ view: "map" });
     expect(parseRoute("#/c/%E0%A4%A", ufo)).toEqual({ view: "map" });
+    // A behaviour the component doesn't have opens the component.
+    expect(parseRoute("#/c/query-strings/b/geometry%2Fadds-two-numbers", ufo)).toEqual({ view: "component", id: "query-strings" });
+  });
+
+  it("opens a test's detail from #/t/<test id>, and the map for a test the map doesn't have", () => {
+    expect(parseRoute(testHref("test/geometry.test.ts::snapshot"), geometry)).toEqual({ view: "test", id: "test/geometry.test.ts::snapshot" });
+    expect(parseRoute("#/t/test%2Fnothing", geometry)).toEqual({ view: "map" });
+    expect(parseRoute("#/t/%E0%A4%A", geometry)).toEqual({ view: "map" });
+  });
+});
+
+describe("behaviour detail", () => {
+  it("gives a behaviour's component for the breadcrumb, its words, its headline mark and its evidence refs, marked from coverage", () => {
+    const b = behaviourModel(geometry, "geometry", "geometry/multiplies-width-by-height")!;
+    expect(b.component).toEqual({ id: "geometry", name: "Geometry", href: "#/c/geometry" });
+    expect(b.text).toBe("Multiplies width by height.");
+    expect(b.headline).toBe("✓ Verified: every test that checks it passes");
+    expect(b.evidence).toEqual([
+      { ref: "src/geometry.ts#Box.size@9d53dc", path: "src/geometry.ts", symbol: "Box.size", fromCoverage: true },
+      { ref: "src/geometry.ts#area@0e3ce0", path: "src/geometry.ts", symbol: "area", fromCoverage: true },
+    ]);
+    expect(b.fromCoverage).toBe(true);
+    const plain = behaviourModel(geometry, "geometry", "geometry/adds-two-numbers")!;
+    expect(plain.evidence.map((e) => e.fromCoverage)).toEqual([false]);
+    expect(plain.fromCoverage).toBe(false);
+    expect(behaviourModel(geometry, "geometry", "nothing")).toBeUndefined();
+    expect(behaviourModel(geometry, "nothing", "geometry/adds-two-numbers")).toBeUndefined();
+  });
+
+  it("expands a group to its cases from the map's tests, with how many it holds and how many passed, failed and skipped", () => {
+    const [group, single] = behaviourModel(geometry, "geometry", "geometry/multiplies-width-by-height")!.tests as any[];
+    expect(group.kind).toBe("group");
+    expect(group.ref).toBe("test/geometry.test.ts::area › *");
+    expect(group.size).toBe("group · 2 cases");
+    expect(group.counts).toEqual({ passed: 2, failed: 0, skipped: 0 });
+    expect(group.summary.map((s: any) => s.text)).toEqual(["✓ 2 passed", "0 failed", "0 skipped"]);
+    expect(group.cases.map((c: any) => `${c.symbol} ${c.word} ${c.name}`)).toEqual(["✓ Passed area › squares", "✓ Passed area › zero"]);
+    expect(single).toMatchObject({ kind: "test", name: "box › size", symbol: "✓", word: "Passed", status: "verified" });
+  });
+
+  it("marks failed and skipped tests in word, symbol and colour, and a group with them heads its cases and summary with them", () => {
+    expect(behaviourModel(geometry, "geometry", "geometry/fails-on-purpose")!.tests).toMatchObject([{ kind: "test", symbol: "✗", word: "Failed", status: "failing" }]);
+    expect(behaviourModel(geometry, "geometry", "geometry/fails-on-purpose")!.headline).toBe("✗ Failing: a test fails");
+    expect(behaviourModel(geometry, "geometry", "geometry/is-not-written-yet")!.tests).toMatchObject([{ kind: "test", symbol: "–", word: "Skipped", status: "skipped" }]);
+    expect(behaviourModel(geometry, "geometry", "geometry/is-not-written-yet")!.headline).toBe("– Skipped: every test that checks it is skipped");
+
+    const mixed = {
+      ...geometry,
+      tests: [
+        ...geometry.tests,
+        { id: "test/geometry.test.ts::area › negative", file: "test/geometry.test.ts", name: "area › negative", status: "failed", verifies: [], covers: [] },
+        { id: "test/geometry.test.ts::area › huge", file: "test/geometry.test.ts", name: "area › huge", status: "skipped", verifies: [], covers: [] },
+        // Another file's test with the same group name is not in the group.
+        { id: "test/other.test.ts::area › squares", file: "test/other.test.ts", name: "area › squares", status: "failed", verifies: [], covers: [] },
+      ],
+    };
+    const [group] = testEntries(mixed, ["test/geometry.test.ts::area › *"]) as any[];
+    expect(group.size).toBe("group · 4 cases");
+    expect(group.status).toBe("failing");
+    expect(group.summary).toEqual([
+      { status: "failing", text: "✗ 1 failed" },
+      { status: "verified", text: "✓ 2 passed" },
+      { status: "skipped", text: "– 1 skipped" },
+    ]);
+    expect(group.cases.map((c: any) => `${c.word} ${c.name}`)).toEqual(["Failed area › negative", "Skipped area › huge", "Passed area › squares", "Passed area › zero"]);
+  });
+
+  it("says an unverified behaviour has no tests, and marks a test ref the map's tests don't hold", () => {
+    expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.tests).toEqual([]);
+    expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.headline).toBe("! Unverified: no test checks it");
+    expect(testEntries(geometry, ["test/geometry.test.ts::gone"])).toMatchObject([{ kind: "test", word: "Not in the map's tests", result: "missing" }]);
+    expect(testEntries(geometry, ["test/geometry.test.ts::gone › *"])).toMatchObject([{ kind: "group", size: "group · 0 cases", status: "unverified" }]);
+  });
+
+  it("gives a test's name, status, what it verifies and the code it covers", () => {
+    const t = testModel(geometry, "test/geometry.test.ts::snapshot")!;
+    expect(t).toMatchObject({ name: "snapshot", file: "test/geometry.test.ts", symbol: "✓", word: "Passed", status: "verified", verifies: [] });
+    expect(t.covers).toEqual([{ ref: "src/geometry.ts#add@fb598a", path: "src/geometry.ts", symbol: "add", fromCoverage: false }]);
+    expect(testModel(geometry, "test/geometry.test.ts::box › broken")!.verifies).toEqual([
+      { id: "geometry/fails-on-purpose", text: "Fails on purpose.", href: "#/c/geometry/b/geometry%2Ffails-on-purpose" },
+    ]);
+    expect(testModel(geometry, "nothing")).toBeUndefined();
+  });
+
+  it("words why code can't be shown from /code's answer", () => {
+    expect(codeProblem(410, { error: "The code can't be loaded: src/a.ts is not in the working copy any more." })).toBe("src/a.ts is not in the working copy any more.");
+    expect(codeProblem(404, { error: "The map doesn't cite src/a.ts#b@000000." })).toBe("The map doesn't cite src/a.ts#b@000000.");
+    expect(codeProblem(500, undefined)).toBe("The server answered 500.");
+    expect(codeProblem(undefined, undefined)).toMatch(/isn't answering/);
+  });
+});
+
+describe("code colouring", () => {
+  const coloured = (text: string) => tokenize(text).filter((t) => t.c !== "").map((t) => `${t.c}:${t.t}`);
+
+  it("gives the text back unchanged, token by token", () => {
+    const text = readFileSync(path.join(here, "..", "viewer", "lib", "code.js"), "utf8");
+    expect(tokenize(text).map((t) => t.t).join("")).toBe(text);
+    expect(colourLines(text).length).toBe(text.split("\n").length);
+  });
+
+  it("colours keywords, strings, numbers, comments and called names, not property names", () => {
+    expect(coloured('export const a = f(1, "x") + b.type; // done')).toEqual(["k:export", "k:const", "f:f", "m:1", 's:"x"', "c:// done"]);
+    expect(coloured("if (s.length < 2) return 'y';")).toEqual(["k:if", "m:2", "k:return", "s:'y'"]);
+    expect(coloured("const t = `a ${b}`; /* c */")).toEqual(["k:const", "s:`a ${b}`", "c:/* c */"]);
+  });
+
+  it("tells a regex literal from a division", () => {
+    expect(coloured('const s = p.match(/([^=]+)=?(.*)/) || [];')).toEqual(["k:const", "f:match", "s:/([^=]+)=?(.*)/"]);
+    expect(coloured("const h = a / 2 / b;")).toEqual(["k:const", "m:2"]);
+    expect(coloured('x.replace(/"/g, "")')).toEqual(["f:replace", 's:/"/g', 's:""']);
+  });
+
+  it("splits a comment over several lines at each line end, keeping its colour", () => {
+    expect(colourLines("/* a\nb */\nx").map((l) => l.map((t) => `${t.c}:${t.t}`))).toEqual([["c:/* a"], ["c:b */"], [":x"]]);
+    expect(lineSpan(3, 3)).toBe("line 3");
+    expect(lineSpan(47, 72)).toBe("lines 47–72");
   });
 });
 
@@ -198,7 +317,7 @@ describe("gaps", () => {
       component: "geometry",
       href: "#/c/geometry/b/geometry%2Fpicks-a-value",
     });
-    expect(tests!.items[0]).toMatchObject({ text: "test/geometry.test.ts › snapshot", component: undefined, href: "#/gap/2" });
+    expect(tests!.items[0]).toMatchObject({ text: "test/geometry.test.ts › snapshot", component: undefined, href: "#/t/test%2Fgeometry.test.ts%3A%3Asnapshot" });
     expect(code!.items.map((i) => i.text)).toEqual(["src/geometry.ts#Box.constructor", "src/geometry.ts#Box.size(set)", "src/geometry.ts#pick"]);
     expect(code!.items.every((i) => i.component === "geometry" && i.mono)).toBe(true);
     expect(stale!.items[0]).toMatchObject({ text: "src/geometry.ts#area", component: "geometry", href: "#/c/geometry" });

@@ -7,101 +7,44 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseMapText } from "../src/map/map.ts";
 import type { GlassboxMap, MapComponent } from "../src/map/map.ts";
+import { FakeElement, stubPage } from "./fake-dom.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-
-/** Just enough of an element for app.js: attributes, classes, children, text and a simple querySelectorAll. */
-class FakeElement {
-  attrs = new Map<string, string>();
-  children: (FakeElement | string)[] = [];
-  style: Record<string, string> = {};
-  constructor(public tag: string) {}
-  setAttribute(k: string, v: string) {
-    this.attrs.set(k, String(v));
-  }
-  getAttribute(k: string) {
-    return this.attrs.get(k) ?? null;
-  }
-  removeAttribute(k: string) {
-    this.attrs.delete(k);
-  }
-  get className() {
-    return this.attrs.get("class") ?? "";
-  }
-  get classList() {
-    const list = () => this.className.split(/\s+/).filter(Boolean);
-    const set = (l: string[]) => this.attrs.set("class", l.join(" "));
-    return {
-      contains: (c: string) => list().includes(c),
-      toggle: (c: string, on: boolean) => set(on ? [...new Set([...list(), c])] : list().filter((x) => x !== c)),
-    };
-  }
-  append(...nodes: (FakeElement | string)[]) {
-    this.children.push(...nodes);
-  }
-  replaceChildren(...nodes: (FakeElement | string)[]) {
-    this.children = nodes;
-  }
-  get childElementCount() {
-    return this.children.filter((c) => typeof c !== "string").length;
-  }
-  set textContent(t: string) {
-    this.children = [t];
-  }
-  get textContent(): string {
-    return this.children.map((c) => (typeof c === "string" ? c : c.textContent)).join("");
-  }
-  addEventListener() {}
-  focus() {
-    focused = this;
-  }
-  get all(): FakeElement[] {
-    return this.children.flatMap((c) => (typeof c === "string" ? [] : [c, ...c.all]));
-  }
-  /** Selectors: comma lists of `.class`, `tag` or `.a .b` (descendant). */
-  querySelectorAll(selector: string): FakeElement[] {
-    const simple = (e: FakeElement, s: string) => (s.startsWith(".") ? e.classList.contains(s.slice(1)) : e.tag === s);
-    const out = new Set<FakeElement>();
-    for (const part of selector.split(",").map((s) => s.trim())) {
-      const [outer, inner] = part.split(/\s+/);
-      if (inner === undefined) this.all.filter((e) => simple(e, outer!)).forEach((e) => out.add(e));
-      else this.all.filter((e) => simple(e, outer!)).forEach((o) => o.all.filter((e) => simple(e, inner)).forEach((e) => out.add(e)));
-    }
-    return [...out];
-  }
-}
 
 const stub = (id: string, name: string): MapComponent => ({ id, name, summary: `${name} summary.`, code: [`src/${id}.ts#*@000000`], inputs: [], outputs: [], behaviours: [] });
 const map: GlassboxMap = parseMapText(readFileSync(path.join(here, "fixtures", "map", "ufo-query-strings.map.yaml"), "utf8"));
 map.components.push(stub("text-encoding", "Text encoding"), stub("url-helpers", "URL helpers"), stub("url-object", "URL object"));
 
-let focused: FakeElement | null = null;
-const app = new FakeElement("main");
-const listeners: Record<string, (e: unknown) => void> = {};
-const location = { hash: "#/c/query-strings" };
-const history = { back: vi.fn() };
-/** The browser moving to `hash`, as a link, Back or a typed URL does. */
-const go = (hash: string) => {
-  location.hash = hash;
-  listeners.hashchange!({});
-};
-const pressEsc = () => listeners.keydown!({ key: "Escape", defaultPrevented: false });
+/** parseQuery as ufo has it at f06c800, cut short: 14 lines from line 47. */
+const PARSE_QUERY = [
+  "export function parseQuery<T extends ParsedQuery = ParsedQuery>(",
+  '  parametersString = "",',
+  "): T {",
+  "  const object: ParsedQuery = {};",
+  '  if (parametersString[0] === "?") {',
+  "    parametersString = parametersString.slice(1);",
+  "  }",
+  '  for (const parameter of parametersString.split("&")) {',
+  "    // split key=value",
+  "    const s = parameter.match(/([^=]+)=?(.*)/) || [];",
+  "    if (s.length < 2) {",
+  "      continue;",
+  "    }",
+  "  }",
+].join("\n");
+const { app, history, codeAsked, go, pressEsc, location, listeners } = stubPage(
+  map,
+  (ref) =>
+    ref === "src/query.ts#parseQuery@0331a7"
+      ? { status: 200, body: { ref, path: "src/query.ts", startLine: 47, endLine: 60, text: PARSE_QUERY, hash: "0331a7", stale: false } }
+      : { status: 410, body: { ref, error: `The code can't be loaded: src/query.ts no longer declares ${ref.split("#")[1]!.split("@")[0]}.` } },
+  "#/c/query-strings",
+);
+const focused = () => FakeElement.focused;
 const panel = () => app.querySelectorAll(".drawer")[0];
 const card = (id: string) => app.querySelectorAll(".mapwrap .card").find((e) => e.getAttribute("data-c") === id)!;
 
 beforeAll(async () => {
-  vi.stubGlobal("document", {
-    title: "",
-    getElementById: (id: string) => (id === "app" ? app : null),
-    createElement: (tag: string) => new FakeElement(tag),
-    createElementNS: (_ns: string, tag: string) => new FakeElement(tag),
-    addEventListener: (type: string, f: (e: unknown) => void) => (listeners[type] = f),
-  });
-  vi.stubGlobal("window", { addEventListener: (type: string, f: (e: unknown) => void) => (listeners[type] = f) });
-  vi.stubGlobal("location", location);
-  vi.stubGlobal("history", history);
-  vi.stubGlobal("Element", FakeElement);
-  vi.stubGlobal("fetch", async () => ({ ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(map)) }));
   await import("../viewer/app.js");
   await vi.waitFor(() => expect(app.querySelectorAll("header").length).toBe(1));
 });
@@ -205,7 +148,7 @@ describe("viewer/app.js's component panel", () => {
     expect(panel()!.classList.contains("still")).toBe(true);
     expect(card("text-encoding").classList.contains("sel")).toBe(true);
     expect(card("query-strings").classList.contains("sel")).toBe(false);
-    expect(focused?.className).toBe("x");
+    expect(focused()?.className).toBe("x");
     pressEsc();
     expect(history.back).not.toHaveBeenCalled();
     expect(location.hash).toBe("#/");
@@ -213,10 +156,10 @@ describe("viewer/app.js's component panel", () => {
     expect(panel()).toBeUndefined();
     expect(app.querySelectorAll(".body")[0]!.classList.contains("open")).toBe(false);
     expect(app.querySelectorAll(".card").some((c) => c.classList.contains("sel"))).toBe(false);
-    expect(focused?.getAttribute("data-c")).toBe("text-encoding");
+    expect(focused()?.getAttribute("data-c")).toBe("text-encoding");
   });
 
-  it("opens from a card on the map, and Esc steps back to it; a behaviour gap opens its component with that behaviour marked", () => {
+  it("opens from a card on the map, and Esc steps back to it; an unknown component opens the map", () => {
     go("#/c/url-helpers");
     expect(panel()!.getAttribute("data-c")).toBe("url-helpers");
     expect(panel()!.classList.contains("still")).toBe(false);
@@ -226,12 +169,99 @@ describe("viewer/app.js's component panel", () => {
     expect(panel()).toBeUndefined();
     pressEsc();
     expect(history.back).toHaveBeenCalledTimes(1);
-
-    go("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys");
-    expect(panel()!.getAttribute("data-c")).toBe("query-strings");
-    const marked = panel()!.querySelectorAll(".beh").filter((b) => b.getAttribute("aria-current") === "true");
-    expect(marked.map((b) => b.getAttribute("data-b"))).toEqual(["query-strings/drops-prototype-keys"]);
     go("#/c/no-such-component");
     expect(panel()).toBeUndefined();
+  });
+});
+
+describe("viewer/app.js's behaviour detail", () => {
+  const block = (ref: string) => panel()!.querySelectorAll(".refslot").find((e) => e.getAttribute("data-ref") === ref)!;
+
+  it("links every behaviour row in the component panel to its detail", () => {
+    go("#/c/query-strings");
+    const links = panel()!.querySelectorAll(".bl");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(
+      ["drops-prototype-keys", "bare-key-and-undefined-values", "builtin-names-are-plain-keys", "list-value-repeats-key", "repeated-key-becomes-list", "writes-values-as-text"].map(
+        (b) => `#/c/query-strings/b/query-strings%2F${b}`,
+      ),
+    );
+  });
+
+  it("opens a behaviour from its URL in the panel, with a breadcrumb to its component and the map, its card still marked", async () => {
+    go("#/c/query-strings/b/query-strings%2Fbuiltin-names-are-plain-keys");
+    const p = panel()!;
+    expect(p.getAttribute("data-b")).toBe("query-strings/builtin-names-are-plain-keys");
+    expect(p.classList.contains("still")).toBe(true);
+    expect(card("query-strings").classList.contains("sel")).toBe(true);
+    expect(card("query-strings").getAttribute("aria-current")).toBe("true");
+    const crumb = p.querySelectorAll(".crumb")[0]!;
+    expect(crumb.querySelectorAll("a").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
+      ["‹ Map", "#/"],
+      ["‹ Query strings", "#/c/query-strings"],
+    ]);
+    expect(crumb.querySelectorAll(".here")[0]!.textContent).toBe("Keys that share a name with built-in object properties, such as toString, are stored as ordinary entries.");
+    expect(p.querySelectorAll(".chip")[0]!.textContent).toBe("✓ Verified: every test that checks it passes");
+    expect(focused()?.className).toBe("x");
+  });
+
+  it("shows each cited ref's code from /code with its file and lines, coloured in the page, marked from coverage", async () => {
+    const ref = "src/query.ts#parseQuery@0331a7";
+    expect(codeAsked).toContain(ref);
+    await vi.waitFor(() => expect(block(ref).querySelectorAll("pre").length).toBe(1));
+    const b = block(ref);
+    expect(b.querySelectorAll("header")[0]!.textContent).toBe("src/query.tslines 47–60·parseQueryfrom coverage");
+    const pre = b.querySelectorAll("pre")[0]!;
+    expect(pre.classList.contains("code")).toBe(true);
+    const lines = pre.querySelectorAll(".l");
+    expect(lines.length).toBe(14);
+    expect(lines.map((l) => l.querySelectorAll(".t")[0]!.textContent).join("\n")).toBe(PARSE_QUERY);
+    expect(lines[0]!.querySelectorAll(".n")[0]!.textContent).toBe("47");
+    expect(lines[0]!.querySelectorAll(".k").map((e) => e.textContent)).toEqual(["export", "function", "extends"]);
+    expect(lines[1]!.querySelectorAll(".s").map((e) => e.textContent)).toEqual(['""']);
+    expect(lines[8]!.querySelectorAll(".c").map((e) => e.textContent)).toEqual(["// split key=value"]);
+    expect(lines.slice(12).every((l) => l.classList.contains("rest"))).toBe(true);
+    expect(pre.querySelectorAll(".more")[0]!.textContent).toBe("… 2 more lines (59–60)");
+    expect(panel()!.querySelectorAll(".note")[0]!.textContent).toMatch(/^From coverage: the map does not say this code checks the behaviour/);
+  });
+
+  it("lists the test that checks it with its status as a word, symbol and colour", () => {
+    const rows = panel()!.querySelectorAll(".trow");
+    expect(rows.map((r) => r.textContent)).toEqual(["✓test/query.test.ts::getQuery › http://foo.com/?toString=fooPassed"]);
+    expect(rows[0]!.querySelectorAll(".dot")[0]!.className).toBe("dot verified");
+    expect(rows[0]!.querySelectorAll(".st")[0]!.className).toBe("st verified");
+  });
+
+  it("says plainly when a ref's code can't be loaded, and that no test checks an unverified behaviour", async () => {
+    go("#/c/query-strings/b/query-strings%2Fbare-key-and-undefined-values");
+    const ref = "src/query.ts#stringifyQuery@3d1a9c";
+    await vi.waitFor(() => expect(block(ref).querySelectorAll(".cant").length).toBe(1));
+    expect(block(ref).textContent).toBe(
+      "Can't show this code. src/query.ts#stringifyQuery: src/query.ts no longer declares stringifyQuery. The tests below are still the map's record. Check the repo is the one the map was made from.",
+    );
+    // The fixture's tests hold only the second: the first says so rather than guessing.
+    expect(panel()!.querySelectorAll(".st").map((e) => e.textContent)).toEqual(["Not in the map's tests", "Passed"]);
+
+    go("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys");
+    expect(panel()!.querySelectorAll(".chip")[0]!.textContent).toBe("! Unverified: no test checks it");
+    expect(panel()!.querySelectorAll(".nobox")[0]!.textContent).toMatch(/^No test checks this behaviour\./);
+    expect(panel()!.querySelectorAll(".trow").length).toBe(0);
+  });
+
+  it("goes back to its component with the behaviour marked and focused, and Esc goes to the map", () => {
+    go("#/c/query-strings");
+    const marked = panel()!.querySelectorAll(".beh").filter((b) => b.getAttribute("aria-current") === "true");
+    expect(marked.map((b) => b.getAttribute("data-b"))).toEqual(["query-strings/drops-prototype-keys"]);
+    expect(focused()?.getAttribute("href")).toBe("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys");
+    go("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys");
+    pressEsc();
+    expect(location.hash).toBe("#/");
+    go("#/");
+    expect(panel()).toBeUndefined();
+  });
+
+  it("opens the component when the behaviour in the URL isn't one of its own", () => {
+    go("#/c/query-strings/b/nothing");
+    expect(panel()!.getAttribute("data-b")).toBeNull();
+    expect(panel()!.querySelectorAll(".beh").length).toBe(6);
   });
 });

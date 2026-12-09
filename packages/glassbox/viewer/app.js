@@ -1,11 +1,13 @@
 // glassbox view: the whole map. Reads map.json from the local server and draws the header, every
 // component as a card, every connection as an arrow with its label pill, and the gaps beside it.
-// The location hash (#/c/<component>) opens a component's panel beside the map.
-// Everything shown comes from the map; the logic lives in lib/ and is tested with Vitest.
+// The location hash opens a panel beside the map: a component's (#/c/<component>), a behaviour's
+// detail with its cited code and tests (#/c/<component>/b/<behaviour>), or a test's (#/t/<test>).
+// Everything shown comes from the map and /code; the logic lives in lib/ and is tested with Vitest.
+import { SHOWN_LINES, colourLines, lineSpan } from "./lib/code.js";
 import { layout } from "./lib/layout.js";
 import {
-  STATUSES, STATUS_MARK, cardConnections, componentHref, connectionGroups, countLabels, gapSections,
-  needsAttention, panelModel, parseRoute, pillLines, statusCounts,
+  STATUSES, STATUS_MARK, behaviourModel, cardConnections, codeProblem, componentHref, connectionGroups, countLabels, gapSections,
+  needsAttention, panelModel, parseRoute, pillLines, statusCounts, testEntries, testModel,
 } from "./lib/model.js";
 
 const app = /** @type {HTMLElement} */ (document.getElementById("app"));
@@ -198,7 +200,7 @@ function highlight(/** @type {string | null} */ id) {
   for (const g of app.querySelectorAll(".gaps a")) g.classList.toggle("lit", id !== null && g.getAttribute("data-c") === id);
 }
 
-/** Marks the card or gap the location hash opens; the open component's card keeps its accent ring. */
+/** Marks the card or gap the location hash opens; the open component's card keeps its accent ring (a behaviour's too). */
 function markOpened(/** @type {string | null} */ open) {
   const hash = location.hash;
   for (const a of app.querySelectorAll(".card, .gaps a")) {
@@ -249,8 +251,12 @@ function panel(/** @type {NonNullable<ReturnType<typeof panelModel>>} */ p, /** 
     const li = el(
       "li",
       { class: `beh ${b.status}${b.attention ? " warn" : ""}`, "data-b": b.id, ...(b.id === behaviour ? { "aria-current": "true" } : {}) },
-      el("div", { class: "r" }, chip(b.status, b.label), el("small", null, b.note)),
-      b.attention ? el("b", null, b.text) : el("span", null, b.text),
+      el(
+        "a",
+        { class: "bl", href: b.href },
+        el("span", { class: "r" }, chip(b.status, b.label), el("small", null, b.note)),
+        b.attention ? el("b", null, b.text) : el("span", null, b.text),
+      ),
     );
     list.append(li);
   }
@@ -272,22 +278,216 @@ function panel(/** @type {NonNullable<ReturnType<typeof panelModel>>} */ p, /** 
   );
 }
 
+/** /code's answer for each ref, asked once per page load: the code, or why it can't be shown. */
+const codeCache = new Map();
+
+/** @returns {Promise<{ ok: true, code: { path: string, startLine: number, endLine: number, text: string, stale: boolean } } | { ok: false, message: string }>} */
+function loadCode(/** @type {string} */ ref) {
+  if (!codeCache.has(ref)) {
+    codeCache.set(
+      ref,
+      (async () => {
+        let res;
+        try {
+          res = await fetch(`code?ref=${encodeURIComponent(ref)}`, { cache: "no-store" });
+        } catch {
+          return { ok: false, message: codeProblem(undefined, undefined) };
+        }
+        const body = await res.json().catch(() => undefined);
+        if (!res.ok || !body || typeof body.text !== "string") return { ok: false, message: codeProblem(res.status, body) };
+        return { ok: true, code: body };
+      })(),
+    );
+  }
+  return codeCache.get(ref);
+}
+
+/** The cited code as numbered, coloured lines; past SHOWN_LINES the rest waits behind a "more lines" button. */
+function codeBlock(/** @type {{ startLine: number, endLine: number, text: string }} */ code) {
+  const pre = el("pre", { class: "code", tabindex: "0" });
+  const lines = colourLines(code.text);
+  lines.forEach((tokens, n) => {
+    const t = el("span", { class: "t" });
+    for (const tok of tokens) t.append(tok.c === "" ? tok.t : el("span", { class: tok.c }, tok.t));
+    pre.append(el("div", { class: n < SHOWN_LINES ? "l" : "l rest" }, el("span", { class: "n", "aria-hidden": "true" }, String(code.startLine + n)), t));
+  });
+  if (lines.length > SHOWN_LINES) {
+    const rest = lines.length - SHOWN_LINES;
+    const from = code.startLine + SHOWN_LINES;
+    pre.append(el("button", { class: "more", type: "button", "data-more": "" }, `… ${rest} more ${rest === 1 ? "line" : "lines"} (${lineSpan(from, code.startLine + lines.length - 1).replace(/^lines? /, "")})`));
+  }
+  return pre;
+}
+
+/**
+ * One evidence ref with its code: a header with the file, lines and symbol, marked when it was
+ * filled from coverage or its code has changed since the map; the code loads from /code into it,
+ * or it says plainly why the code can't be shown.
+ */
+function refBlock(/** @type {ReturnType<typeof import("./lib/model.js").evidenceEntry>} */ e, /** @type {string} */ context) {
+  const slot = el("div", { class: "refslot", "data-ref": e.ref });
+  const lines = el("span", { class: "mono lines" }, "loading…");
+  const tags = el("span", { class: "tags" });
+  if (e.fromCoverage) tags.append(el("span", { class: "tag cov", title: "No one cited this code; it is the code the tests ran" }, "from coverage"));
+  const head = el("header", null, el("span", { class: "file mono" }, e.path), lines, el("span", { "aria-hidden": "true" }, "·"), el("span", { class: "mono" }, e.symbol), el("span", { class: "sp" }), tags);
+  const box = el("div", { class: "ref" }, head, el("p", { class: "loading" }, "Loading the code…"));
+  slot.append(box);
+  loadCode(e.ref).then((r) => {
+    if (!r.ok) {
+      slot.replaceChildren(
+        el(
+          "div",
+          { class: "cant", role: "note" },
+          el("b", null, "Can't show this code."),
+          " ",
+          el("span", { class: "mono" }, `${e.path}#${e.symbol}`),
+          e.fromCoverage ? " (from coverage)" : "",
+          `: ${r.message} ${context}`,
+        ),
+      );
+      return;
+    }
+    const code = r.code;
+    lines.replaceChildren(lineSpan(code.startLine, code.endLine));
+    const parts = [head];
+    if (code.stale) {
+      tags.append(el("span", { class: "tag stale", title: "The symbol's hash no longer matches the one the map cites" }, "⚠ code changed since the map"));
+      parts.push(
+        el(
+          "p",
+          { class: "warnbox" },
+          el("b", null, "This is today's code, not the code the map was made from."),
+          " It may no longer match what the map says or its test results. Run ",
+          el("code", null, "glassbox map"),
+          " again.",
+        ),
+      );
+    }
+    parts.push(codeBlock(code));
+    box.replaceChildren(...parts);
+  });
+  return slot;
+}
+
+/** A test's mark: a dot with its symbol, and its status as a word, both in the status colour. */
+const testMarks = (/** @type {{ status: string, symbol: string, word: string }} */ t) => [
+  el("span", { class: `dot ${t.status}`, "aria-hidden": "true" }, t.symbol),
+  el("span", { class: `st ${t.status}` }, t.word),
+];
+
+/** Each test or group a behaviour cites; a group opens to its cases. */
+function testList(/** @type {ReturnType<typeof testEntries>} */ entries) {
+  const out = el("div", { class: "tests" });
+  for (const t of entries) {
+    if (t.kind === "test") {
+      const [dot, word] = testMarks(/** @type {any} */ (t));
+      out.append(el("div", { class: "trow solo", "data-test": t.ref }, dot, el("span", { class: "tn mono" }, t.ref), word));
+      continue;
+    }
+    const g = /** @type {any} */ (t);
+    const summary = el(
+      "summary",
+      null,
+      el("span", { class: "chev", "aria-hidden": "true" }, "›"),
+      el(
+        "span",
+        { class: "tn" },
+        el("code", { class: "mono" }, g.ref),
+        el("small", null, g.size),
+        el("span", { class: "sumline" }, ...g.summary.map((/** @type {any} */ s) => chip(s.status, s.text))),
+      ),
+    );
+    const details = el("details", { class: `grp ${g.status}`, open: "", "data-test": g.ref }, summary);
+    if (g.cases.length === 0) details.append(el("div", { class: "trow none" }, "The map's tests hold no case in this group."));
+    for (const c of g.cases) {
+      const [dot, word] = testMarks(c);
+      details.append(el("div", { class: "trow" }, dot, el("span", { class: "tn mono", title: c.id }, c.name), word));
+    }
+    out.append(details);
+  }
+  return out;
+}
+
+/** The breadcrumb of a panel deeper than a component's: Map › … › here, and Close. */
+function crumbTo(/** @type {(Node | string)[]} */ middle, /** @type {string} */ here) {
+  const close = el("button", { class: "x", type: "button", "data-close": "" }, "Close ", el("kbd", { class: "kb" }, "Esc"), el("span", { class: "xs", "aria-hidden": "true" }, "✕"));
+  return el(
+    "nav",
+    { class: `crumb${middle.length > 0 ? " deep" : ""}`, "aria-label": "Where you are" },
+    el("a", { href: "#/", "data-close": "", class: "tomap" }, el("span", { class: "back", "aria-hidden": "true" }, "‹ "), "Map"),
+    el("span", { class: "sep", "aria-hidden": "true" }, "›"),
+    ...middle,
+    el("span", { class: "here", "aria-current": "page", title: here }, here),
+    close,
+  );
+}
+
+/** A behaviour's detail: its words and mark, the code it cites and the tests that check it. */
+function behaviourPanel(/** @type {NonNullable<ReturnType<typeof behaviourModel>>} */ b) {
+  const crumb = crumbTo(
+    [
+      el("a", { href: b.component.href, class: "up" }, el("span", { class: "back", "aria-hidden": "true" }, "‹ "), b.component.name),
+      el("span", { class: "sep", "aria-hidden": "true" }, "›"),
+    ],
+    b.text,
+  );
+  const code = el("div", { class: "refs" });
+  for (const e of b.evidence) code.append(refBlock(e, "The tests below are still the map's record. Check the repo is the one the map was made from."));
+  if (b.evidence.length === 0) code.append(el("p", { class: "none" }, "The map cites no code for this behaviour."));
+  return el(
+    "aside",
+    { class: "drawer detail", "aria-labelledby": "panel-title", "data-c": b.component.id, "data-b": b.id },
+    crumb,
+    el("h2", { class: "bt", id: "panel-title" }, b.text),
+    el("span", { class: `chip big ${b.status}` }, b.headline),
+    el("h3", { class: "sh" }, "The code it is about"),
+    code,
+    b.fromCoverage ? el("p", { class: "note" }, "From coverage: the map does not say this code checks the behaviour. The tests listed below ran it.") : null,
+    el("h3", { class: "sh" }, "Tests that check it ", el("span", null, String(b.tests.length))),
+    b.tests.length > 0
+      ? testList(b.tests)
+      : el("div", { class: "nobox" }, el("b", null, "No test checks this behaviour."), " It is read from the code only, so a change here could break it without any test noticing."),
+  );
+}
+
+/** A test's detail (a test that verifies nothing stated): its name, status, what it verifies and the code it ran. */
+function testPanel(/** @type {NonNullable<ReturnType<typeof testModel>>} */ t) {
+  const code = el("div", { class: "refs" });
+  for (const e of t.covers) code.append(refBlock(e, "Check the repo is the one the map was made from."));
+  if (t.covers.length === 0) code.append(el("p", { class: "none" }, t.result === "skipped" ? "It was skipped, so it ran no code." : "The map records no code this test ran."));
+  const verifies = t.verifies.length === 0
+    ? el("div", { class: "nobox" }, el("b", null, "This test verifies nothing the map states."), " It runs the code below, but no behaviour in the map says what it checks.")
+    : el("ul", { class: "vlist" }, ...t.verifies.map((v) => el("li", null, v.href ? el("a", { href: v.href }, v.text) : v.text)));
+  return el(
+    "aside",
+    { class: "drawer detail", "aria-labelledby": "panel-title", "data-t": t.id },
+    crumbTo([], "Test"),
+    el("h2", { class: "bt", id: "panel-title" }, t.name),
+    el("p", { class: "file mono" }, t.file),
+    el("span", { class: `chip big ${t.status}` }, `${t.symbol} ${t.word}`),
+    el("h3", { class: "sh" }, "Behaviours it verifies ", el("span", null, String(t.verifies.length))),
+    verifies,
+    el("h3", { class: "sh" }, "The code it runs ", el("span", null, String(t.covers.length))),
+    code,
+  );
+}
+
 /** The page's state: the map, the route the panel shows and the route before it. */
 const state = { /** @type {any} */ map: null, /** @type {ReturnType<typeof parseRoute>} */ route: { view: "map" }, fromMap: false, drawn: false };
 
-/** Draws what the location hash opens: the whole map, or the map with a component's panel beside it. */
+/** Draws what the location hash opens: the whole map, or the map with a panel beside it. */
 function render(/** @type {{ focus: boolean }} */ { focus }) {
   const before = state.route;
   const route = parseRoute(location.hash, state.map);
   state.route = route;
   // A link that opens straight to a panel has no map behind it in this tab's history to go back to.
-  if (route.view === "component" && (before.view === "map" || before.id !== route.id)) state.fromMap = state.drawn && before.view === "map";
+  if (route.view !== "map" && JSON.stringify(route) !== JSON.stringify(before)) state.fromMap = state.drawn && before.view === "map";
   state.drawn = true;
   const body = /** @type {HTMLElement} */ (app.querySelectorAll(".body")[0]);
   const slot = /** @type {HTMLElement} */ (app.querySelectorAll(".panelslot")[0]);
   const open = route.view === "component" ? route.id : null;
   markOpened(open);
-  body.classList.toggle("open", open !== null);
+  body.classList.toggle("open", route.view !== "map");
   if (route.view === "map") {
     slot.replaceChildren();
     if (focus && before.view === "component") {
@@ -296,18 +496,28 @@ function render(/** @type {{ focus: boolean }} */ { focus }) {
     }
     return;
   }
-  const next = panel(/** @type {NonNullable<ReturnType<typeof panelModel>>} */ (panelModel(state.map, route.id)), route.behaviour);
-  // Moving from one component to another swaps the panel in place; only opening it slides it in.
-  next.classList.toggle("still", before.view === "component");
+  let next;
+  if (route.view === "test") next = testPanel(/** @type {NonNullable<ReturnType<typeof testModel>>} */ (testModel(state.map, route.id)));
+  else if (route.behaviour !== undefined) next = behaviourPanel(/** @type {NonNullable<ReturnType<typeof behaviourModel>>} */ (behaviourModel(state.map, route.id, route.behaviour)));
+  else {
+    // Back from a behaviour's detail to its component marks the behaviour it came from.
+    const from = before.view === "component" && before.id === route.id ? before.behaviour : undefined;
+    next = panel(/** @type {NonNullable<ReturnType<typeof panelModel>>} */ (panelModel(state.map, route.id)), from);
+  }
+  // Moving within the panel swaps it in place; only opening it slides it in.
+  next.classList.toggle("still", before.view !== "map");
   slot.replaceChildren(next);
   const marked = [...next.querySelectorAll(".beh")].find((b) => b.getAttribute("aria-current") === "true");
   if (marked && typeof marked.scrollIntoView === "function") marked.scrollIntoView({ block: "nearest" });
-  if (focus) /** @type {HTMLElement} */ (next.querySelectorAll(".x")[0]).focus();
+  if (!focus) return;
+  // Back from a behaviour, focus goes to its row; otherwise to Close.
+  const link = marked?.querySelectorAll(".bl")[0];
+  /** @type {HTMLElement} */ (link ?? next.querySelectorAll(".x")[0]).focus();
 }
 
 /** Esc, Close and the "Map" link return to the map: one step back when the panel was opened from it. */
 function closePanel() {
-  if (state.route.view !== "component") return;
+  if (state.route.view === "map") return;
   if (state.fromMap) history.back();
   else location.hash = "#/";
 }
@@ -329,8 +539,15 @@ function wire() {
   app.addEventListener("focusout", off);
   window.addEventListener("hashchange", () => render({ focus: true }));
   app.addEventListener("click", (e) => {
+    const more = e.target instanceof Element ? e.target.closest("[data-more]") : null;
+    if (more) {
+      const pre = /** @type {HTMLElement | null} */ (more.closest("pre"));
+      pre?.classList.add("all");
+      pre?.focus();
+      return;
+    }
     const t = e.target instanceof Element ? e.target.closest("[data-close]") : null;
-    if (!t || state.route.view !== "component") return;
+    if (!t || state.route.view === "map") return;
     e.preventDefault();
     closePanel();
   });
