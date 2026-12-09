@@ -215,10 +215,21 @@ The page opens on the whole map. Everything on it comes from map.yaml:
 - **Arrows:** one curved arrow per pair of components that have a connection, with a label pill that lists what each connection between them `carries`. A component sits below every component that sends to it (a cycle is broken in id order), and each row is ordered by its neighbours with ties broken by id, so the same map is drawn the same way on every load.
 - **Gaps,** beside the map (first, on a phone): every gap by kind, in this order: behaviours no test checks, tests that verify nothing stated, code no test runs, evidence whose code has changed, and open questions; then the files in no component. The first two kinds always show, saying "None found" when they are empty. The others show only when they have entries.
 - **Hover or focus** a card to light its arrows and the gaps that name it and dim what isn't connected to it. Hover a gap to light the card it names: a behaviour's component, or the component whose code holds the gap's ref.
-- **Keyboard:** every card and gap is a link, so Tab reaches it and Enter opens it. A card opens `#/c/<component>`, a behaviour gap `#/c/<component>/b/<behaviour>`, and a gap that names no component `#/gap/<n>`. For now, opening one only marks it as opened: the panel those routes open comes later.
+- **Keyboard:** every card and gap is a link, so Tab reaches it and Enter opens it. A card opens `#/c/<component>`, a behaviour gap `#/c/<component>/b/<behaviour>`, and a gap that names no component `#/gap/<n>`.
 - Light and dark themes follow the system setting. Motion is at most 0.25 s and is off under `prefers-reduced-motion`. A phone gets the components as a list, each with whom it sends to and is used by.
 
-The page is plain browser modules, CSS and HTML, with no framework, web font or dependency: [`viewer/app.js`](viewer/app.js) draws it, [`viewer/style.css`](viewer/style.css) styles it, and the logic is in [`viewer/lib/`](viewer/lib/): counts, connection groups and gaps in `model.js`, and the layout in `layout.js`. `test/viewer.test.ts` tests the logic, and `test/viewer-page.test.ts` runs `app.js` on a small stand-in for the DOM. On ufo, `test/ufo.test.ts` checks that the layout and gaps list cover every component, connection, gap and unassigned file in its map.
+### A component's panel
+
+Clicking a card, or a gap that names a component, opens that component's panel beside the map (the map shrinks to make room; on a phone the panel fills the screen). It shows:
+
+- the component's name, summary, counts by status and its bar;
+- **Goes in → comes out:** its inputs and outputs by plain name and type, as an in → component → out strip;
+- **Connections:** each connection it sends and each it is used by, with what it carries, each a link to the component at the other end;
+- **Behaviours:** every behaviour with its mark in words, symbol and colour (`✓ Verified`, `✗ Failing`, `– Skipped`, `! Unverified`) and how many tests check it; unverified first, then failing and skipped, then verified, in map order within each.
+
+The clicked card keeps an accent ring while its panel is open. The open component is in the URL (`#/c/<component>`), so a link opens straight to it and the browser's Back button closes it. Esc, Close and the "Map" link return to the map: a step back in history when the panel was opened from the map, else to `#/`. A behaviour gap's route, `#/c/<component>/b/<behaviour>`, opens the component's panel with that behaviour outlined. A route to a component the map doesn't have shows the map.
+
+The page is plain browser modules, CSS and HTML, with no framework, web font or dependency: [`viewer/app.js`](viewer/app.js) draws it, [`viewer/style.css`](viewer/style.css) styles it, and the logic is in [`viewer/lib/`](viewer/lib/): counts, connection groups, gaps, routes and the panel's contents in `model.js`, and the layout in `layout.js`. `test/viewer.test.ts` tests the logic, and `test/viewer-page.test.ts` runs `app.js` on a small stand-in for the DOM. On ufo, `test/ufo.test.ts` checks that the layout and gaps list cover every component, connection, gap and unassigned file in its map, and that Query strings' panel lists its behaviours from map.yaml with the prototype-keys one first and unverified.
 
 ## Tests
 

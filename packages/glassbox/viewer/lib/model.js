@@ -159,6 +159,100 @@ export function gapSections(map) {
 }
 
 /**
+ * What the location hash opens: the whole map, or a component's panel (with the behaviour a
+ * `#/c/<c>/b/<b>` route names). A route to a component the map doesn't have opens the map.
+ * @param {string} hash
+ * @param {{ components: { id: string }[] }} map
+ * @returns {{ view: "map" } | { view: "component", id: string, behaviour?: string }}
+ */
+export function parseRoute(hash, map) {
+  const m = /^#\/c\/([^/]+)(?:\/b\/([^/]+))?\/?$/.exec(hash);
+  if (!m) return { view: "map" };
+  let id;
+  let behaviour;
+  try {
+    id = decodeURIComponent(/** @type {string} */ (m[1]));
+    behaviour = m[2] === undefined ? undefined : decodeURIComponent(m[2]);
+  } catch {
+    return { view: "map" };
+  }
+  if (!map.components.some((c) => c.id === id)) return { view: "map" };
+  return behaviour === undefined ? { view: "component", id } : { view: "component", id, behaviour };
+}
+
+/** The order the panel lists behaviours in: the ones that need attention first. */
+export const PANEL_ORDER = /** @type {const} */ (["unverified", "failing", "skipped", "verified"]);
+
+/** What carries says, as the rest of a sentence: "Each key" becomes "each key", "URL text" stays. */
+const midSentence = (/** @type {string} */ s) => (/^[A-Z](?![A-Z])/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+
+/**
+ * Everything a component's panel shows, from map.json alone: its summary, counts, inputs and
+ * outputs, every connection in and out (sends first, each linking to the other component), and its
+ * behaviours with their marks, unverified, failing and skipped before verified, map order within each.
+ * @param {any} map
+ * @param {string} id
+ */
+export function panelModel(map, id) {
+  /** @type {any} */
+  const c = map.components.find((/** @type {any} */ x) => x.id === id);
+  if (!c) return undefined;
+  const names = new Map(map.components.map((/** @type {any} */ x) => [x.id, x.name]));
+  const counts = statusCounts(c.behaviours);
+  const byId = (/** @type {any} */ a, /** @type {any} */ b) => compare(a.id, b.id);
+  /** @type {any[]} */
+  const conns = map.connections.filter((/** @type {any} */ k) => names.has(k.from) && names.has(k.to));
+  const line = (/** @type {any} */ k, /** @type {"out" | "in"} */ dir) => {
+    const other = dir === "out" ? k.to : k.from;
+    return {
+      id: k.id,
+      dir,
+      symbol: dir === "out" ? "→" : "←",
+      verb: dir === "out" ? "Sends to" : "Used by",
+      other,
+      otherName: names.get(other) ?? other,
+      carries: midSentence(k.carries),
+      type: k.type,
+      href: componentHref(other),
+    };
+  };
+  const rank = (/** @type {string} */ s) => {
+    const i = PANEL_ORDER.indexOf(/** @type {any} */ (s));
+    return i === -1 ? PANEL_ORDER.length : i;
+  };
+  const behaviours = c.behaviours
+    .map((/** @type {any} */ b, /** @type {number} */ i) => ({ b, i }))
+    .sort((/** @type {any} */ x, /** @type {any} */ y) => rank(x.b.status) - rank(y.b.status) || x.i - y.i)
+    .map(({ b }) => {
+      const mark = STATUS_MARK[/** @type {keyof typeof STATUS_MARK} */ (b.status)];
+      const tests = b.verified_by.length;
+      const word = mark ? mark.word.charAt(0).toUpperCase() + mark.word.slice(1) : b.status;
+      return {
+        id: b.id,
+        status: b.status,
+        label: mark ? `${mark.symbol} ${word}` : word,
+        text: b.text,
+        note: b.status === "unverified" || tests === 0 ? "No test checks this behaviour" : `${tests} ${tests === 1 ? "test" : "tests"}`,
+        attention: b.status === "unverified" || b.status === "failing",
+      };
+    });
+  return {
+    id: c.id,
+    name: c.name,
+    summary: c.summary,
+    counts,
+    labels: countLabels(counts),
+    inputs: c.inputs.map((/** @type {any} */ p) => ({ id: p.id, name: p.name, type: p.type })),
+    outputs: c.outputs.map((/** @type {any} */ p) => ({ id: p.id, name: p.name, type: p.type })),
+    connections: [
+      ...conns.filter((k) => k.from === id).sort(byId).map((k) => line(k, "out")),
+      ...conns.filter((k) => k.to === id && k.from !== id).sort(byId).map((k) => line(k, "in")),
+    ],
+    behaviours,
+  };
+}
+
+/**
  * Who a component sends to and is used by, for the list on each card (the phone's view of the arrows).
  * @param {ReturnType<typeof connectionGroups>} groups
  * @param {string} id

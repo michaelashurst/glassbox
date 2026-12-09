@@ -52,6 +52,9 @@ class FakeElement {
     return this.children.map((c) => (typeof c === "string" ? c : c.textContent)).join("");
   }
   addEventListener() {}
+  focus() {
+    focused = this;
+  }
   get all(): FakeElement[] {
     return this.children.flatMap((c) => (typeof c === "string" ? [] : [c, ...c.all]));
   }
@@ -72,16 +75,31 @@ const stub = (id: string, name: string): MapComponent => ({ id, name, summary: `
 const map: GlassboxMap = parseMapText(readFileSync(path.join(here, "fixtures", "map", "ufo-query-strings.map.yaml"), "utf8"));
 map.components.push(stub("text-encoding", "Text encoding"), stub("url-helpers", "URL helpers"), stub("url-object", "URL object"));
 
+let focused: FakeElement | null = null;
 const app = new FakeElement("main");
+const listeners: Record<string, (e: unknown) => void> = {};
+const location = { hash: "#/c/query-strings" };
+const history = { back: vi.fn() };
+/** The browser moving to `hash`, as a link, Back or a typed URL does. */
+const go = (hash: string) => {
+  location.hash = hash;
+  listeners.hashchange!({});
+};
+const pressEsc = () => listeners.keydown!({ key: "Escape", defaultPrevented: false });
+const panel = () => app.querySelectorAll(".drawer")[0];
+const card = (id: string) => app.querySelectorAll(".mapwrap .card").find((e) => e.getAttribute("data-c") === id)!;
+
 beforeAll(async () => {
   vi.stubGlobal("document", {
     title: "",
     getElementById: (id: string) => (id === "app" ? app : null),
     createElement: (tag: string) => new FakeElement(tag),
     createElementNS: (_ns: string, tag: string) => new FakeElement(tag),
+    addEventListener: (type: string, f: (e: unknown) => void) => (listeners[type] = f),
   });
-  vi.stubGlobal("window", { addEventListener() {} });
-  vi.stubGlobal("location", { hash: "#/c/query-strings" });
+  vi.stubGlobal("window", { addEventListener: (type: string, f: (e: unknown) => void) => (listeners[type] = f) });
+  vi.stubGlobal("location", location);
+  vi.stubGlobal("history", history);
   vi.stubGlobal("Element", FakeElement);
   vi.stubGlobal("fetch", async () => ({ ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(map)) }));
   await import("../viewer/app.js");
@@ -139,5 +157,81 @@ describe("viewer/app.js on a map", () => {
     expect(links[0]!.getAttribute("data-c")).toBe("query-strings");
     expect(gaps.textContent).toContain("None found in unjs/ufo.");
     expect(gaps.textContent).toContain("src/index.ts");
+  });
+});
+
+describe("viewer/app.js's component panel", () => {
+  it("opens straight to Query strings from a link, beside the map, with its card highlighted", () => {
+    const p = panel()!;
+    expect(p.getAttribute("data-c")).toBe("query-strings");
+    expect(app.querySelectorAll(".body")[0]!.classList.contains("open")).toBe(true);
+    expect(card("query-strings").classList.contains("sel")).toBe(true);
+    expect(card("url-helpers").classList.contains("sel")).toBe(false);
+    expect(p.querySelectorAll("h2")[0]!.textContent).toBe("Query strings");
+    expect(p.querySelectorAll(".sum")[0]!.textContent).toBe("Converts between query strings and key-value objects.");
+    expect(p.querySelectorAll(".cnt")[0]!.textContent).toBe("✓ 5 verified! 1 unverified");
+  });
+
+  it("draws the inputs and outputs as an in → component → out strip, by plain name and type", () => {
+    const [inBox, mid, outBox] = panel()!.querySelectorAll(".strip")[0]!.children as FakeElement[];
+    expect(inBox!.textContent).toBe("InQuery objectQueryObject = Record<string, QueryValue | QueryValue[]>Query stringstring (optional, default \"\")");
+    expect(mid!.textContent).toBe("Query strings");
+    expect(outBox!.textContent).toBe("OutQuery values by keyT extends ParsedQuery = Record<string, string | string[]>Encoded query stringstring");
+  });
+
+  it("lists its connections in and out with what they carry, each a link to that component", () => {
+    const links = panel()!.querySelectorAll(".cx");
+    expect(links.map((a) => [a.getAttribute("href"), a.textContent])).toEqual([
+      ["#/c/text-encoding", "→Sends to Text encoding: each query key and value to be decoded›"],
+      ["#/c/text-encoding", "→Sends to Text encoding: each query key and value to be escaped›"],
+      ["#/c/url-helpers", "←Used by URL helpers: a URL's query to read as an object, and an object to write back as a query›"],
+      ["#/c/url-object", "←Used by URL object: the URL's query, read when the object is made and written back for its search text›"],
+    ]);
+  });
+
+  it("lists every behaviour from the map with its mark in words, symbol and colour, the prototype-keys one first and unverified", () => {
+    const items = panel()!.querySelectorAll(".beh");
+    expect(items.length).toBe(6);
+    expect(items[0]!.getAttribute("data-b")).toBe("query-strings/drops-prototype-keys");
+    expect(items[0]!.className).toBe("beh unverified warn");
+    expect(items[0]!.querySelectorAll(".chip")[0]!.className).toBe("chip unverified");
+    expect(items[0]!.textContent).toBe("! UnverifiedNo test checks this behaviourDrops the special keys '__proto__' and 'constructor' to prevent prototype pollution.");
+    for (const b of items.slice(1)) expect(b.querySelectorAll(".chip")[0]!.textContent).toBe("✓ Verified");
+  });
+
+  it("moves to another component from a connection, and Esc goes to the map when the panel was opened by a link", () => {
+    go("#/c/text-encoding");
+    expect(panel()!.getAttribute("data-c")).toBe("text-encoding");
+    expect(panel()!.classList.contains("still")).toBe(true);
+    expect(card("text-encoding").classList.contains("sel")).toBe(true);
+    expect(card("query-strings").classList.contains("sel")).toBe(false);
+    expect(focused?.className).toBe("x");
+    pressEsc();
+    expect(history.back).not.toHaveBeenCalled();
+    expect(location.hash).toBe("#/");
+    listeners.hashchange!({});
+    expect(panel()).toBeUndefined();
+    expect(app.querySelectorAll(".body")[0]!.classList.contains("open")).toBe(false);
+    expect(app.querySelectorAll(".card").some((c) => c.classList.contains("sel"))).toBe(false);
+    expect(focused?.getAttribute("data-c")).toBe("text-encoding");
+  });
+
+  it("opens from a card on the map, and Esc steps back to it; a behaviour gap opens its component with that behaviour marked", () => {
+    go("#/c/url-helpers");
+    expect(panel()!.getAttribute("data-c")).toBe("url-helpers");
+    expect(panel()!.classList.contains("still")).toBe(false);
+    pressEsc();
+    expect(history.back).toHaveBeenCalledTimes(1);
+    go("#/");
+    expect(panel()).toBeUndefined();
+    pressEsc();
+    expect(history.back).toHaveBeenCalledTimes(1);
+
+    go("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys");
+    expect(panel()!.getAttribute("data-c")).toBe("query-strings");
+    const marked = panel()!.querySelectorAll(".beh").filter((b) => b.getAttribute("aria-current") === "true");
+    expect(marked.map((b) => b.getAttribute("data-b"))).toEqual(["query-strings/drops-prototype-keys"]);
+    go("#/c/no-such-component");
+    expect(panel()).toBeUndefined();
   });
 });
