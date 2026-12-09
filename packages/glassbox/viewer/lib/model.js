@@ -98,6 +98,9 @@ export const componentHref = (/** @type {string} */ id) => `#/c/${encodeURICompo
 export const behaviourHref = (/** @type {string} */ component, /** @type {string} */ behaviour) =>
   `#/c/${encodeURIComponent(component)}/b/${encodeURIComponent(behaviour)}`;
 
+/** The route a test opens (a test that verifies nothing stated, from the gaps list). */
+export const testHref = (/** @type {string} */ id) => `#/t/${encodeURIComponent(id)}`;
+
 /**
  * The gaps list: a section per kind (see GAP_KINDS), then the files in no component. Each item has
  * its `component` (for highlighting), the `href` it opens, a `who` line, its `text`, a `note` and
@@ -124,7 +127,9 @@ export function gapSections(map) {
     }
     if (gap.kind === "test-verifies-nothing-stated") {
       const test = tests.get(gap.ref);
-      return { ...base, text: test ? `${test.file} › ${test.name}` : gap.ref, mono: false };
+      return test
+        ? { ...base, text: `${test.file} › ${test.name}`, mono: false, href: testHref(test.id) }
+        : { ...base, text: gap.ref, mono: false };
     }
     if (gap.kind === "open-question") {
       return { ...base, text: gap.note, note: gap.ref === undefined ? undefined : gap.ref, noteMono: gap.ref !== undefined };
@@ -159,13 +164,24 @@ export function gapSections(map) {
 }
 
 /**
- * What the location hash opens: the whole map, or a component's panel (with the behaviour a
- * `#/c/<c>/b/<b>` route names). A route to a component the map doesn't have opens the map.
+ * What the location hash opens: the whole map, a component's panel, a behaviour's detail in that
+ * panel (`#/c/<c>/b/<b>`), or a test's (`#/t/<test id>`). A route to a component or test the map
+ * doesn't have opens the map; one to a behaviour the component doesn't have opens the component.
  * @param {string} hash
- * @param {{ components: { id: string }[] }} map
- * @returns {{ view: "map" } | { view: "component", id: string, behaviour?: string }}
+ * @param {{ components: { id: string, behaviours?: { id: string }[] }[], tests?: { id: string }[] }} map
+ * @returns {{ view: "map" } | { view: "component", id: string, behaviour?: string } | { view: "test", id: string }}
  */
 export function parseRoute(hash, map) {
+  const t = /^#\/t\/([^/]+)\/?$/.exec(hash);
+  if (t) {
+    let id;
+    try {
+      id = decodeURIComponent(/** @type {string} */ (t[1]));
+    } catch {
+      return { view: "map" };
+    }
+    return (map.tests ?? []).some((x) => x.id === id) ? { view: "test", id } : { view: "map" };
+  }
   const m = /^#\/c\/([^/]+)(?:\/b\/([^/]+))?\/?$/.exec(hash);
   if (!m) return { view: "map" };
   let id;
@@ -176,8 +192,10 @@ export function parseRoute(hash, map) {
   } catch {
     return { view: "map" };
   }
-  if (!map.components.some((c) => c.id === id)) return { view: "map" };
-  return behaviour === undefined ? { view: "component", id } : { view: "component", id, behaviour };
+  const c = map.components.find((x) => x.id === id);
+  if (!c) return { view: "map" };
+  const known = behaviour !== undefined && (c.behaviours ?? []).some((b) => b.id === behaviour);
+  return known ? { view: "component", id, behaviour: /** @type {string} */ (behaviour) } : { view: "component", id };
 }
 
 /** The order the panel lists behaviours in: the ones that need attention first. */
@@ -229,6 +247,7 @@ export function panelModel(map, id) {
       const word = mark ? mark.word.charAt(0).toUpperCase() + mark.word.slice(1) : b.status;
       return {
         id: b.id,
+        href: behaviourHref(c.id, b.id),
         status: b.status,
         label: mark ? `${mark.symbol} ${word}` : word,
         text: b.text,
@@ -250,6 +269,143 @@ export function panelModel(map, id) {
     ],
     behaviours,
   };
+}
+
+/** Each test result as a symbol, a word and a colour class (the behaviour status it rolls up to). */
+export const TEST_MARK = {
+  passed: { symbol: "✓", word: "Passed", status: "verified" },
+  failed: { symbol: "✗", word: "Failed", status: "failing" },
+  skipped: { symbol: "–", word: "Skipped", status: "skipped" },
+};
+
+/** What a test's mark says when its status is not one the map knows, or the map has no such test. */
+const UNKNOWN_TEST = { symbol: "?", word: "Not in the map's tests", status: "unverified" };
+
+const testMark = (/** @type {string} */ s) => TEST_MARK[/** @type {keyof typeof TEST_MARK} */ (s)] ?? UNKNOWN_TEST;
+
+/** The headline mark of a behaviour's detail: its status in a symbol and a sentence. */
+export const BEHAVIOUR_HEADLINE = {
+  verified: "✓ Verified: every test that checks it passes",
+  failing: "✗ Failing: a test fails",
+  skipped: "– Skipped: every test that checks it is skipped",
+  unverified: "! Unverified: no test checks it",
+};
+
+/** Failed first, then skipped, then passed: the cases that need attention head a group. */
+const TEST_ORDER = ["failed", "skipped", "passed"];
+
+/**
+ * The tests a `verified_by` ref stands for in the map's `tests`: the one test with that id, or for a
+ * group, `<file>::<describe path> › *`, every test in that file whose name starts `<describe path> › `.
+ * @param {{ tests: any[] }} map
+ * @param {string} ref
+ */
+export function expandTestRef(map, ref) {
+  const group = /^(.*?)::(.*) › \*$/.exec(ref);
+  if (!group) return { group: false, tests: map.tests.filter((t) => t.id === ref) };
+  const [, file, path] = /** @type {string[]} */ (group);
+  return { group: true, tests: map.tests.filter((t) => t.file === file && String(t.name).startsWith(`${path} › `)) };
+}
+
+/** One test as a row: its name, file, status as a word, symbol and colour. */
+const testRow = (/** @type {any} */ t) => {
+  const mark = testMark(t.status);
+  return { id: t.id, name: t.name, file: t.file, result: t.status, symbol: mark.symbol, word: mark.word, status: mark.status };
+};
+
+/**
+ * Each test or group a behaviour cites, as the detail lists it. A group has its cases (failed,
+ * skipped, then passed, map order within each), how many there are and how many passed, failed and
+ * skipped, counted from the map's tests; a ref the map's tests don't hold is marked so.
+ * @param {any} map
+ * @param {readonly string[]} refs
+ */
+export function testEntries(map, refs) {
+  return refs.map((ref) => {
+    const { group, tests } = expandTestRef(map, ref);
+    if (!group) {
+      const t = tests[0];
+      return t ? { kind: "test", ref, ...testRow(t) } : { kind: "test", ref, id: ref, name: ref, file: "", result: "missing", ...UNKNOWN_TEST };
+    }
+    const counts = { passed: 0, failed: 0, skipped: 0 };
+    for (const t of tests) if (t.status in counts) counts[/** @type {keyof typeof counts} */ (t.status)]++;
+    const rank = (/** @type {any} */ t) => (TEST_ORDER.indexOf(t.status) + 4) % 4;
+    const cases = tests.map((t, i) => ({ t, i })).sort((a, b) => rank(a.t) - rank(b.t) || a.i - b.i).map(({ t }) => testRow(t));
+    const status = counts.failed > 0 ? "failing" : cases.length > 0 && counts.skipped === cases.length ? "skipped" : cases.length > 0 ? "verified" : "unverified";
+    const order = counts.failed > 0 ? /** @type {const} */ (["failed", "passed", "skipped"]) : /** @type {const} */ (["passed", "failed", "skipped"]);
+    const summary = order.map((s) => ({
+      status: counts[s] > 0 ? TEST_MARK[s].status : "skipped",
+      text: `${counts[s] > 0 ? `${TEST_MARK[s].symbol} ` : ""}${counts[s]} ${s}`,
+    }));
+    return { kind: "group", ref, name: ref, status, cases, counts, summary, size: `group · ${cases.length} ${cases.length === 1 ? "case" : "cases"}` };
+  });
+}
+
+/** An evidence ref as the detail heads its code: file, symbol, and whether it was filled from coverage. */
+export function evidenceEntry(/** @type {string} */ ref, /** @type {readonly string[]} */ fromCoverage) {
+  const name = refName(ref);
+  const hash = name.indexOf("#");
+  return {
+    ref,
+    path: hash < 0 ? name : name.slice(0, hash),
+    symbol: hash < 0 ? "" : name.slice(hash + 1),
+    fromCoverage: fromCoverage.includes(ref),
+  };
+}
+
+/**
+ * Everything a behaviour's detail shows, from map.json alone: the component it belongs to (for the
+ * breadcrumb), its words and status, each evidence ref (the code comes from /code), and each test
+ * or group in `verified_by`. Undefined when the component or behaviour isn't in the map.
+ * @param {any} map
+ * @param {string} componentId
+ * @param {string} behaviourId
+ */
+export function behaviourModel(map, componentId, behaviourId) {
+  const c = map.components.find((/** @type {any} */ x) => x.id === componentId);
+  const b = c?.behaviours.find((/** @type {any} */ x) => x.id === behaviourId);
+  if (!b) return undefined;
+  const fromCoverage = b.fromCoverage ?? [];
+  return {
+    id: b.id,
+    component: { id: c.id, name: c.name, href: componentHref(c.id) },
+    text: b.text,
+    status: b.status,
+    headline: BEHAVIOUR_HEADLINE[/** @type {keyof typeof BEHAVIOUR_HEADLINE} */ (b.status)] ?? b.status,
+    evidence: b.evidence.map((/** @type {string} */ r) => evidenceEntry(r, fromCoverage)),
+    fromCoverage: fromCoverage.length > 0,
+    tests: testEntries(map, b.verified_by),
+  };
+}
+
+/**
+ * What a test's detail shows (a test that verifies nothing stated, from the gaps list): its name,
+ * file, status, the behaviours it verifies and the code it covers. Undefined when the map has no such test.
+ * @param {any} map
+ * @param {string} id
+ */
+export function testModel(map, id) {
+  const t = map.tests.find((/** @type {any} */ x) => x.id === id);
+  if (!t) return undefined;
+  const names = new Map(map.components.flatMap((/** @type {any} */ c) => c.behaviours.map((/** @type {any} */ b) => [b.id, { text: b.text, href: behaviourHref(c.id, b.id) }])));
+  return {
+    ...testRow(t),
+    verifies: (t.verifies ?? []).map((/** @type {string} */ v) => ({ id: v, ...(names.get(v) ?? { text: v, href: undefined }) })),
+    covers: t.covers.map((/** @type {string} */ r) => evidenceEntry(r, [])),
+  };
+}
+
+/**
+ * What the detail says when a ref's code can't be shown: the reason /code gave (without its
+ * "The code can't be loaded:" lead), or that the server isn't answering.
+ * @param {number | undefined} status the HTTP status, or undefined when the request failed
+ * @param {{ error?: string } | undefined} body
+ */
+export function codeProblem(status, body) {
+  if (status === undefined) return "The glassbox view server isn't answering: start it again with `glassbox view`.";
+  const said = (body?.error ?? "").replace(/^The code can't be loaded:\s*/, "").trim();
+  if (said !== "") return said;
+  return `The server answered ${status}.`;
 }
 
 /**

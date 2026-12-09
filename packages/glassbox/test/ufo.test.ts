@@ -17,8 +17,10 @@ import type { GlassboxMap } from "../src/map/map.ts";
 import type { ImportedName } from "../src/modules.ts";
 import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
+import { readCitedCode } from "../src/view/code.ts";
+import { citedRefs } from "../src/view/server.ts";
 import { layout } from "../viewer/lib/layout.js";
-import { connectionGroups, gapSections, panelModel, parseRoute } from "../viewer/lib/model.js";
+import { behaviourHref, behaviourModel, connectionGroups, gapSections, panelModel, parseRoute, testModel } from "../viewer/lib/model.js";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -458,6 +460,33 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         expect(p.inputs.map((i) => i.name)).toEqual(q.inputs.map((i) => i.name));
         expect(p.outputs.map((o) => o.name)).toEqual(q.outputs.map((o) => o.name));
         expect(p.connections.map((k) => k.id).sort()).toEqual(map.connections.filter((k) => k.from === q.id || k.to === q.id).map((k) => k.id).sort());
+      });
+
+      it("loads every behaviour's detail: each cited ref's code from the working copy, unchanged, and each test or group from the map's tests", () => {
+        const served = citedRefs(map);
+        for (const c of map.components) {
+          for (const b of c.behaviours) {
+            expect(parseRoute(behaviourHref(c.id, b.id), map), b.id).toEqual({ view: "component", id: c.id, behaviour: b.id });
+            const detail = behaviourModel(map, c.id, b.id)!;
+            expect(detail.evidence.length, b.id).toBeGreaterThan(0);
+            for (const e of detail.evidence) {
+              expect(served.has(e.ref), `${b.id} ${e.ref}`).toBe(true);
+              const got = readCitedCode(ufo, e.ref);
+              expect(got.stale, `${b.id} ${e.ref}`).toBe(false);
+              expect(got.text.length, `${b.id} ${e.ref}`).toBeGreaterThan(0);
+            }
+            expect(detail.tests.length, b.id).toBe(b.verified_by.length);
+            for (const t of detail.tests) {
+              if (t.kind === "group") expect((t as { cases: unknown[] }).cases.length, `${b.id} ${t.ref}`).toBeGreaterThan(0);
+              else expect((t as { result: string }).result, `${b.id} ${t.ref}`).not.toBe("missing");
+            }
+          }
+        }
+        for (const gap of map.gaps.filter((g) => g.kind === "test-verifies-nothing-stated")) {
+          const t = testModel(map, gap.ref!)!;
+          expect(t, gap.ref).toBeDefined();
+          for (const e of t.covers) expect(readCitedCode(ufo, e.ref).stale, `${gap.ref} ${e.ref}`).toBe(false);
+        }
       });
     });
   });
