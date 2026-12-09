@@ -141,8 +141,18 @@ describe("glassbox view: the server", () => {
     const r = await get(url);
     expect(r.status).toBe(200);
     expect(r.type).toBe("text/html; charset=utf-8");
-    expect(r.body).toContain("map.json");
+    expect(r.body).toContain('src="app.js"');
     expect(r.body).toContain("No map to show");
+  });
+
+  it("serves the page's script, its lib modules and its styles beside it", async () => {
+    const app = await get(`${url}app.js`);
+    expect(app.status).toBe(200);
+    expect(app.type).toBe("text/javascript; charset=utf-8");
+    expect(app.body).toContain("map.json");
+    expect((await get(`${url}lib/layout.js`)).type).toBe("text/javascript; charset=utf-8");
+    expect((await get(`${url}lib/model.js`)).status).toBe(200);
+    expect((await get(`${url}style.css`)).type).toBe("text/css; charset=utf-8");
   });
 
   it("answers 404 for a page that isn't there, and doesn't serve files outside the viewer", async () => {

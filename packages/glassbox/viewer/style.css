@@ -1,0 +1,178 @@
+/* glassbox view: the whole map. Tokens follow the signed-off mock-ups (screen 1); light and dark
+   follow the system setting. System fonts only, no web fonts. */
+:root {
+  color-scheme: light dark;
+  --bg1: #f4f7ff; --bg2: #e2e8fa; --bg3: #ece6fb; --dot: rgba(70, 90, 160, .22);
+  --glass: rgba(255, 255, 255, .64); --glass2: rgba(255, 255, 255, .88); --edge: rgba(255, 255, 255, .95);
+  --line: #7f8ba8; --ink: #141b2d; --mut: #4a566f; --acc: #4338ca; --accbg: rgba(67, 56, 202, .12);
+  --v: #0b6b3a; --vb: #1fa463; --vbg: rgba(31, 164, 99, .15);
+  --f: #b42318; --fb: #e5484d; --fbg: rgba(229, 72, 77, .13);
+  --s: #4b576d; --sb: #8795ad; --sbg: rgba(110, 125, 150, .18);
+  --u: #874900; --ub: #f0a017; --ubg: rgba(240, 160, 23, .2);
+  --sh: 0 1px 2px rgba(30, 40, 90, .08), 0 10px 28px rgba(30, 40, 90, .12);
+  --fast: .15s; --slow: .25s;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg1: #0a0e1c; --bg2: #141b38; --bg3: #1d1340; --dot: rgba(150, 170, 255, .15);
+    --glass: rgba(30, 38, 74, .58); --glass2: rgba(42, 52, 96, .78); --edge: rgba(255, 255, 255, .13);
+    --line: #7885ad; --ink: #eef1fb; --mut: #aeb8d8; --acc: #a9afff; --accbg: rgba(139, 147, 255, .18);
+    --v: #63dc96; --vb: #34c77b; --vbg: rgba(52, 199, 123, .17);
+    --f: #ff938c; --fb: #f2555a; --fbg: rgba(242, 85, 90, .17);
+    --s: #b4bed3; --sb: #7d8aa5; --sbg: rgba(140, 155, 185, .2);
+    --u: #ffc562; --ub: #f5a623; --ubg: rgba(245, 166, 35, .2);
+    --sh: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .4);
+  }
+}
+/* Without backdrop blur, glass is solid so text keeps its contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: #f8faff; --glass2: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --glass: #1c2446; --glass2: #26305a; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0s; --slow: 0s; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background: radial-gradient(800px 480px at 8% -8%, var(--bg3), transparent 60%),
+    radial-gradient(700px 480px at 100% 0, var(--accbg), transparent 62%),
+    linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(var(--dot) 1.2px, transparent 1.5px) 0 0 / 22px 22px;
+}
+body > * { position: relative; }
+code, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--mut); }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 13px 22px; background: var(--glass); border-bottom: 1px solid var(--edge);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.top .nm { font-weight: 700; letter-spacing: -.01em; font-size: 16px; }
+.top .repo { color: var(--mut); }
+.sha { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--sbg); color: var(--s); }
+.meter { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--mut); }
+.meter b { color: var(--ink); font-size: 15px; }
+.track { width: 160px; height: 8px; border-radius: 99px; background: var(--sbg); overflow: hidden; display: flex; }
+.track i, .stk i { display: block; height: 100%; }
+.bv { background: var(--vb); } .bf { background: var(--fb); } .bs { background: var(--sb); } .bu { background: var(--ub); }
+
+/* Status chips: a symbol and a word as well as a colour. */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
+}
+.chip.verified { color: var(--v); background: var(--vbg); }
+.chip.failing { color: var(--f); background: var(--fbg); }
+.chip.skipped { color: var(--s); background: var(--sbg); }
+.chip.unverified { color: var(--u); background: var(--ubg); }
+
+/* The map and the gaps beside it */
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); align-items: start; }
+.maparea { padding: 20px 8px 16px 16px; overflow-x: auto; }
+.mapwrap { position: relative; margin: 0 auto; }
+.mapwrap > svg { position: absolute; inset: 0; overflow: visible; }
+.legend { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--mut); margin: 10px 0 0; }
+
+.card {
+  display: block; background: var(--glass); border: 1px solid var(--edge); border-radius: 18px;
+  padding: 14px 16px 13px 18px; box-shadow: var(--sh); color: var(--ink);
+  backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  transition: opacity var(--fast), transform var(--fast), box-shadow var(--fast);
+}
+.mapwrap .card { position: absolute; width: 260px; height: 148px; }
+.card h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .sum {
+  margin: 2px 0 10px; color: var(--mut); font-size: 13px; line-height: 1.4; min-height: 2.8em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card.warn { border-color: var(--ub); box-shadow: var(--sh), inset 5px 0 0 var(--ub); }
+.stk { display: flex; gap: 2px; height: 6px; border-radius: 99px; overflow: hidden; margin-bottom: 9px; background: var(--sbg); }
+.stk i { border-radius: 2px; }
+.cnt { display: flex; gap: 6px; flex-wrap: wrap; }
+.card.lit { transform: translateY(-2px); box-shadow: var(--sh), 0 0 0 2px var(--acc), 0 0 32px var(--accbg); }
+.card.warn.lit { box-shadow: var(--sh), inset 5px 0 0 var(--ub), 0 0 0 2px var(--acc), 0 0 32px var(--accbg); }
+.card[aria-current="true"] { outline: 3px solid var(--acc); outline-offset: 3px; }
+.dim { opacity: .34; }
+
+.ln { fill: none; stroke: var(--line); stroke-width: 1.7; opacity: .9; marker-end: url(#gb-arrow); transition: opacity var(--fast), stroke-width var(--fast); }
+.ln.many { stroke-width: 3; }
+.ln.lit { stroke: var(--acc); stroke-width: 2.8; opacity: 1; marker-end: url(#gb-arrow-lit); }
+.ln.many.lit { stroke-width: 3.6; }
+.ln.dim { opacity: .2; }
+.mk { fill: var(--line); } .mkl { fill: var(--acc); }
+.pill {
+  position: absolute; transform: translate(-50%, -50%); max-width: 220px; z-index: 1;
+  font-size: 11.5px; line-height: 1.35; padding: 3px 10px; border-radius: 12px; text-align: center;
+  background: var(--glass2); border: 1px solid var(--edge); color: var(--mut);
+  box-shadow: 0 2px 8px rgba(20, 30, 70, .12); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: opacity var(--fast);
+}
+.pill span { display: block; }
+.pill span + span { border-top: 1px solid var(--edge); margin-top: 2px; padding-top: 2px; }
+.pill.lit { color: var(--acc); border-color: var(--acc); z-index: 2; }
+.pill.dim { opacity: .3; }
+.conn { list-style: none; margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid var(--edge); font-size: 12.5px; color: var(--mut); }
+.conn li { padding: 3px 0; }
+.conn b { color: var(--ink); font-weight: 600; }
+.conn .c { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 99px; background: var(--glass2); border: 1px solid var(--edge); font-size: 11.5px; }
+.mapwrap .conn { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.gaps { padding: 20px 20px 16px 8px; }
+.gp {
+  background: var(--glass); border: 1px solid var(--edge); border-radius: 18px; padding: 14px 12px 10px;
+  box-shadow: var(--sh); margin-bottom: 12px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.gp h2 {
+  font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); font-weight: 650;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 4px 8px;
+}
+.badge { min-width: 22px; text-align: center; border-radius: 99px; padding: 0 7px; background: var(--sbg); color: var(--s); font-size: 12px; letter-spacing: 0; }
+.badge.warn { background: var(--ubg); color: var(--u); }
+.gp ul { list-style: none; margin: 0; padding: 0; }
+.gp li > a, .gp li.empty {
+  display: block; padding: 8px 10px; border-radius: 12px; font-size: 13px; margin-bottom: 4px;
+  border: 1px solid transparent; line-height: 1.4; overflow-wrap: anywhere;
+  transition: background-color var(--fast), border-color var(--fast);
+}
+.gp li > a:hover, .gp li > a.lit { background: var(--accbg); border-color: var(--acc); }
+.gp li > a[aria-current="true"] { border-color: var(--acc); }
+.gp li small { display: block; color: var(--mut); font-size: 12px; margin-top: 2px; }
+.gp li .who { display: flex; align-items: center; gap: 6px; font-weight: 650; margin-bottom: 1px; flex-wrap: wrap; }
+.gp li .who .chip { padding: 0 7px; font-size: 11px; }
+.gp li .mono { font-size: 12px; }
+.gp li.empty { color: var(--mut); }
+
+/* Phone: the gaps come first, then the components as a list, each with its connections. */
+@media (max-width: 760px) {
+  .top { padding: 12px 16px; gap: 8px 10px; }
+  .meter { margin-left: 0; width: 100%; }
+  .track { flex: 1; }
+  .body { display: flex; flex-direction: column; }
+  .gaps { order: -1; padding: 14px 14px 0; }
+  .maparea { padding: 6px 14px 18px; overflow: visible; }
+  .mapwrap { width: auto !important; height: auto !important; display: flex; flex-direction: column; gap: 14px; }
+  .mapwrap > svg, .mapwrap .pill { display: none; }
+  .mapwrap .card { position: static; width: auto; height: auto; }
+  .card h2, .card .sum { white-space: normal; -webkit-line-clamp: unset; min-height: 0; }
+  .mapwrap .conn { position: static !important; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .sec { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); font-weight: 650; }
+}
+@media (min-width: 761px) { .sec { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+#missing { max-width: 40rem; margin: 3rem auto; padding: 0 1.5rem; }
+#missing h1 { font-size: 1.4rem; }
+#missing pre { white-space: pre-wrap; }
