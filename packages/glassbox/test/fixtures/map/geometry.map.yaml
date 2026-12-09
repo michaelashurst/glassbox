@@ -1,0 +1,163 @@
+glassbox: 1
+repo: geometry
+commit: 0123456789abcdef0123456789abcdef01234567
+generator:
+  crawler: glassbox 0.1.0 (typescript 6.0.2, vitest 5.1.2)
+  model: claude-opus-5-5
+  prompt: 5f137275d5287f28
+components:
+  - id: geometry
+    name: Geometry
+    summary: Works out sums and areas.
+    code:
+      - src/geometry.ts#Box@13941f
+      - src/geometry.ts#add@fb598a
+      - src/geometry.ts#area@000000
+      - src/geometry.ts#double@d29abe
+    inputs:
+      - id: width-and-height
+        name: Width and height
+        type: number
+        evidence:
+          - src/geometry.ts#area@0e3ce0
+    outputs:
+      - id: area
+        name: The area
+        type: number
+        evidence:
+          - src/geometry.ts#area@0e3ce0
+    behaviours:
+      - id: geometry/adds-two-numbers
+        text: Adds two numbers.
+        evidence:
+          - src/geometry.ts#add@fb598a
+        verified_by:
+          - test/geometry.test.ts::add › 1 + 2
+        status: verified
+      - id: geometry/doubles-a-number
+        text: Doubles a number.
+        evidence:
+          - src/geometry.ts#double@d29abe
+        verified_by:
+          - test/geometry.test.ts::double › twice
+        status: verified
+      - id: geometry/fails-on-purpose
+        text: Fails on purpose.
+        evidence:
+          - src/geometry.ts#Box.size@9d53dc
+        verified_by:
+          - test/geometry.test.ts::box › broken
+        status: failing
+      - id: geometry/is-not-written-yet
+        text: Is not written yet.
+        evidence:
+          - src/geometry.ts#Box.constructor@a25b41
+        verified_by:
+          - test/geometry.test.ts::later
+        status: skipped
+      - id: geometry/multiplies-width-by-height
+        text: Multiplies width by height.
+        evidence:
+          - src/geometry.ts#Box.size@9d53dc # from coverage
+          - src/geometry.ts#area@0e3ce0 # from coverage
+        verified_by:
+          - test/geometry.test.ts::area › *
+          - test/geometry.test.ts::box › size
+        status: verified
+      - id: geometry/picks-a-value
+        text: Picks a value.
+        evidence:
+          - src/geometry.ts#pick@2e9c91
+        verified_by: []
+        status: unverified
+connections: []
+tests:
+  - id: test/geometry.test.ts::add › 1 + 2
+    file: test/geometry.test.ts
+    name: add › 1 + 2
+    status: passed
+    verifies:
+      - geometry/adds-two-numbers
+    covers:
+      - src/geometry.ts#add@fb598a
+  - id: test/geometry.test.ts::area › squares
+    file: test/geometry.test.ts
+    name: area › squares
+    status: passed
+    verifies:
+      - geometry/multiplies-width-by-height
+    covers:
+      - src/geometry.ts#area@0e3ce0
+  - id: test/geometry.test.ts::area › zero
+    file: test/geometry.test.ts
+    name: area › zero
+    status: passed
+    verifies:
+      - geometry/multiplies-width-by-height
+    covers:
+      - src/geometry.ts#area@0e3ce0
+  - id: test/geometry.test.ts::box › broken
+    file: test/geometry.test.ts
+    name: box › broken
+    status: failed
+    verifies:
+      - geometry/fails-on-purpose
+    covers:
+      - src/geometry.ts#Box.size@9d53dc
+      - src/geometry.ts#area@0e3ce0
+  - id: test/geometry.test.ts::box › size
+    file: test/geometry.test.ts
+    name: box › size
+    status: passed
+    verifies:
+      - geometry/multiplies-width-by-height
+    covers:
+      - src/geometry.ts#Box.size@9d53dc
+      - src/geometry.ts#area@0e3ce0
+  - id: test/geometry.test.ts::double › twice
+    file: test/geometry.test.ts
+    name: double › twice
+    status: passed
+    verifies:
+      - geometry/doubles-a-number
+    covers:
+      - src/geometry.ts#add@fb598a
+      - src/geometry.ts#double@d29abe
+  - id: test/geometry.test.ts::later
+    file: test/geometry.test.ts
+    name: later
+    status: skipped
+    verifies:
+      - geometry/is-not-written-yet
+    covers: []
+  - id: test/geometry.test.ts::snapshot
+    file: test/geometry.test.ts
+    name: snapshot
+    status: passed
+    verifies: []
+    covers:
+      - src/geometry.ts#add@fb598a
+unassigned:
+  - file: src/index.ts
+    why: No component's code cites this file, and the claims don't list it as unassigned.
+gaps:
+  - kind: open-question
+    note: Is the setter for a box's size tested anywhere?
+  - kind: stale-evidence
+    ref: src/geometry.ts#area@000000
+    note: "The code has changed since this was cited: it is src/geometry.ts#area@0e3ce0 now."
+  - kind: test-verifies-nothing-stated
+    ref: test/geometry.test.ts::snapshot
+    note: The claims list this test as checking no behaviour the map states.
+  - kind: uncovered-code
+    ref: src/geometry.ts#Box.constructor@a25b41
+    note: No test ran this code.
+  - kind: uncovered-code
+    ref: src/geometry.ts#Box.size(set)@28b11f
+    note: No test ran this code.
+  - kind: uncovered-code
+    ref: src/geometry.ts#pick@2e9c91
+    note: No test ran this code.
+  - kind: unverified-behaviour
+    ref: geometry/picks-a-value
+    note: "No test verifies this behaviour: it is read from the code only."
