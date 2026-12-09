@@ -18,7 +18,7 @@ import type { ImportedName } from "../src/modules.ts";
 import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 import { layout } from "../viewer/lib/layout.js";
-import { connectionGroups, gapSections } from "../viewer/lib/model.js";
+import { connectionGroups, gapSections, panelModel, parseRoute } from "../viewer/lib/model.js";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -444,6 +444,20 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         expect(sections.find((s) => s.kind === "unassigned")?.items.map((i) => i.text)).toEqual(map.unassigned.map((u) => u.file));
         for (const item of sections.find((s) => s.kind === "unverified-behaviour")?.items ?? []) expect(item.component, item.text).toBeDefined();
         expect(layout(map, groups)).toEqual(drawn);
+      });
+
+      it("gives Query strings' panel its behaviours from map.yaml, the prototype-keys one first and unverified, and every connection in and out", () => {
+        const q = map.components.find((c) => c.name === "Query strings")!;
+        expect(parseRoute(`#/c/${encodeURIComponent(q.id)}`, map)).toEqual({ view: "component", id: q.id });
+        const p = panelModel(map, q.id)!;
+        expect(p.summary).toBe(q.summary);
+        expect(p.behaviours.map((b) => b.id).sort()).toEqual(q.behaviours.map((b) => b.id).sort());
+        expect(p.behaviours[0]!.status).toBe("unverified");
+        expect(p.behaviours[0]!.text).toMatch(/__proto__/);
+        expect(p.behaviours[0]!.label).toBe("! Unverified");
+        expect(p.inputs.map((i) => i.name)).toEqual(q.inputs.map((i) => i.name));
+        expect(p.outputs.map((o) => o.name)).toEqual(q.outputs.map((o) => o.name));
+        expect(p.connections.map((k) => k.id).sort()).toEqual(map.connections.filter((k) => k.from === q.id || k.to === q.id).map((k) => k.id).sort());
       });
     });
   });

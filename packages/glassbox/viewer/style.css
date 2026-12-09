@@ -105,7 +105,9 @@ a { color: inherit; text-decoration: none; }
 .cnt { display: flex; gap: 6px; flex-wrap: wrap; }
 .card.lit { transform: translateY(-2px); box-shadow: var(--sh), 0 0 0 2px var(--acc), 0 0 32px var(--accbg); }
 .card.warn.lit { box-shadow: var(--sh), inset 5px 0 0 var(--ub), 0 0 0 2px var(--acc), 0 0 32px var(--accbg); }
-.card[aria-current="true"] { outline: 3px solid var(--acc); outline-offset: 3px; }
+/* The open component's card keeps an accent ring while its panel is open. */
+.card.sel, .card.sel.lit { box-shadow: var(--sh), 0 0 0 3px var(--acc), 0 0 36px var(--accbg); }
+.card.warn.sel, .card.warn.sel.lit { box-shadow: var(--sh), inset 5px 0 0 var(--ub), 0 0 0 3px var(--acc), 0 0 36px var(--accbg); }
 .dim { opacity: .34; }
 
 .ln { fill: none; stroke: var(--line); stroke-width: 1.7; opacity: .9; marker-end: url(#gb-arrow); transition: opacity var(--fast), stroke-width var(--fast); }
@@ -156,6 +158,64 @@ a { color: inherit; text-decoration: none; }
 .gp li .mono { font-size: 12px; }
 .gp li.empty { color: var(--mut); }
 
+/* The component panel (screen 2): beside the map, which shrinks to make room; full screen on a phone. */
+.panelslot:empty { display: none; }
+.body.open { grid-template-columns: minmax(0, 1fr) 500px; }
+.body.open .gaps { display: none; }
+.drawer {
+  position: sticky; top: 53px; height: calc(100vh - 53px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px 26px 28px; background: var(--glass2); border-left: 1px solid var(--edge);
+  box-shadow: -24px 0 60px rgba(10, 15, 40, .18); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  animation: slidein var(--slow) ease-out;
+}
+.drawer.still { animation: none; }
+@keyframes slidein { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.crumb { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--mut); }
+.crumb a { color: var(--acc); font-weight: 600; padding: 3px 8px; border-radius: 8px; }
+.crumb a:hover { background: var(--accbg); }
+.crumb .here { color: var(--ink); font-weight: 600; padding: 3px 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumb .back, .x .xs { display: none; }
+.x {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; cursor: pointer;
+  border: 1px solid var(--edge); background: var(--glass); color: var(--ink); border-radius: 10px; padding: 3px 10px; font: inherit; font-size: 12px;
+}
+.x:hover { border-color: var(--acc); }
+kbd { font: 11px ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; color: var(--mut); }
+.dh { font-size: 32px; line-height: 1.15; letter-spacing: -.025em; margin: 16px 0 4px; font-weight: 700; overflow-wrap: anywhere; }
+.drawer .sum { color: var(--mut); font-size: 15px; margin: 0 0 12px; }
+.drawer .stk { margin: 10px 0 0; }
+.sh {
+  font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 22px 0 8px; font-weight: 650;
+  display: flex; justify-content: space-between;
+}
+.drawer .none { color: var(--mut); font-size: 13px; margin: 0; }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.io { background: var(--glass); border: 1px solid var(--edge); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; box-shadow: var(--sh); }
+.io h4 { margin: 0 0 4px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.io > div { padding: 3px 0; }
+.io b { display: block; font-weight: 600; }
+.io code { font-size: 11px; color: var(--mut); overflow-wrap: anywhere; }
+.mid { display: flex; align-items: center; gap: 6px; color: var(--acc); font-weight: 700; }
+.mid span { background: var(--accbg); border: 1px solid var(--acc); border-radius: 99px; padding: 4px 10px; font-size: 12px; text-align: center; }
+a.cx {
+  display: flex; gap: 8px; align-items: baseline; padding: 9px 12px; border-radius: 12px; background: var(--glass);
+  border: 1px solid var(--edge); margin-bottom: 6px; font-size: 13px; transition: border-color var(--fast);
+}
+a.cx .dir { color: var(--acc); font-weight: 700; flex: none; }
+a.cx b { color: var(--acc); }
+a.cx .go { margin-left: auto; color: var(--mut); }
+a.cx:hover { border-color: var(--acc); }
+.behs { list-style: none; margin: 0; padding: 0; }
+.beh {
+  display: flex; flex-direction: column; gap: 5px; padding: 11px 14px; border-radius: 14px; background: var(--glass);
+  border: 1px solid var(--edge); margin-bottom: 8px; font-size: 13.5px; box-shadow: 0 1px 2px rgba(20, 30, 70, .06);
+}
+.beh.unverified { border-color: var(--ub); box-shadow: inset 4px 0 0 var(--ub); }
+.beh.failing { border-color: var(--fb); box-shadow: inset 4px 0 0 var(--fb); }
+.beh .r { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.beh small { color: var(--mut); font-size: 12px; }
+.beh[aria-current="true"] { outline: 3px solid var(--acc); outline-offset: 2px; }
+
 /* Phone: the gaps come first, then the components as a list, each with its connections. */
 @media (max-width: 760px) {
   .top { padding: 12px 16px; gap: 8px 10px; }
@@ -170,6 +230,16 @@ a { color: inherit; text-decoration: none; }
   .card h2, .card .sum { white-space: normal; -webkit-line-clamp: unset; min-height: 0; }
   .mapwrap .conn { position: static !important; width: auto; height: auto; overflow: visible; clip-path: none; }
   .sec { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); font-weight: 650; }
+  /* The panel takes the whole screen, with a bar to go back to the map. */
+  .body.open .gaps { display: block; }
+  .drawer { position: fixed; inset: 0; z-index: 10; height: auto; padding: 0 16px 20px; border-left: 0; background: var(--bg1); }
+  .drawer .crumb { position: sticky; top: 0; z-index: 1; margin: 0 -16px 6px; padding: 12px 16px; background: var(--glass2); border-bottom: 1px solid var(--edge); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .crumb .back, .x .xs { display: inline; }
+  .x .kb { display: none; }
+  .dh { font-size: 28px; margin-top: 6px; }
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .mid { justify-content: center; }
+  .mid svg { transform: rotate(90deg); }
 }
 @media (min-width: 761px) { .sec { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 

@@ -7,7 +7,9 @@ import { describe, expect, it } from "vitest";
 import { parseMapText } from "../src/map/map.ts";
 import type { GlassboxMap, MapComponent } from "../src/map/map.ts";
 import { SIZE, layers, layout } from "../viewer/lib/layout.js";
-import { cardConnections, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, pillLines, refName, statusCounts } from "../viewer/lib/model.js";
+import {
+  cardConnections, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, panelModel, parseRoute, pillLines, refName, statusCounts,
+} from "../viewer/lib/model.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const readMap = (name: string): GlassboxMap => parseMapText(readFileSync(path.join(here, "fixtures", "map", name), "utf8"));
@@ -113,6 +115,62 @@ describe("layout", () => {
     const alone = layout(geometry, connectionGroups(geometry));
     expect([...alone.cards.keys()]).toEqual(["geometry"]);
     expect(alone.edges).toEqual([]);
+  });
+});
+
+describe("routes", () => {
+  it("opens a component's panel from #/c/<id>, with the behaviour #/c/<id>/b/<b> names, and the map otherwise", () => {
+    expect(parseRoute("", ufo)).toEqual({ view: "map" });
+    expect(parseRoute("#/", ufo)).toEqual({ view: "map" });
+    expect(parseRoute("#/gap/0", ufo)).toEqual({ view: "map" });
+    expect(parseRoute("#/c/query-strings", ufo)).toEqual({ view: "component", id: "query-strings" });
+    expect(parseRoute("#/c/query-strings/b/query-strings%2Fdrops-prototype-keys", ufo)).toEqual({
+      view: "component",
+      id: "query-strings",
+      behaviour: "query-strings/drops-prototype-keys",
+    });
+    expect(parseRoute("#/c/no-such-component", ufo)).toEqual({ view: "map" });
+    expect(parseRoute("#/c/%E0%A4%A", ufo)).toEqual({ view: "map" });
+  });
+});
+
+describe("component panel", () => {
+  it("gives a component's summary, counts, inputs and outputs by plain name and type", () => {
+    const p = panelModel(ufo, "query-strings")!;
+    expect(p.summary).toBe("Converts between query strings and key-value objects.");
+    expect(p.labels.map((l) => l.text)).toEqual(["✓ 5 verified", "! 1 unverified"]);
+    expect(p.inputs.map((i) => `${i.name}: ${i.type}`)).toEqual(["Query object: QueryObject = Record<string, QueryValue | QueryValue[]>", 'Query string: string (optional, default "")']);
+    expect(p.outputs.map((i) => i.name)).toEqual(["Query values by key", "Encoded query string"]);
+    expect(panelModel(ufo, "nothing")).toBeUndefined();
+  });
+
+  it("lists every connection in and out with what it carries, sends first, each linking to the other component", () => {
+    const p = panelModel(ufo, "query-strings")!;
+    expect(p.connections.map((k) => `${k.symbol} ${k.verb} ${k.otherName}: ${k.carries} ${k.href}`)).toEqual([
+      "→ Sends to Text encoding: each query key and value to be decoded #/c/text-encoding",
+      "→ Sends to Text encoding: each query key and value to be escaped #/c/text-encoding",
+      "← Used by URL helpers: a URL's query to read as an object, and an object to write back as a query #/c/url-helpers",
+      "← Used by URL object: the URL's query, read when the object is made and written back for its search text #/c/url-object",
+    ]);
+    expect(panelModel(ufo, "text-encoding")!.connections.map((k) => `${k.dir} ${k.other}`)).toEqual(["in query-strings", "in query-strings"]);
+    // A connection to a component the map doesn't have is left out, as on the map.
+    expect(panelModel(readMap("ufo-query-strings.map.yaml"), "query-strings")!.connections).toEqual([]);
+  });
+
+  it("marks every behaviour in words and symbol, unverified, failing and skipped before verified, map order within each", () => {
+    const p = panelModel(ufo, "query-strings")!;
+    expect(p.behaviours.map((b) => `${b.label} · ${b.note} · ${b.id}`)).toEqual([
+      "! Unverified · No test checks this behaviour · query-strings/drops-prototype-keys",
+      "✓ Verified · 2 tests · query-strings/bare-key-and-undefined-values",
+      "✓ Verified · 1 test · query-strings/builtin-names-are-plain-keys",
+      "✓ Verified · 2 tests · query-strings/list-value-repeats-key",
+      "✓ Verified · 4 tests · query-strings/repeated-key-becomes-list",
+      "✓ Verified · 4 tests · query-strings/writes-values-as-text",
+    ]);
+    const g = panelModel(geometry, "geometry")!;
+    expect(g.behaviours.map((b) => b.status)).toEqual(["unverified", "failing", "skipped", "verified", "verified", "verified"]);
+    expect(g.behaviours.map((b) => b.label.split(" ")[0])).toEqual(["!", "✗", "–", "✓", "✓", "✓"]);
+    expect(g.behaviours.filter((b) => b.attention).map((b) => b.status)).toEqual(["unverified", "failing"]);
   });
 });
 
