@@ -1,15 +1,21 @@
 // The Claude trial: gives Claude the crawler's saved output plus ufo's source and test files,
-// asks it for components and plain-words behaviours with citations, and saves the prompt, the
-// raw answer, the token counts, cost and wall-clock time, and a machine check of its citations.
+// asks it for components, plain-words behaviours, each component's inputs and outputs, and the
+// connections between components, all with citations, and saves the prompt, the raw answer, the
+// token counts, cost and wall-clock time, a machine check of its citations, and claims.json: the
+// answer with the model and prompt hash, for `glassbox map <repo> --claims <file>`.
 //
 //   pnpm run trial:claude                      render the prompt, call Claude, save everything
 //   pnpm run trial:claude --prompt-only        render and save the prompt only (no call)
+//
+// It writes to docs/research/map-approach/claude-claims/ (--out <dir> names another folder, from
+// the top of this repo). The first trial's run, which asked for no inputs, outputs or connections,
+// is kept as it was in docs/research/map-approach/claude-trial/.
 //
 // Claude is called through the signed-in Claude Code CLI (`claude -p --output-format json`), so
 // no API key is needed. Its JSON gives the tokens (`usage`), the cost (`total_cost_usd`) and the
 // time (`duration_ms`) recorded in run.json.
 //
-// Options: --model <id> (default claude-opus-5-5), --max-tokens <n> (default 32000),
+// Options: --model <id> (default claude-opus-5-5), --max-tokens <n> (default 64000),
 // --max-budget-usd <n> (default 5), --claude <command> (default `claude`; on Windows with an npm
 // install of Claude Code, give `claude.cmd`).
 //
@@ -20,13 +26,13 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { boundaryTypes } from "./boundary-types.mjs";
 import { check, loadFacts, parseAnswer } from "./check.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const top = path.resolve(here, "..", "..");
 const repo = path.join(top, ".trial", "ufo");
 const crawlerDir = path.join(top, "docs/research/map-approach/crawler-trial");
-const out = path.join(top, "docs/research/map-approach/claude-trial");
 const expectedCommit = "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6";
 
 const args = process.argv.slice(2);
@@ -34,9 +40,11 @@ const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
+const out = path.resolve(top, flag("out", "docs/research/map-approach/claude-claims"));
 const promptOnly = args.includes("--prompt-only");
 const model = flag("model", "claude-opus-5-5");
-const maxTokens = Number(flag("max-tokens", "32000"));
+// Inputs, outputs and connections make the answer longer than the first trial's 15,000 tokens.
+const maxTokens = Number(flag("max-tokens", "64000"));
 const budget = flag("max-budget-usd", "5");
 const claudeCommand = flag("claude", "claude");
 // Replaces Claude Code's own coding-agent system prompt, so the call is one map and nothing else.
@@ -67,6 +75,7 @@ const links = json("test-links.json");
 const sourceFiles = modules.files.filter((f) => f.file.startsWith("src/"));
 const files = sourceFiles.map((f) => `- ${f.file} (${f.lines} lines)`).join("\n");
 const exportsList = boundary.exports.map((e) => `- ${e.name} (${e.kind}) at ${e.declaredAt}`).join("\n");
+const types = boundaryTypes(boundary);
 const calls = graph.edges
   .filter((e) => e.to.startsWith("src/"))
   .map((e) => `- ${e.from} → ${e.to} at ${e.at}`)
@@ -89,7 +98,7 @@ const testSource = readdirSync(testDir)
   .join("\n\n");
 
 const template = read(path.join(here, "prompt.md"));
-const values = { repo: "https://github.com/unjs/ufo", commit, files, exports: exportsList, calls, tests, source, testSource };
+const values = { repo: "https://github.com/unjs/ufo", commit, files, exports: exportsList, types, calls, tests, source, testSource };
 const prompt = template.replace(/\{\{(\w+)\}\}/g, (_, k) => values[k]);
 
 mkdirSync(out, { recursive: true });
@@ -181,6 +190,9 @@ try {
   process.exit(1);
 }
 writeFileSync(path.join(out, "output.json"), JSON.stringify(parsed, null, 2) + "\n");
+// The claims file for `glassbox map --claims`: the answer, with what made it for map.yaml's header.
+const claims = { generator: { model: record.models[0] ?? model, prompt: record.promptSha }, ...parsed };
+writeFileSync(path.join(out, "claims.json"), JSON.stringify(claims, null, 2) + "\n");
 const result = check(loadFacts(crawlerDir), parsed);
 writeFileSync(path.join(out, "citation-check.json"), JSON.stringify(result, null, 2) + "\n");
 console.log(JSON.stringify(result, null, 2));

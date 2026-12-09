@@ -365,6 +365,71 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         expect(log.counts.dropped).toBe(log.entries.filter((e) => e.action === "dropped").length);
       });
     });
+
+    // The Claude run whose prompt also asks for inputs, outputs and connections (tools/claude-trial).
+    const claimsFile = path.join(top, "docs", "research", "map-approach", "claude-claims", "claims.json");
+    describe.skipIf(!existsSync(claimsFile))("glassbox map --claims with claude-claims/claims.json (inputs, outputs, connections)", () => {
+      const mapFile = path.join(ufo, ".glassbox", "map.yaml");
+      const logFile = path.join(ufo, ".glassbox", "map-log.json");
+      let map: GlassboxMap;
+      let log: MapLog;
+      let refs: Set<string>;
+      beforeAll(() => {
+        const err: string[] = [];
+        const code = main(["map", ufo, "--claims", claimsFile], () => {}, (s) => err.push(s));
+        if (code !== 0) throw new Error(`glassbox map exited ${code}: ${err.join("\n")}`);
+        map = parseMapText(readFileSync(mapFile, "utf8"));
+        log = JSON.parse(readFileSync(logFile, "utf8"));
+        refs = new Set([
+          ...facts.modules.flatMap((m) => [m.ref, ...m.exports.map((e) => e.ref)]),
+          ...facts.declarations.map((d) => d.ref),
+          ...facts.boundary.exports.map((e) => e.ref),
+        ].filter((r): r is string => typeof r === "string"));
+      });
+
+      it("writes a map.yaml of ufo at f06c800 that fits map.schema.json, naming the model and prompt", () => {
+        expect(map.commit).toBe(COMMIT);
+        expect(validateMap(JSON.parse(JSON.stringify(map, (k, v) => (k === "fromCoverage" ? undefined : v))))).toEqual([]);
+        expect(map.generator.model).not.toBe("unknown");
+        expect(map.generator.prompt).toMatch(/^[0-9a-f]{16}$/);
+      });
+
+      it("gives every component at least one input and one output, each with a type and resolved refs", () => {
+        expect(map.components.length).toBeGreaterThan(0);
+        for (const c of map.components) {
+          expect(c.inputs.length, `${c.id} inputs`).toBeGreaterThan(0);
+          expect(c.outputs.length, `${c.id} outputs`).toBeGreaterThan(0);
+          for (const p of [...c.inputs, ...c.outputs]) {
+            expect(p.name && p.type, `${c.id} ${p.id}`).toBeTruthy();
+            expect(p.evidence.length, `${c.id} ${p.id}`).toBeGreaterThan(0);
+            expect(p.evidence.filter((r) => !refs.has(r)), `${c.id} ${p.id}`).toEqual([]);
+          }
+        }
+      });
+
+      it("gives every connection from, to, carries, type, kind and resolved evidence, between kept components", () => {
+        const ids = new Set(map.components.map((c) => c.id));
+        expect(map.connections.length).toBeGreaterThan(0);
+        for (const k of map.connections) {
+          expect(ids.has(k.from) && ids.has(k.to), k.id).toBe(true);
+          expect(k.carries && k.type && k.kind, k.id).toBeTruthy();
+          expect(k.evidence.length, k.id).toBeGreaterThan(0);
+          expect(k.evidence.filter((r) => !refs.has(r)), k.id).toEqual([]);
+        }
+      });
+
+      it("logs every input, output and connection it dropped", () => {
+        const claims: Claims = JSON.parse(readFileSync(claimsFile, "utf8"));
+        const given = (claims.connections ?? []).length;
+        const dropped = (what: string) => log.entries.filter((e) => e.action === "dropped" && e.what === what).length;
+        expect(map.connections.length + dropped("connection")).toBe(given);
+        for (const side of ["inputs", "outputs"] as const) {
+          const kept = map.components.flatMap((c) => c[side]).length;
+          const claimed = claims.components.filter((c) => map.components.some((m) => m.name === c.name)).flatMap((c) => c[side] ?? []).length;
+          expect(kept + log.entries.filter((e) => e.action === "dropped" && e.what === side.slice(0, -1) && map.components.some((m) => e.at.startsWith(`${m.id}/`))).length, side).toBe(claimed);
+        }
+      });
+    });
   });
 
   describe("clusters", () => {

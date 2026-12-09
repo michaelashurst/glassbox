@@ -98,6 +98,48 @@ describe("check", () => {
     ]);
   });
 
+  it("accepts inputs, outputs and connections that cite boundary types and call-graph names", () => {
+    const result = check(facts, {
+      components: [
+        component([], {
+          inputs: [{ name: "A query string", type: "string", evidence: ["src/query.ts#parseQuery"] }],
+          outputs: [{ name: "Values by key", type: "Record<string, string | string[]>", evidence: ["src/query.ts#ParsedQuery"] }],
+        }),
+        component([], { name: "Text encoding", files: ["src/encoding.ts"], symbols: ["src/encoding.ts#decodeQueryKey"] }),
+      ],
+      connections: [
+        { from: "Base paths", to: "Text encoding", carries: "Each key to decode", type: "string", kind: "call", evidence: ["src/query.ts#parseQuery", "src/encoding.ts#decodeQueryKey"] },
+      ],
+    });
+    expect(result.citationsThatDontResolve).toEqual([]);
+    expect([result.inputs, result.outputs, result.connections]).toEqual([1, 1, 1]);
+    expect(result.componentsWithoutInputs).toEqual(["Text encoding"]);
+    expect(result.componentsWithoutOutputs).toEqual(["Text encoding"]);
+  });
+
+  it("flags inputs, outputs and connections with no evidence, names that don't exist, and bad ends or kinds", () => {
+    const result = check(facts, {
+      components: [
+        component([], {
+          inputs: [{ name: "Ghost", type: "string", evidence: ["src/utils.ts#ghost"] }],
+          outputs: [{ name: "Nothing cited", type: "string", evidence: [] }],
+        }),
+      ],
+      connections: [
+        { from: "Base paths", to: "Nowhere", carries: "x", type: "string", kind: "call", evidence: ["src/utils.ts#withBase"] },
+        { from: "Base paths", to: "Base paths", carries: "", type: "string", kind: "rpc", evidence: [] },
+      ],
+    });
+    expect(result.citationsThatDontResolve.map((b) => `${b.kind}:${JSON.stringify(b.cite)}`)).toEqual([
+      'symbol:"src/utils.ts#ghost"',
+      "no citation:null",
+      'to names no component:"Nowhere"',
+      "no carries:null",
+      'kind:"rpc"',
+      "no citation:null",
+    ]);
+  });
+
   it("finds files in two components and files left out without being listed", () => {
     const result = check(facts, {
       components: [component([]), component([], { name: "Again" })],
