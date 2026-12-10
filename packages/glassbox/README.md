@@ -188,6 +188,59 @@ Claude's meaning comes in as a claims file, `--claims`: JSON in the shape of the
 
 `test/claims.test.ts` reads the trial's output.json, and resolves [`test/fixtures/claims/geometry.claims.json`](test/fixtures/claims/geometry.claims.json) against a crawl of `test/fixtures/refs`.
 
+## glassbox view [repo] [--port n] [--no-open]
+
+After `glassbox map`, from the top of this repository:
+
+```
+pnpm run glassbox view path/to/repo
+```
+
+It reads `<repo>/.glassbox/map.yaml` (the current folder's when `repo` is left out) and checks it against [`map.schema.json`](map.schema.json). If the map is missing or doesn't fit, it says which and exits 2. Otherwise it serves the viewer on `http://127.0.0.1:4400/` (any free port when 4400 is taken; `--port n` picks one, and fails with exit 1 if it is taken), prints the URL and opens it in the default browser; `--no-open` only prints it. Ctrl+C stops it. It uses `node:http` alone, answers only on 127.0.0.1, and refuses a request whose `Host` isn't `127.0.0.1`, `localhost` or `[::1]` (403), so another site can't read the repo's code through it.
+
+| Request | Answer |
+|---|---|
+| `GET /` | The viewer page, [`viewer/index.html`](viewer/index.html), and the files beside it. |
+| `GET /map.json` | map.yaml as JSON, read and checked again on every request, so re-running `glassbox map` shows on refresh. Each behaviour's `fromCoverage` lists the evidence written `# from coverage`. If the map has gone since the server started: 404 `{ "problem": "missing", "error": "There is no map: …" }`; if it isn't YAML or doesn't fit the schema: 500 `{ "problem": "unreadable", "error": "The map can't be read: …" }`. The page then shows its "No map to show" screen. |
+| `GET /code?ref=<ref>` | The code an evidence ref in the map cites (any `code`, `evidence` or `covers` ref, or a gap's ref), read from the working copy: `{ ref, path, startLine, endLine, text, hash, stale }`. The symbol is found by name, not by line: a function, const, class, interface, type or enum, `Class.member`, `Class.constructor`, `Class.name(set)`, or `*` for the whole file. `text` is its whole lines (every overload, for an overloaded one) with `\n` line ends; `hash` is its hash now, worked out as the crawler does; `stale` is `true` when that differs from the ref's. 404 for a ref the map doesn't cite; 410 when the file or the symbol is no longer in the working copy; 400 with no `ref`; and the `/map.json` errors when the map can't be loaded. |
+
+The server is [`src/view/server.ts`](src/view/server.ts), the code lookup [`src/view/code.ts`](src/view/code.ts) and the command [`src/view/command.ts`](src/view/command.ts). `test/view.test.ts` runs it on a copy of `test/fixtures/refs` with [`geometry.map.yaml`](test/fixtures/map/geometry.map.yaml) as its map.
+
+### The whole map
+
+The page opens on the whole map. Everything on it comes from map.yaml:
+
+- **Header:** the repo, the commit and how many of the map's behaviours are verified, with a bar of all of them by status.
+- **Cards:** one per component, with its name, summary, a bar of its behaviours by status and a count for each status (`✓ 4 verified`, `✗ 1 failing`, `– 1 skipped`, `! 1 unverified`). A card with an unverified or failing behaviour has an amber edge. Status is always shown by symbol and word as well as colour, and a legend under the map explains the marks.
+- **Arrows:** one curved arrow per pair of components that have a connection, with a label pill that lists what each connection between them `carries`. A component sits below every component that sends to it (a cycle is broken in id order), and each row is ordered by its neighbours with ties broken by id, so the same map is drawn the same way on every load.
+- **Gaps,** beside the map (first, on a phone): every gap by kind, in this order: behaviours no test checks, tests that verify nothing stated, code no test runs, evidence whose code has changed, and open questions; then the files in no component. The first two kinds always show, saying "None found" when they are empty. The others show only when they have entries.
+- **Hover or focus** a card to light its arrows and the gaps that name it and dim what isn't connected to it. Hover a gap to light the card it names: a behaviour's component, or the component whose code holds the gap's ref.
+- **Keyboard:** every card and gap is a link, so Tab reaches it and Enter opens it. A card opens `#/c/<component>`, a behaviour gap `#/c/<component>/b/<behaviour>`, a test that verifies nothing stated `#/t/<test id>`, and another gap that names no component `#/gap/<n>`.
+- Light and dark themes follow the system setting. Motion is at most 0.25 s and is off under `prefers-reduced-motion`. A phone gets the components as a list, each with whom it sends to and is used by.
+
+### A component's panel
+
+Clicking a card, or a gap that names a component, opens that component's panel beside the map (the map shrinks to make room; on a phone the panel fills the screen). It shows:
+
+- the component's name, summary, counts by status and its bar;
+- **Goes in → comes out:** its inputs and outputs by plain name and type, as an in → component → out strip;
+- **Connections:** each connection it sends and each it is used by, with what it carries, each a link to the component at the other end;
+- **Behaviours:** every behaviour with its mark in words, symbol and colour (`✓ Verified`, `✗ Failing`, `– Skipped`, `! Unverified`) and how many tests check it; unverified first, then failing and skipped, then verified, in map order within each. Each is a link to its detail.
+
+The clicked card keeps an accent ring while its panel is open. The open component is in the URL (`#/c/<component>`), so a link opens straight to it and the browser's Back button closes it. Esc, Close and the "Map" link return to the map: a step back in history when the panel was opened from the map, else to `#/`. A route to a component the map doesn't have shows the map.
+
+### A behaviour's detail
+
+Clicking a behaviour, or a gap for a behaviour no test checks, shows its detail in the panel, at `#/c/<component>/b/<behaviour>` (a behaviour the component doesn't have shows the component). A breadcrumb leads back to the component and the map; going back to the component outlines and focuses the behaviour you came from. It shows:
+
+- the behaviour's words and its status as a headline (`✓ Verified: every test that checks it passes`, `✗ Failing: a test fails`, `– Skipped: …`, `! Unverified: no test checks it`);
+- **The code it is about:** each evidence ref's code from `/code`, with its file, lines and symbol, in a monospace block with line numbers, coloured in the page ([`viewer/lib/code.js`](viewer/lib/code.js): keywords, strings and regex literals, numbers, comments and called names; no highlighting library). A long symbol shows 12 lines and a button for the rest. A ref the generator filled from coverage is tagged `from coverage`; one whose hash no longer matches is tagged `⚠ code changed since the map`, with a note that this is today's code. When the code can't be loaded (the file or symbol has gone, or the server isn't answering) it says so plainly, with the reason. Each ref is asked for once per page load.
+- **Tests that check it:** each test in `verified_by` with its status as a word, symbol and colour (`✓ Passed`, `✗ Failed`, `– Skipped`), or, for a group (`<file>::<describe path> › *`), how many cases the map's tests hold for it and how many passed, failed and skipped, opening to its cases (failed, then skipped, then passed). A test ref the map's tests don't hold says `Not in the map's tests`. An unverified behaviour says `No test checks this behaviour.`
+
+A test that verifies nothing stated opens at `#/t/<test id>`: the test's name, file and status, the behaviours it verifies (none, for such a gap) and the code it covers, each ref shown as above.
+
+The page is plain browser modules, CSS and HTML, with no framework, web font or dependency: [`viewer/app.js`](viewer/app.js) draws it, [`viewer/style.css`](viewer/style.css) styles it, and the logic is in [`viewer/lib/`](viewer/lib/): counts, connection groups, gaps, routes and the panels' contents in `model.js`, the code colouring in `code.js`, and the layout in `layout.js`. `test/viewer.test.ts` tests the logic. `test/viewer-page.test.ts` and `test/viewer-detail-page.test.ts` run `app.js` on a small stand-in for the DOM ([`test/fake-dom.ts`](test/fake-dom.ts)) with `/code` answered from a table; the second covers, on the geometry fixture, the failing, skipped, changed-code and code-unavailable states ufo has none of. On ufo, `test/ufo.test.ts` checks that the layout and gaps list cover every component, connection, gap and unassigned file in its map, that Query strings' panel lists its behaviours from map.yaml with the prototype-keys one first and unverified, and that every behaviour's detail loads: each cited ref's code reads from the working copy unchanged, and each test or group is found in the map's tests.
+
 ## Tests
 
 `pnpm test` at the top of the repository runs them, with the research scripts' tests. `test/ufo.test.ts` also runs `glassbox map` on ufo with the Claude trial's [`output.json`](../../docs/research/map-approach/claude-trial/output.json) as the claims, after its test run: the map validates against map.schema.json, a second run gives byte-identical map.yaml and map-log.json, every source file is placed once, and every component, behaviour, code citation and test link of output.json that the map doesn't hold has a `dropped` entry in the log. It checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):

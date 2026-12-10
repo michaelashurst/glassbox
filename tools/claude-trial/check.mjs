@@ -1,6 +1,7 @@
 // Machine check of a Claude map against the crawler's facts (check 3: citations resolve).
-// For every component and behaviour it reports the citations that don't exist in the
-// crawler output, and counts what the map leaves out (check 4).
+// For every component, behaviour, input, output and connection it reports the citations that
+// don't exist in the crawler output, and counts what the map leaves out (check 4): components with
+// no input or no output among them.
 //
 //   node tools/claude-trial/check.mjs <crawler-output-dir> <claude-output.json> [<out.json>]
 //
@@ -11,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
+const CONNECTION_KINDS = ["call", "http", "event", "queue", "db"];
 
 /** What can be cited, from the crawler's saved output. */
 export function loadFacts(crawlerDir) {
@@ -55,6 +57,8 @@ export function check(facts, answer) {
   const linked = new Set();
   let behaviours = 0;
   const statusMismatch = [];
+  const portCount = { inputs: 0, outputs: 0 };
+  const withoutPorts = { inputs: [], outputs: [] };
 
   for (const c of answer.components ?? []) {
     for (const f of c.files ?? []) {
@@ -86,6 +90,36 @@ export function check(facts, answer) {
         bad.push({ component: c.name, behaviour: b.text, kind: "no citation", cite: null });
       }
     }
+    for (const side of ["inputs", "outputs"]) {
+      const what = side.slice(0, -1);
+      const ports = c[side] ?? [];
+      portCount[side] += ports.length;
+      if (ports.length === 0) withoutPorts[side].push(c.name);
+      for (const p of ports) {
+        if (!p.name || !p.type) bad.push({ component: c.name, [what]: p.name ?? null, kind: `${what} without name or type`, cite: null });
+        if ((p.evidence ?? []).length === 0) bad.push({ component: c.name, [what]: p.name, kind: "no citation", cite: null });
+        for (const s of p.evidence ?? []) {
+          if (!facts.symbols.has(s)) bad.push({ component: c.name, [what]: p.name, kind: "symbol", cite: s });
+        }
+      }
+    }
+  }
+
+  // Connections: both ends name a component, every field is given, and the evidence resolves.
+  const names = new Set((answer.components ?? []).map((c) => c.name));
+  for (const k of answer.connections ?? []) {
+    const connection = `${k.from} → ${k.to}: ${k.carries}`;
+    for (const end of ["from", "to"]) {
+      if (!names.has(k[end])) bad.push({ connection, kind: `${end} names no component`, cite: k[end] ?? null });
+    }
+    for (const field of ["carries", "type"]) {
+      if (!k[field]) bad.push({ connection, kind: `no ${field}`, cite: null });
+    }
+    if (!CONNECTION_KINDS.includes(k.kind)) bad.push({ connection, kind: "kind", cite: k.kind ?? null });
+    if ((k.evidence ?? []).length === 0) bad.push({ connection, kind: "no citation", cite: null });
+    for (const s of k.evidence ?? []) {
+      if (!facts.symbols.has(s)) bad.push({ connection, kind: "symbol", cite: s });
+    }
   }
 
   for (const t of answer.unlinkedTests ?? []) {
@@ -96,6 +130,11 @@ export function check(facts, answer) {
   return {
     components: (answer.components ?? []).length,
     behaviours,
+    inputs: portCount.inputs,
+    outputs: portCount.outputs,
+    connections: (answer.connections ?? []).length,
+    componentsWithoutInputs: withoutPorts.inputs,
+    componentsWithoutOutputs: withoutPorts.outputs,
     citationsThatDontResolve: bad,
     statusMismatch,
     filesInTwoComponents: [...ownedFiles].filter(([, cs]) => cs.length > 1).map(([f, cs]) => ({ file: f, components: cs })),

@@ -17,6 +17,10 @@ import type { GlassboxMap } from "../src/map/map.ts";
 import type { ImportedName } from "../src/modules.ts";
 import { findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
+import { readCitedCode } from "../src/view/code.ts";
+import { citedRefs } from "../src/view/server.ts";
+import { layout } from "../viewer/lib/layout.js";
+import { behaviourHref, behaviourModel, connectionGroups, gapSections, panelModel, parseRoute, testModel } from "../viewer/lib/model.js";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ufo = path.join(top, ".trial", "ufo");
@@ -363,6 +367,126 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         }
         expect(missing).toEqual([]);
         expect(log.counts.dropped).toBe(log.entries.filter((e) => e.action === "dropped").length);
+      });
+    });
+
+    // The Claude run whose prompt also asks for inputs, outputs and connections (tools/claude-trial).
+    const claimsFile = path.join(top, "docs", "research", "map-approach", "claude-claims", "claims.json");
+    describe.skipIf(!existsSync(claimsFile))("glassbox map --claims with claude-claims/claims.json (inputs, outputs, connections)", () => {
+      const mapFile = path.join(ufo, ".glassbox", "map.yaml");
+      const logFile = path.join(ufo, ".glassbox", "map-log.json");
+      let map: GlassboxMap;
+      let log: MapLog;
+      let refs: Set<string>;
+      beforeAll(() => {
+        const err: string[] = [];
+        const code = main(["map", ufo, "--claims", claimsFile], () => {}, (s) => err.push(s));
+        if (code !== 0) throw new Error(`glassbox map exited ${code}: ${err.join("\n")}`);
+        map = parseMapText(readFileSync(mapFile, "utf8"));
+        log = JSON.parse(readFileSync(logFile, "utf8"));
+        refs = new Set([
+          ...facts.modules.flatMap((m) => [m.ref, ...m.exports.map((e) => e.ref)]),
+          ...facts.declarations.map((d) => d.ref),
+          ...facts.boundary.exports.map((e) => e.ref),
+        ].filter((r): r is string => typeof r === "string"));
+      });
+
+      it("writes a map.yaml of ufo at f06c800 that fits map.schema.json, naming the model and prompt", () => {
+        expect(map.commit).toBe(COMMIT);
+        expect(validateMap(JSON.parse(JSON.stringify(map, (k, v) => (k === "fromCoverage" ? undefined : v))))).toEqual([]);
+        expect(map.generator.model).not.toBe("unknown");
+        expect(map.generator.prompt).toMatch(/^[0-9a-f]{16}$/);
+      });
+
+      it("gives every component at least one input and one output, each with a type and resolved refs", () => {
+        expect(map.components.length).toBeGreaterThan(0);
+        for (const c of map.components) {
+          expect(c.inputs.length, `${c.id} inputs`).toBeGreaterThan(0);
+          expect(c.outputs.length, `${c.id} outputs`).toBeGreaterThan(0);
+          for (const p of [...c.inputs, ...c.outputs]) {
+            expect(p.name && p.type, `${c.id} ${p.id}`).toBeTruthy();
+            expect(p.evidence.length, `${c.id} ${p.id}`).toBeGreaterThan(0);
+            expect(p.evidence.filter((r) => !refs.has(r)), `${c.id} ${p.id}`).toEqual([]);
+          }
+        }
+      });
+
+      it("gives every connection from, to, carries, type, kind and resolved evidence, between kept components", () => {
+        const ids = new Set(map.components.map((c) => c.id));
+        expect(map.connections.length).toBeGreaterThan(0);
+        for (const k of map.connections) {
+          expect(ids.has(k.from) && ids.has(k.to), k.id).toBe(true);
+          expect(k.carries && k.type && k.kind, k.id).toBeTruthy();
+          expect(k.evidence.length, k.id).toBeGreaterThan(0);
+          expect(k.evidence.filter((r) => !refs.has(r)), k.id).toEqual([]);
+        }
+      });
+
+      it("logs every input, output and connection it dropped", () => {
+        const claims: Claims = JSON.parse(readFileSync(claimsFile, "utf8"));
+        const given = (claims.connections ?? []).length;
+        const dropped = (what: string) => log.entries.filter((e) => e.action === "dropped" && e.what === what).length;
+        expect(map.connections.length + dropped("connection")).toBe(given);
+        for (const side of ["inputs", "outputs"] as const) {
+          const kept = map.components.flatMap((c) => c[side]).length;
+          const claimed = claims.components.filter((c) => map.components.some((m) => m.name === c.name)).flatMap((c) => c[side] ?? []).length;
+          expect(kept + log.entries.filter((e) => e.action === "dropped" && e.what === side.slice(0, -1) && map.components.some((m) => e.at.startsWith(`${m.id}/`))).length, side).toBe(claimed);
+        }
+      });
+
+      it("gives the viewer's whole map a card for every component, an arrow for every connection and an entry for every gap", () => {
+        const groups = connectionGroups(map);
+        const drawn = layout(map, groups);
+        expect([...drawn.cards.keys()].sort()).toEqual(map.components.map((c) => c.id).sort());
+        expect(groups.flatMap((g) => g.connections.map((c) => c.id)).sort()).toEqual(map.connections.map((c) => c.id).sort());
+        expect(drawn.edges.map((e) => `${e.from}>${e.to}`)).toEqual(groups.filter((g) => g.from !== g.to).map((g) => `${g.from}>${g.to}`));
+        const sections = gapSections(map);
+        const gapIndexes = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i) => i.index));
+        expect(gapIndexes.sort((a, b) => a - b)).toEqual(map.gaps.map((_, i) => i));
+        expect(sections.find((s) => s.kind === "unassigned")?.items.map((i) => i.text)).toEqual(map.unassigned.map((u) => u.file));
+        for (const item of sections.find((s) => s.kind === "unverified-behaviour")?.items ?? []) expect(item.component, item.text).toBeDefined();
+        expect(layout(map, groups)).toEqual(drawn);
+      });
+
+      it("gives Query strings' panel its behaviours from map.yaml, the prototype-keys one first and unverified, and every connection in and out", () => {
+        const q = map.components.find((c) => c.name === "Query strings")!;
+        expect(parseRoute(`#/c/${encodeURIComponent(q.id)}`, map)).toEqual({ view: "component", id: q.id });
+        const p = panelModel(map, q.id)!;
+        expect(p.summary).toBe(q.summary);
+        expect(p.behaviours.map((b) => b.id).sort()).toEqual(q.behaviours.map((b) => b.id).sort());
+        expect(p.behaviours[0]!.status).toBe("unverified");
+        expect(p.behaviours[0]!.text).toMatch(/__proto__/);
+        expect(p.behaviours[0]!.label).toBe("! Unverified");
+        expect(p.inputs.map((i) => i.name)).toEqual(q.inputs.map((i) => i.name));
+        expect(p.outputs.map((o) => o.name)).toEqual(q.outputs.map((o) => o.name));
+        expect(p.connections.map((k) => k.id).sort()).toEqual(map.connections.filter((k) => k.from === q.id || k.to === q.id).map((k) => k.id).sort());
+      });
+
+      it("loads every behaviour's detail: each cited ref's code from the working copy, unchanged, and each test or group from the map's tests", () => {
+        const served = citedRefs(map);
+        for (const c of map.components) {
+          for (const b of c.behaviours) {
+            expect(parseRoute(behaviourHref(c.id, b.id), map), b.id).toEqual({ view: "component", id: c.id, behaviour: b.id });
+            const detail = behaviourModel(map, c.id, b.id)!;
+            expect(detail.evidence.length, b.id).toBeGreaterThan(0);
+            for (const e of detail.evidence) {
+              expect(served.has(e.ref), `${b.id} ${e.ref}`).toBe(true);
+              const got = readCitedCode(ufo, e.ref);
+              expect(got.stale, `${b.id} ${e.ref}`).toBe(false);
+              expect(got.text.length, `${b.id} ${e.ref}`).toBeGreaterThan(0);
+            }
+            expect(detail.tests.length, b.id).toBe(b.verified_by.length);
+            for (const t of detail.tests) {
+              if (t.kind === "group") expect((t as { cases: unknown[] }).cases.length, `${b.id} ${t.ref}`).toBeGreaterThan(0);
+              else expect((t as { result: string }).result, `${b.id} ${t.ref}`).not.toBe("missing");
+            }
+          }
+        }
+        for (const gap of map.gaps.filter((g) => g.kind === "test-verifies-nothing-stated")) {
+          const t = testModel(map, gap.ref!)!;
+          expect(t, gap.ref).toBeDefined();
+          for (const e of t.covers) expect(readCitedCode(ufo, e.ref).stale, `${gap.ref} ${e.ref}`).toBe(false);
+        }
       });
     });
   });
