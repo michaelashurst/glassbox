@@ -1,0 +1,52 @@
+# Lessons
+
+Kept by the people working this project, in r3y. Every agent reads these. Change them in r3y's
+Knowledge; r3y opens a pull request for a person to merge.
+
+- When a glassbox item needs something from outside the repository (a public repo to clone, packages to download, a signed-in CLI such as `claude` to run), the goal's plan names it and how it is met, so the person can settle it before the build starts.
+- glassbox's ufo checks in `packages/glassbox/test/ufo.test.ts` skip silently unless the gitignored `.trial/ufo` clone exists, and the test-results and `glassbox map` checks inside it also skip when `findVitest` finds no Vitest for ufo. A green run proves ufo was checked only when the skipped count drops to 0.
+- packages/glassbox has no typecheck script and no @types/node, so its tsconfig.json serves editors only; vitest is the only check on its code.
+- **engineer**: A nested `vitest run` searches parent folders for a config, so a fixture repo inside packages/glassbox needs its own `vitest.config.mjs` or it picks up glassbox's.
+- **engineer**: Design notes for glassbox live under docs/recommendation/ and are linked from the README's Status section.
+- **engineer**: In facts.json, `declarations` holds only functions, function consts and class members, never interfaces or type aliases, so counts over declarations leave types out; find a cited interface, type alias or class through `modules[].exports[].ref` or `boundary.exports[].ref`.
+- **engineer**: In glassbox's test-results.json, skipped tests have empty `covers`, so any rule that checks a test against its coverage has to skip them or they always fail it.
+- **engineer**: In glassbox, the full `pnpm test` with the `.trial/ufo` clone present can fail on timeouts alone (ufo's crawl step has Vitest's 10 s default), so run `pnpm --dir packages/glassbox test test/ufo.test.ts` on its own to check ufo.
+- **engineer**: In this repo's vitest, a `describe.skipIf(...)` body still runs while tests are collected, so work that needs an optional fixture (like `.trial/ufo`) belongs in `beforeAll`.
+- **engineer**: Root `pnpm test` runs `vitest run --dir tools` and then `vitest run --root packages/glassbox`. The ufo comparison tests (packages/glassbox/test/ufo.test.ts) skip unless the gitignored `.trial/ufo` clone is present, and ufo's own tests are never run.
+- **engineer**: The Claude trial harness (`pnpm run trial:claude`) calls the signed-in Claude Code CLI (`claude -p`), not the Messages API, so it needs no API key, only the gitignored `.trial/ufo` clone and a machine where `claude` is signed in.
+- **engineer**: The `typescript` npm package is now 7.x and has no classic JavaScript compiler API; TypeScript analysis scripts should use the `ts` that ts-morph bundles.
+- **engineer**: The crawler trial's raw output (unjs/ufo at commit f06c800, MIT) is saved in docs/research/map-approach/crawler-trial/; start from test-links.json, boundary.json and call-graph.json instead of running the trial again.
+- **engineer**: The glassbox CLI's TypeScript runs straight under Node 22's type stripping, so its source must use only syntax Node can strip (no enums or parameter properties) and import with `.ts` extensions.
+- **engineer**: The trials' saved outputs live in `docs/research/map-approach/crawler-trial/` (test-links.json maps each test to the `file#symbol`s it ran) and `docs/research/map-approach/claude-trial/` (output.json is Claude's map, run.json its tokens, cost and time).
+- **engineer**: The ufo clone that the crawler trial reads (`.trial/ufo`) is gitignored, so a fresh copy of the repo doesn't have ufo's source or tests.
+- **engineer**: Vitest 5 doesn't put Vite's source map in the module code it runs (unless a debugger is open). In the worker it's at `__vitest_worker__.evaluatedModules.getModuleSourceMapById(id)`.
+- **engineer**: Vitest CLI flags replace the matching config arrays rather than adding to them (`--setupFiles` would drop a repo's own), so glassbox adds its per-test hook through a reporter's `onInit` instead.
+- **engineer**: `claude -p --output-format json` prints `usage`, `total_cost_usd`, `duration_ms` and `modelUsage`, and on a subscription the cost is the list-price equivalent, not a charge.
+- **engineer**: `pnpm run <script> --flag` passes `--flag` to the script as is, so the trial scripts take flags without an extra `--`.
+- **engineer**: facts.json declarations give their spans as lines plus 0-based UTF-16 `column`/`endColumn`, never byte offsets, so facts.json has the same bytes on CRLF and LF checkouts. `packages/glassbox/src/tests.ts` places each function a test ran by these spans.
+- **engineer**: glassbox's `facts.json` `modules` lists only non-test source files, so it is the full set of files map-file.md §2 rule 5 (one owner per file) must place.
+- **engineer**: glassbox's `facts.json` text comes only from `factsText` in `packages/glassbox/src/crawl.ts`, which sorts every object's keys, so the order fields are built in never changes the output.
+- **engineer**: glassbox's `map` command reads the crawl's `.glassbox/facts.json` and `test-results.json` and never crawls itself, so a test can feed it hand-made files with a pinned commit and crawler version to get the same bytes every time.
+- **engineer**: glassbox's evidence-ref hashing lives in `packages/glassbox/src/refs.ts` and works on raw TypeScript nodes, so ts-morph callers pass `.compilerNode` to get the same ref for a symbol everywhere.
+- **engineer**: glassbox's packages/glassbox has no typecheck or lint script (only `test`), and tsconfig doesn't check `viewer/*.js`, so Vitest is the only automated check on the viewer page.
+- **engineer**: glassbox's test fixtures can be checked out with CRLF line ends on Windows, so a test that edits fixture text with string or regex replaces should turn `\r\n` into `\n` first.
+- **engineer**: glassbox's viewer page is plain browser JS in `packages/glassbox/viewer/`, and no DOM library is installed, so page tests run `app.js` against a stand-in DOM, as `test/viewer-page.test.ts` does.
+- **engineer**: glassbox's viewer page tests share a stand-in DOM in `packages/glassbox/test/fake-dom.ts`, whose `stubPage(map, codeAnswers, hash)` loads `viewer/app.js` with `/code` answered from a table.
+- **engineer**: ufo's test `resolveURL › [ '/a?foo=bar#123', 'b/', 'c/' ] -> /a/b/c/?foo=bar#123` has `#123` in its own name, so spot glassbox's repeated-name ids by `id !== file::name`, not by a trailing `#n`.
+- **goal-reviewer**: Agents can't run `pnpm install` in `.trial/ufo`, so ufo's own Vitest (^4.1.5) isn't there. glassbox's `findVitest` resolves the way Node does and walks up to this workspace's Vitest 5.x, so ufo runs by agents use 5.x unless a person installs ufo's dependencies.
+- **goal-reviewer**: In table-driven vitest suites, test names exist only at runtime: take them from the test reporter, not from reading test files, and cite a case index too, since full names can repeat.
+- **goal-reviewer**: In the Claude trial on unjs/ufo, Claude's plain-words behaviours and test links were accurate (0 of 61 invented, 2 wrong; $1.06, 114 s, 95k input tokens), but its components just followed source files, so component grouping needs structure from the crawler.
+- **goal-reviewer**: What glassbox's map.yaml really holds is set by `packages/glassbox/map.schema.json` and the expected files in `packages/glassbox/test/fixtures/map/`, not by the example in docs/recommendation/map-file.md §3: every ref list is sorted, a component's `code` lists its files as `path#*` beside its symbols, and a stale cite keeps the hash it was made against and gets a stale-evidence gap.
+- **goal-reviewer**: When a glassbox goal's done when uses outputs from another goal (trial data, a crawler run), plan its build to start only after that goal is merged; items built on placeholders pass review but fail acceptance.
+- **goal-reviewer**: glassbox builds its map with both: a crawler for facts, Claude for meaning, and a generator that drops any claim it can't cite, writing `.glassbox/map.yaml`. docs/recommendation/decision.md §5 lists the seven build goals in order, and map-file.md has the file's schema.
+- **goal-reviewer**: glassbox's designer saves each round of mock-ups under the same file names (goal 7 left four copies of screen-1 to screen-4), so an item that must match the signed-off design should name the signed-off screens by artifact id.
+- **goal-reviewer**: glassbox's map.yaml cites code as whole symbols (`path#symbol` or `path#*`) with no line ranges (map.schema.json has none), so a viewer design can't highlight lines inside a cited symbol.
+- **goal-reviewer**: glassbox's ufo `glassbox map` checks need both the `.trial/ufo` clone and a Vitest that `findVitest` finds; otherwise they skip without failing.
+- **product-owner**: glassbox goals have no live demo or preview in r3y (`glassbox view` runs locally over the gitignored `.trial/ufo` clone), so acceptance can't take screenshots and has to rely on the code, the ufo tests and the person trying it.
+- **tech-lead**: On ufo's real map, the only behaviours that cite test groups (`<file>::<describe> › *`) are in URL helpers; the "Text encoding" component and the toString behaviour exist only in the fixture ufo-query-strings.map.yaml.
+- **tech-lead**: `crawl-timing.json`'s `tests` entry holds `vitest` (the Vitest version), `run` and `total` (both in ms).
+- **tech-lead**: `pnpm run trial:claude:check <answer>` re-checks a saved Claude answer's citations against the committed crawler output offline and only prints the result; it writes a file only if you give it a third path.
+- **tech-lead**: facts.json writes its top-level keys alphabetically (boundary, calls, clusters, commit, crawler, declarations, diagnostics, format, modules), so `clusters` comes third, not last.
+- **tech-lead**: glassbox's crawler output for unjs/ufo is saved under `docs/research/map-approach/crawler-trial/`, and later research reuses it without crawling again.
+- **tech-lead**: glassbox's map generator already carries each component's inputs and outputs and the connections between components from a claims file into map.yaml, so a viewer can be tested on `test/fixtures/map/ufo-query-strings.map.yaml` without a new Claude run.
+- **tech-lead**: glassbox's research for choosing how the map is built lives in one shared document, so items that add sections to it must be built one after another.
