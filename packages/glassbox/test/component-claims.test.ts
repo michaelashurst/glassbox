@@ -121,7 +121,7 @@ const dir = ${JSON.stringify(dir)};
 const answers = ${JSON.stringify(answers)};
 const stdin = fs.readFileSync(0, "utf8");
 const m = /\\(id "([^"]+)"\\)/.exec(stdin);
-const key = m ? m[1] : "group";
+const key = (m ? m[1] : "group") + (stdin.includes("listing the connections") ? "-conn" : "");
 const nFile = dir + "/n-" + key;
 const n = fs.existsSync(nFile) ? Number(fs.readFileSync(nFile, "utf8")) : 0;
 fs.writeFileSync(nFile, String(n + 1));
@@ -132,7 +132,7 @@ fs.writeFileSync(dir + "/active/" + process.pid, "");
 fs.writeFileSync(dir + "/seen-" + fs.readdirSync(dir + "/active").length + "-" + process.pid, "");
 const finish = () => {
   fs.rmSync(dir + "/active/" + process.pid);
-  const answer = answers[key][n];
+  const answer = answers[key] ? answers[key][n] : key.endsWith("-conn") ? { connections: [] } : undefined;
   if (answer && answer.fail) { console.error("boom"); process.exit(1); }
   const events = [
     { type: "assistant", message: { content: [{ type: "tool_use", name: "mcp__glassbox__cluster" }, { type: "text", text: "x" }] } },

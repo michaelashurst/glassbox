@@ -33,6 +33,8 @@ export interface MapLog {
   counts: { dropped: number; kept: number; added: number };
   /** Every log entry, in the order the generator made them: claims (rules 1 to 3), coverage, then rule 5. */
   entries: ClaimsLogEntry[];
+  /** `map --claude` only: calls between components that no connection covers, each with why. */
+  uncoveredCalls?: { ref: string; from: string; to: string; fromComponent: string; toComponent: string; reason: string }[];
 }
 
 /** What `mapToFiles` wrote. */
@@ -109,7 +111,7 @@ export function mapLogText(mapLog: MapLog): string {
  * `OwnershipError` (exit 1) when a file is in two components; and an `Error` when the map doesn't
  * fit map.schema.json. Whatever it throws, it writes nothing.
  */
-export function mapToFiles(repo: string, claimsFile: string): MapRun {
+export function mapToFiles(repo: string, claimsFile: string, uncoveredCalls?: MapLog["uncoveredCalls"]): MapRun {
   const dir = path.join(path.resolve(repo), ".glassbox");
   const facts = readInput(dir, "facts.json");
   const results = readInput(dir, "test-results.json");
@@ -139,6 +141,7 @@ export function mapToFiles(repo: string, claimsFile: string): MapRun {
   const assembled = writeAssembledMap(file, verified, f, r, mapHeader(repo, f, r, claims));
   const count = (action: ClaimsLogEntry["action"]): number => assembled.log.filter((l) => l.action === action).length;
   const mapLog: MapLog = { format: 1, commit: f.commit!, counts: { dropped: count("dropped"), kept: count("kept"), added: count("added") }, entries: assembled.log };
+  if (uncoveredCalls) mapLog.uncoveredCalls = uncoveredCalls;
   const logFile = path.join(dir, "map-log.json");
   writeFileSync(logFile, mapLogText(mapLog));
   return { ...assembled, file, logFile, mapLog };
