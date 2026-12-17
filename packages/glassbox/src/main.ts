@@ -80,7 +80,7 @@ export function main(args: string[], out = console.log, err = console.error): nu
   const covered = new Set(tests.flatMap((t) => t.covers)).size;
   out(
     `glassbox: wrote ${run.file}: ${tests.length} tests, ${count("passed")} passed, ` +
-      `${count("failed")} failed, ${count("skipped")} skipped (vitest ${runner.version}); ` +
+      `${count("failed")} failed, ${count("skipped")} skipped (${runner.name} ${runner.version}); ` +
       `${covered} of ${facts.declarations.length} declarations run by a test`,
   );
   out(`glassbox: the test run took ${run.times.total} ms; in crawl-timing.json as tests`);

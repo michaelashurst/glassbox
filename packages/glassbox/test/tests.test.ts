@@ -1,5 +1,5 @@
 // glassbox crawl running a repo's own Vitest suite into .glassbox/test-results.json.
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,7 @@ import { main } from "../src/main.ts";
 import { crawlToFile } from "../src/crawl.ts";
 import type { DeclarationFact } from "../src/calls.ts";
 import type { CrawlTiming, Facts } from "../src/crawl.ts";
-import { coversFromRecords, declarationPlacer, findVitest, testsFromReport, testsToFile } from "../src/tests.ts";
+import { coversFromRecords, declarationPlacer, findNodeTest, findVitest, runTests, testsFromReport, testsToFile } from "../src/tests.ts";
 import type { TestResults } from "../src/tests.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -171,6 +171,71 @@ describe("covers in a repo built from arrow callbacks", () => {
       // Ran while lazy.ts loaded, during the test.
       `src/lazy.ts:${lineOf("src/lazy.ts", ".map(")} (anonymous)`,
     ]);
+  });
+});
+
+describe("glassbox crawl runs the repo's node --test", () => {
+  const nodeRepo = path.join(here, "fixtures", "node-test");
+  let facts: Facts;
+  let results: TestResults;
+  let lines: string[] = [];
+  beforeAll(() => {
+    rmSync(path.join(nodeRepo, ".glassbox"), { recursive: true, force: true });
+    expect(main(["crawl", nodeRepo], (l) => lines.push(l))).toBe(0);
+    facts = JSON.parse(readFileSync(path.join(nodeRepo, ".glassbox", "facts.json"), "utf8"));
+    results = JSON.parse(readFileSync(path.join(nodeRepo, ".glassbox", "test-results.json"), "utf8"));
+  }, 60_000);
+  afterAll(() => {
+    rmSync(path.join(nodeRepo, ".glassbox"), { recursive: true, force: true });
+  });
+
+  it("records each test's name and whether it passed (proves c1)", () => {
+    expect(results.format).toBe(1);
+    expect(results.runner).toEqual({ name: "node", version: process.version.slice(1) });
+    expect(results.tests.map((t) => [t.id, t.status])).toEqual([
+      ["test/add.test.ts::add › adds two numbers", "passed"],
+      ["test/add.test.ts::add › wrong on purpose › fails", "failed"],
+      ["test/add.test.ts::add › is skipped", "skipped"],
+      ["test/shout.test.ts::shouts", "passed"],
+    ]);
+    expect(lines[2]).toContain(`4 tests, 2 passed, 1 failed, 1 skipped (node ${process.version.slice(1)}); 2 of 3 declarations run by a test`);
+  });
+
+  it("links each test only to the code it ran, in the .ts file (proves c1, c2)", () => {
+    const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+    expect(Object.fromEntries(results.tests.map((t) => [t.id, t.covers]))).toEqual({
+      "test/add.test.ts::add › adds two numbers": [ref("src/add.ts#add")],
+      // A failing test ran what it ran; neverCalled and shout are not its.
+      "test/add.test.ts::add › wrong on purpose › fails": [ref("src/add.ts#add")],
+      "test/add.test.ts::add › is skipped": [],
+      "test/shout.test.ts::shouts": [ref("src/shout.ts#shout")],
+    });
+  });
+
+  it("leaves nothing of its hooks in the repo and puts the run's time in crawl-timing.json", () => {
+    expect(existsSync(path.join(nodeRepo, ".glassbox", "node-test"))).toBe(false);
+    const timing: CrawlTiming = JSON.parse(readFileSync(path.join(nodeRepo, ".glassbox", "crawl-timing.json"), "utf8"));
+    expect(Object.keys(timing.tests!)).toEqual(["node", "run", "total"]);
+  });
+
+  it("reads the node arguments from the test script, and lets Vitest win (proves c3)", () => {
+    expect(findNodeTest(nodeRepo)).toEqual({ args: ["--test"], version: process.version.slice(1) });
+    const repo = mkdtempSync(path.join(tmpdir(), "glassbox-node-script-"));
+    try {
+      const script = (test: string, extra: object = {}) => writeFileSync(path.join(repo, "package.json"), JSON.stringify({ scripts: { test }, ...extra }));
+      script("FOO=1 node --test --test-reporter=spec test/*.test.ts && echo done");
+      expect(findNodeTest(repo)).toEqual({ args: ["--test", "test/*.test.ts"], version: process.version.slice(1) });
+      script("vitest run");
+      expect(findNodeTest(repo)).toEqual({ reason: "its test script doesn't run node" });
+      script("node build.js");
+      expect(findNodeTest(repo)).toEqual({ reason: "its test script doesn't use node --test" });
+      // Vitest listed as well (found through the workspace's hoisted copy): Vitest runs, not node --test.
+      script("node --test", { devDependencies: { vitest: "*" } });
+      const run = runTests(repo, []);
+      expect(run.results?.runner.name).toBe("vitest");
+    } finally {
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 });
 

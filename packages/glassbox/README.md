@@ -86,6 +86,8 @@ After the facts, `crawl` runs the repo's own Vitest suite once (`vitest run` in 
 
 "The repo's own Vitest" is `vitest` listed in the repo's `package.json` and installed where Node finds it from the repo (a workspace's hoisted copy counts). When there is none, or it is listed but not installed, or the run gives no report, the crawl writes no test-results.json and says why. A failing test is a result, not an error: the crawl still exits 0.
 
+**Node's own runner.** When vitest is not listed and the `test` script runs `node --test …`, the crawl runs that command's node arguments with `--import <repo>/.glassbox/node-test/node-setup.mjs` and a reporter that reports nothing but writes each test's describe path and status. Root-level `beforeEach`/`afterEach` hooks in the setup file take a V8 precise-coverage snapshot around every test (they do fire per test, so no per-file fallback is used). With Node ≥22.18 type stripping the offsets are already in the `.ts` file; a script with an inline source map is taken back through it. test-results.json has the same shape, with `runner: {name: "node", version}` and, in crawl-timing.json, `tests.node` in place of `tests.vitest`. Vitest wins when both are listed. Fixture: `test/fixtures/node-test`.
+
 | Key | What it holds |
 |---|---|
 | `format` | The shape of the file, `1`. |
