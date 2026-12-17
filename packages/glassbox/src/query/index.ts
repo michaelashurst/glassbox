@@ -92,6 +92,14 @@ export interface CodeAnswer {
   stale: boolean;
 }
 
+/** What `code` answers for generated code: its name and signature, never the code. */
+export interface GeneratedCodeAnswer {
+  ref: string;
+  file: string;
+  generated: true;
+  signature: string | null;
+}
+
 const TOP = 5;
 const MAX_LINES = 80;
 const isError = (a: unknown): a is QueryError => typeof a === "object" && a !== null && "error" in a;
@@ -113,7 +121,8 @@ export interface Crawl {
   callers(ref: string): Answer<{ ref: string; callers: CallSite[] }>;
   callees(ref: string): Answer<{ ref: string; callees: CallSite[]; external: string[] }>;
   tests_for(ref: string): Answer<{ ref: string; tests: TestBrief[]; testsKnown: boolean }>;
-  code(ref: string, maxLines?: number): Answer<CodeAnswer>;
+  /** Generated code gives `{ generated: true, signature }` and no text. */
+  code(ref: string, maxLines?: number): Answer<CodeAnswer | GeneratedCodeAnswer>;
 }
 
 /** Reads `<repo>/.glassbox/facts.json` (and test-results.json when there is one). Throws when facts.json is missing or isn't JSON. */
@@ -243,6 +252,18 @@ export function loadCrawl(repoDir: string, facts: Facts, testResults: TestResult
     };
   };
 
+  const generatedFiles = new Set(facts.modules.filter((m) => m.generated).map((m) => m.file));
+  const moduleByFile = new Map(facts.modules.map((m) => [m.file, m]));
+  /** What `code` gives for generated code instead of its text: the declaration's signature, or a file's export names. */
+  const generatedSignature = (ref: string, file: string): string | null => {
+    const d = byRef.get(ref);
+    if (d) return detail(d).signature;
+    const m = moduleByFile.get(file);
+    if (ref === m?.ref) return m.exports.map((e) => `${e.kind} ${e.name}`).join("\n") || null;
+    const e = m?.exports.find((x) => x.ref === ref);
+    return e?.line != null ? (linesOf(file)?.[e.line - 1]?.trim() ?? null) : null;
+  };
+
   const clusterBrief = (id: string): ClusterBrief => {
     const c = clusters.get(id)!;
     const partners = new Map<string, Set<string>>();
@@ -287,6 +308,8 @@ export function loadCrawl(repoDir: string, facts: Facts, testResults: TestResult
     },
     code(ref, maxLines = MAX_LINES) {
       if (typeof ref !== "string" || !known.has(ref)) return unknownRef(ref);
+      const file = ref.slice(0, ref.indexOf("#"));
+      if (generatedFiles.has(file)) return { ref, file, generated: true, signature: generatedSignature(ref, file) };
       const cap = Number.isFinite(maxLines) && maxLines >= 1 ? Math.floor(maxLines) : MAX_LINES;
       try {
         const c = readCitedCode(repo, ref);
