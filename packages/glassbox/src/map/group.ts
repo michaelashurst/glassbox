@@ -64,17 +64,18 @@ const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
 /** The instruction. No code: Claude reads the crawl through the tools. */
-export function groupPrompt(repo: string, problems: string[] = []): string {
+export function groupPrompt(repo: string, problems: string[] = [], unclustered: string[] = []): string {
   const lines = [
     `You are mapping the code of the repository "${repo}" for a reader who has not seen it.`,
     "Use the glassbox tools (list_clusters, cluster, list_entry_points, get_declaration, code) to look at the crawler's clusters.",
     "Group them into components: named capabilities, each with a one-line description. Aim for 4 to 8 components for a library of this size; none may be a grab-bag of unrelated helpers.",
-    "Merge clusters that serve one capability and split a cluster that mixes several. Every file listed by list_clusters must be in exactly one component. Generated files go in components of their own (set generated: true) and never share one with hand-written code.",
+    "Merge clusters that serve one capability and split a cluster that mixes several. Every source file must be in exactly one component: the files of the clusters, and the files in no cluster listed below. Generated files go in components of their own (set generated: true) and never share one with hand-written code.",
     "Answer with only a JSON object, no other text:",
     '{"components":[{"name":"...","description":"one line","files":["path"],"clusters":["cluster:id"],"generated":false}],' +
       '"decisions":[{"kind":"merged"|"split","clusters":["cluster:id"],"components":["name"],"reason":"why"}]}',
     "Every merge or split needs a decision with its reason.",
   ];
+  if (unclustered.length > 0) lines.push("Source files that are in no cluster (barrels, type-only modules); place each in a component too:", ...unclustered.map((f) => `- ${f}`));
   if (problems.length > 0) lines.push("Your previous answer had these problems; fix them:", ...problems.map((p) => `- ${p}`));
   return lines.join("\n");
 }
@@ -134,6 +135,28 @@ export function checkGrouping(answer: string, facts: Pick<Facts, "modules" | "cl
     for (const id of cl) if (!clusterIds.has(id)) problems.push(`decisions/${i} names "${id}", which is not a cluster`);
     decisions.push({ kind: d.kind, clusters: cl, components: strings(d.components), reason: d.reason.trim() });
   });
+  // c2: every merge or split carries a reason.
+  const inComponents = new Map<string, Set<string>>();
+  for (const c of components) {
+    for (const id of c.clusters) {
+      if (!clusterIds.has(id)) {
+        problems.push(`component "${c.name}" names "${id}", which is not a cluster`);
+        continue;
+      }
+      if (!inComponents.has(id)) inComponents.set(id, new Set());
+      inComponents.get(id)!.add(c.name);
+    }
+    const ids = [...new Set(c.clusters.filter((id) => clusterIds.has(id)))];
+    if (ids.length > 1) {
+      const covered = decisions.some((d) => d.kind === "merged" && (d.components.includes(c.name) || ids.every((id) => d.clusters.includes(id))));
+      if (!covered) problems.push(`component "${c.name}" merges ${ids.length} clusters but no "merged" decision gives the reason`);
+    }
+  }
+  for (const [id, comps] of inComponents) {
+    if (comps.size > 1 && !decisions.some((d) => d.kind === "split" && d.clusters.includes(id))) {
+      problems.push(`cluster "${id}" is split over ${[...comps].map((n) => `"${n}"`).join(", ")} but no "split" decision gives the reason`);
+    }
+  }
   return problems.length > 0 ? { problems } : { file: { components, decisions }, problems };
 }
 
@@ -182,12 +205,14 @@ export function groupToFiles(repo: string): { componentsFile: string; runFile: s
     const mcpConfig = path.join(tmp, "mcp.json");
     writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { glassbox: { command: process.execPath, args: [CLI, "tools", path.resolve(repo)] } } }));
     const name = repoName(repo);
+    const clustered = new Set(facts.clusters.flatMap((c) => (Array.isArray(c.files) ? c.files : [])));
+    const unclustered = facts.modules.map((m) => m.file).filter((f) => !clustered.has(f));
     const calls: CallRecord[] = [];
     let model: string | null = null;
     let problems: string[] = [];
     for (let attempt = 1; attempt <= 2; attempt++) {
       const r = spawnSync("claude", ["-p", "--output-format", "json", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
-        input: groupPrompt(name, problems),
+        input: groupPrompt(name, problems, unclustered),
         encoding: "utf8",
         maxBuffer: 64 * 1024 * 1024,
         cwd: path.resolve(repo),

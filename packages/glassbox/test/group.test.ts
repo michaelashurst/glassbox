@@ -6,7 +6,10 @@ import { main } from "../src/main.ts";
 import { checkGrouping, groupPrompt } from "../src/map/group.ts";
 
 const modules = [{ file: "src/a.ts" }, { file: "src/b.ts" }, { file: "src/gen/x.ts", generated: true }] as never;
-const clusters = [{ id: "cluster:a" }, { id: "cluster:b" }] as never;
+const clusters = [
+  { id: "cluster:a", files: ["src/a.ts"] },
+  { id: "cluster:b", files: ["src/b.ts"] },
+] as never;
 const facts = { modules, clusters };
 
 const good = {
@@ -44,6 +47,25 @@ describe("checkGrouping", () => {
     const bad = { ...good, decisions: [{ kind: "split", clusters: ["cluster:a"], components: [], reason: "" }] };
     expect(checkGrouping(JSON.stringify(bad), facts).problems.join()).toContain("decisions/0");
   });
+  it("needs a merged decision for a component of several clusters (c2)", () => {
+    const bad = { ...good, decisions: [] };
+    expect(checkGrouping(JSON.stringify(bad), facts).problems.join()).toContain('merges 2 clusters but no "merged" decision');
+  });
+  it("needs a split decision for a cluster spread over components (c2)", () => {
+    const g = {
+      components: [
+        { name: "A", description: "a", files: ["src/a.ts"], clusters: ["cluster:a"] },
+        { name: "B", description: "b", files: ["src/b.ts", "src/gen/x.ts"], clusters: ["cluster:a"] },
+      ],
+    };
+    expect(checkGrouping(JSON.stringify(g), facts).problems.join()).toContain('cluster "cluster:a" is split');
+    const ok = { ...g, decisions: [{ kind: "split", clusters: ["cluster:a"], components: ["A", "B"], reason: "two jobs" }] };
+    expect(checkGrouping(JSON.stringify(ok), facts).problems.join()).not.toContain("is split");
+  });
+  it("rejects a cluster id that is not in the crawl", () => {
+    const bad = { ...good, components: [{ ...good.components[0]!, clusters: ["cluster:zzz"] }, good.components[1]!] };
+    expect(checkGrouping(JSON.stringify(bad), facts).problems.join()).toContain('"cluster:zzz", which is not a cluster');
+  });
   it("rejects text that is not JSON", () => {
     expect(checkGrouping("sorry", facts).problems).toHaveLength(1);
   });
@@ -53,6 +75,7 @@ describe("prompt", () => {
   it("holds the repo name and instruction, and the problems on a retry (c1)", () => {
     expect(groupPrompt("o/r")).toContain('"o/r"');
     expect(groupPrompt("o/r", ["x is in no component"])).toContain("- x is in no component");
+    expect(groupPrompt("o/r", [], ["src/index.ts"])).toContain("- src/index.ts");
   });
 });
 
@@ -108,7 +131,9 @@ console.log(JSON.stringify({ type: "result", is_error: false, result: JSON.strin
     expect(mr.model).toBe("claude-test");
     const args = JSON.parse(readFileSync(path.join(dir, "args0"), "utf8")) as string[];
     expect(args).toEqual(expect.arrayContaining(["-p", "--output-format", "json", "--mcp-config", "--allowedTools", "mcp__glassbox__*"]));
-    expect(readFileSync(path.join(dir, "stdin0"), "utf8")).not.toContain("src/a.ts");
+    const stdin = readFileSync(path.join(dir, "stdin0"), "utf8");
+    expect(stdin).not.toContain("src/a.ts"); // clustered files are found through the tools
+    expect(stdin).toContain("- src/gen/x.ts"); // a file in no cluster is named in the prompt
   });
 
   it("retries once with the problems listed, and adds up both calls", () => {
