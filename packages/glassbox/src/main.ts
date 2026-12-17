@@ -13,6 +13,7 @@ import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
+import { groupToFiles } from "./map/group.ts";
 import { testsToFile } from "./tests.ts";
 import { toolsCommand } from "./tools/server.ts";
 import { version } from "./version.ts";
@@ -20,6 +21,7 @@ import { viewCommand } from "./view/command.ts";
 
 const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox map <repo> --claims <file>
+       glassbox map <repo> --claude
        glassbox view [repo] [--port n] [--no-open]
        glassbox tools <repo>
 
@@ -29,6 +31,8 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
   map <repo>     hold a claims file to facts.json and test-results.json and write
                  <repo>/.glassbox/map.yaml, and what was dropped to map-log.json
   --claims       the claims file (JSON, the shape of the Claude trial's output.json)
+  --claude       instead of --claims: ask \`claude -p\` (on PATH) to group the crawler's clusters into
+                 named components; writes components.json and, with its tokens, cost and time, map-run.json
   view [repo]    serve the map in <repo>/.glassbox/map.yaml (the current folder if left out)
                  and the code it cites on http://127.0.0.1, and open it in the browser
   --port n       view only: the port (default 4400, or any free one when that is taken)
@@ -98,20 +102,30 @@ export function main(args: string[], out = console.log, err = console.error): nu
 function map(args: string[], out: (s: string) => void, err: (s: string) => void): number {
   const positional: string[] = [];
   let claims: string | undefined;
+  let claude = false;
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
-    if (a === "--claims" && claims === undefined && i + 1 < args.length) claims = args[++i];
+    if (a === "--claude" && !claude) claude = true;
+    else if (a === "--claims" && claims === undefined && i + 1 < args.length) claims = args[++i];
     else if (a.startsWith("--claims=") && claims === undefined) claims = a.slice("--claims=".length);
     else if (a.startsWith("--")) return usage(err);
     else positional.push(a);
   }
-  if (positional.length !== 1 || !claims) return usage(err);
+  if (positional.length !== 1 || (!claims && !claude) || (claims && claude)) return usage(err);
   const repo = path.resolve(positional[0]!);
   if (!existsSync(repo) || !statSync(repo).isDirectory()) {
     err(`glassbox: no such folder: ${positional[0]}`);
     return 2;
   }
   try {
+    if (claude) {
+      const g = groupToFiles(repo);
+      out(`glassbox: wrote ${g.componentsFile}: ${g.components.components.length} components, ${g.components.decisions.length} merge/split decisions`);
+      const t = g.run.totals;
+      out(`glassbox: wrote ${g.runFile}: ${t.calls} call${t.calls === 1 ? "" : "s"}, ${t.inputTokens} in / ${t.outputTokens} out tokens, $${t.costUsd.toFixed(4)}, ${(t.durationMs / 1000).toFixed(1)} s`);
+      return 0;
+    }
+    if (!claims) return usage(err);
     const run = mapToFiles(repo, path.resolve(claims));
     const { map: m, mapLog } = run;
     const behaviours = m.components.flatMap((c) => c.behaviours);
