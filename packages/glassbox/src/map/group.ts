@@ -4,7 +4,7 @@
 // instruction, no code. The answer is checked (every source file in exactly one component, generated
 // code in components of its own); when it fails, Claude is asked once more with the problems listed.
 // Writes .glassbox/components.json and .glassbox/map-run.json (usage, cost and time of each call).
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -49,6 +49,8 @@ export interface CallRecord {
   usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheCreationTokens: number };
   /** The problems the answer had (empty when it passed). */
   problems: string[];
+  /** Tool calls Claude made (counted from the streamed events; only the parallel claims calls). */
+  toolCalls?: number;
 }
 
 export interface MapRunFile {
@@ -211,6 +213,66 @@ export function callClaude(repo: string, mcpConfig: string, prompt: string, atte
   if (r.error) throw new Error(`could not run claude: ${r.error.message}`);
   if (r.status !== 0) throw new Error(`claude exited ${r.status}: ${(r.stderr || r.stdout).trim().slice(0, 500)}`);
   return readCall(r.stdout, attempt);
+}
+
+/** Like `withGlassboxTools`, for work that waits (the parallel claims calls). */
+export async function withGlassboxToolsAsync<T>(repo: string, fn: (mcpConfig: string) => Promise<T>): Promise<T> {
+  const tmp = mkdtempSync(path.join(tmpdir(), "glassbox-mcp-"));
+  try {
+    const mcpConfig = path.join(tmp, "mcp.json");
+    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { glassbox: { command: process.execPath, args: [CLI, "tools", path.resolve(repo)] } } }));
+    return await fn(mcpConfig);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/**
+ * One `claude -p` call that doesn't block, so several can run at once. Streams the events so the tool
+ * calls can be counted (`toolCalls` on the record). Rejects when claude can't run, exits non-zero, or
+ * prints no result.
+ */
+export function callClaudeAsync(repo: string, mcpConfig: string, prompt: string, attempt: number): Promise<{ text: string; model: string | null; record: CallRecord }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn("claude", ["-p", "--output-format", "stream-json", "--verbose", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
+      cwd: path.resolve(repo),
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8").on("data", (d: string) => (stdout += d));
+    child.stderr.setEncoding("utf8").on("data", (d: string) => (stderr += d));
+    child.on("error", (e) => reject(new Error(`could not run claude: ${e.message}`)));
+    child.stdin.on("error", () => {});
+    child.on("close", (code) => {
+      if (code !== 0) return reject(new Error(`claude exited ${code}: ${(stderr || stdout).trim().slice(0, 500)}`));
+      let result: string | undefined;
+      let toolCalls = 0;
+      for (const line of stdout.split("\n")) {
+        if (line.trim() === "") continue;
+        let ev: unknown;
+        try {
+          ev = JSON.parse(line);
+        } catch {
+          continue;
+        }
+        if (!isObj(ev)) continue;
+        if (ev.type === "result") result = line;
+        else if (ev.type === "assistant" && isObj(ev.message) && Array.isArray(ev.message.content)) {
+          toolCalls += ev.message.content.filter((b) => isObj(b) && b.type === "tool_use").length;
+        }
+      }
+      if (result === undefined) return reject(new Error("claude did not print JSON (is `claude -p --output-format stream-json` available?)"));
+      try {
+        const call = readCall(result, attempt);
+        call.record.toolCalls = toolCalls;
+        resolve(call);
+      } catch (e) {
+        reject(e as Error);
+      }
+    });
+    child.stdin.end(prompt);
+  });
 }
 
 /**

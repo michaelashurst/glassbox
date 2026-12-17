@@ -1,5 +1,5 @@
 // `glassbox map <repo> --claude`, step 2: Claude writes each component's claims through the tools
-// (architecture note §1 step 3). One `claude -p` call per component, one at a time, with only the
+// (architecture note §1 step 3). One `claude -p` call per component, up to `--jobs` at once, with only the
 // glassbox tools allowed. The prompt holds the component's id, description, files and clusters, never
 // code: Claude reads signatures first (cluster, get_declaration) and the code of one cited piece at a
 // time (code). Each answer is a claims file for that component alone; the answers are merged into
@@ -10,13 +10,24 @@ import { stableJsonText } from "../crawl.ts";
 import { ClaimsError, parseClaims, slug } from "./claims.ts";
 import type { ClaimComponent, Claims } from "./claims.ts";
 import { MapInputError, repoName } from "./command.ts";
-import { callClaude, withGlassboxTools } from "./group.ts";
+import { callClaudeAsync, withGlassboxToolsAsync } from "./group.ts";
 import type { CallRecord, ComponentsFile, GroupedComponent, MapRunFile } from "./group.ts";
 
-/** The calls made for the claims, in the order made. */
+/** The calls made for the claims, one entry per call, grouped by component in the components' order. */
 export interface ClaimsRun {
-  calls: (CallRecord & { component: string })[];
-  totals: { calls: number; durationMs: number; costUsd: number; inputTokens: number; outputTokens: number };
+  calls: (CallRecord & { kind: "claims"; component: string; /** Calls made for this component. */ attempts?: number; status: "ok" | "failed" })[];
+  totals: {
+    calls: number;
+    durationMs: number;
+    costUsd: number;
+    inputTokens: number;
+    outputTokens: number;
+    cacheReadTokens: number;
+    cacheCreationTokens: number;
+    toolCalls: number;
+    failedCalls: number;
+    componentsNotWritten: string[];
+  };
 }
 
 /** The instruction for one component. No code. */
@@ -86,13 +97,27 @@ export function mergeClaims(parts: Claims[], model: string | null): Claims {
   };
 }
 
+/** How many component calls run at once unless `--jobs` says otherwise. */
+export const DEFAULT_JOBS = 6;
+
+/** Thrown when some components' claims could not be written; map-run.json still records every call. */
+export class ComponentsNotWrittenError extends Error {
+  readonly components: string[];
+  constructor(components: string[], detail: string) {
+    super(`claims not written for ${components.length} component${components.length === 1 ? "" : "s"}: ${components.join(", ")}\n${detail}`);
+    this.name = "ComponentsNotWrittenError";
+  }
+}
+
 /**
- * Asks Claude for each component's claims (one call at a time, one retry each), and writes the merged
- * claims.json and the calls' usage under `claims` in map-run.json. Needs components.json from the
- * grouping step. Throws a `MapInputError` for a missing input and an `Error` when a component's claims
+ * Asks Claude for each component's claims, up to `jobs` calls at once. A call that fails (claude exits
+ * non-zero, prints no JSON, or the answer is invalid) is retried once, with the problems when there
+ * are any. Writes the merged claims.json (only when every component was written) and the calls'
+ * usage under `claims` in map-run.json (always). Needs components.json from the grouping step. Throws
+ * a `MapInputError` for a missing input and a `ComponentsNotWrittenError` naming the components that
  * are still wrong after the retry; then claims.json is not written.
  */
-export function claimsToFiles(repo: string): { claimsFile: string; claims: Claims; run: ClaimsRun } {
+export async function claimsToFiles(repo: string, jobs = DEFAULT_JOBS): Promise<{ claimsFile: string; claims: Claims; run: ClaimsRun }> {
   const dir = path.join(path.resolve(repo), ".glassbox");
   const factsFile = path.join(dir, "facts.json");
   const componentsFile = path.join(dir, "components.json");
@@ -102,40 +127,76 @@ export function claimsToFiles(repo: string): { claimsFile: string; claims: Claim
   if (!Array.isArray(grouped.components)) throw new MapInputError("components.json is not the shape glassbox map --claude writes");
   const name = repoName(repo);
 
-  return withGlassboxTools(repo, (mcpConfig) => {
-    const calls: ClaimsRun["calls"] = [];
-    const parts: Claims[] = [];
+  const taken = new Set<string>();
+  const work = grouped.components.map((component) => {
+    let id = slug(component.name);
+    for (let n = 2; taken.has(id); n++) id = `${slug(component.name)}-${n}`;
+    taken.add(id);
+    return { component, id };
+  });
+
+  return withGlassboxToolsAsync(repo, async (mcpConfig) => {
     let model: string | null = null;
-    const taken = new Set<string>();
-    for (const component of grouped.components) {
-      let id = slug(component.name);
-      for (let n = 2; taken.has(id); n++) id = `${slug(component.name)}-${n}`;
-      taken.add(id);
-      let problems: string[] = [];
-      let got: Claims | undefined;
-      for (let attempt = 1; attempt <= 2 && !got; attempt++) {
-        const call = callClaude(repo, mcpConfig, componentPrompt(name, component, id, problems), attempt);
-        model = call.model ?? model;
-        const checked = checkComponentClaims(call.text, component, id);
-        call.record.problems = checked.problems;
-        calls.push({ component: id, ...call.record });
-        problems = checked.problems;
-        got = checked.claims;
+    // One slot per component, so the merge and the record keep the components' order whatever finishes first.
+    const slots: { calls: ClaimsRun["calls"]; got?: Claims; problems: string[] }[] = work.map(() => ({ calls: [], problems: [] }));
+
+    const doComponent = async (i: number): Promise<void> => {
+      const { component, id } = work[i]!;
+      const slot = slots[i]!;
+      for (let attempt = 1; attempt <= 2 && !slot.got; attempt++) {
+        const started = Date.now();
+        const base = { component: id, kind: "claims" as const };
+        try {
+          const call = await callClaudeAsync(repo, mcpConfig, componentPrompt(name, component, id, slot.problems), attempt);
+          model = call.model ?? model;
+          const checked = checkComponentClaims(call.text, component, id);
+          call.record.problems = checked.problems;
+          slot.calls.push({ ...base, ...call.record, status: checked.claims ? "ok" : "failed" });
+          slot.problems = checked.problems;
+          slot.got = checked.claims;
+        } catch (e) {
+          const message = (e as Error).message;
+          slot.calls.push({ ...base, attempt, durationMs: Date.now() - started, apiDurationMs: null, costUsd: 0, usage: { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheCreationTokens: 0 }, problems: [message], toolCalls: 0, status: "failed" });
+          slot.problems = [message];
+        }
       }
-      if (!got) throw new Error(`claude's claims for "${component.name}" are still not valid after one retry:\n${problems.join("\n")}`);
-      parts.push(got);
-    }
-    const claims = mergeClaims(parts, model);
-    const claimsFile = path.join(dir, "claims.json");
-    writeFileSync(claimsFile, stableJsonText(claims));
-    const sum = (f: (c: CallRecord) => number): number => calls.reduce((s, c) => s + f(c), 0);
+      for (const c of slot.calls) c.attempts = slot.calls.length;
+    };
+    let next = 0;
+    const worker = async (): Promise<void> => {
+      while (next < work.length) await doComponent(next++);
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(jobs, work.length)) }, worker));
+
+    const calls = slots.flatMap((s) => s.calls);
+    const sum = (f: (c: ClaimsRun["calls"][number]) => number): number => calls.reduce((s, c) => s + f(c), 0);
+    const failed = work.filter((_, i) => !slots[i]!.got);
     const run: ClaimsRun = {
       calls,
-      totals: { calls: calls.length, durationMs: sum((c) => c.durationMs), costUsd: sum((c) => c.costUsd), inputTokens: sum((c) => c.usage.inputTokens), outputTokens: sum((c) => c.usage.outputTokens) },
+      totals: {
+        calls: calls.length,
+        durationMs: sum((c) => c.durationMs),
+        costUsd: sum((c) => c.costUsd),
+        inputTokens: sum((c) => c.usage.inputTokens),
+        outputTokens: sum((c) => c.usage.outputTokens),
+        cacheReadTokens: sum((c) => c.usage.cacheReadTokens),
+        cacheCreationTokens: sum((c) => c.usage.cacheCreationTokens),
+        toolCalls: sum((c) => c.toolCalls ?? 0),
+        failedCalls: calls.filter((c) => c.status === "failed").length,
+        componentsNotWritten: failed.map((w) => w.id),
+      },
     };
     const runFile = path.join(dir, "map-run.json");
     const previous = existsSync(runFile) ? (JSON.parse(readFileSync(runFile, "utf8")) as MapRunFile) : { format: 1 };
     writeFileSync(runFile, stableJsonText({ ...previous, claims: run }));
+
+    if (failed.length > 0) {
+      const detail = failed.map((w) => `"${w.component.name}" is still not valid after one retry:\n${slots[work.indexOf(w)]!.problems.join("\n")}`).join("\n");
+      throw new ComponentsNotWrittenError(failed.map((w) => w.component.name), detail);
+    }
+    const claims = mergeClaims(slots.map((s) => s.got!), model);
+    const claimsFile = path.join(dir, "claims.json");
+    writeFileSync(claimsFile, stableJsonText(claims));
     return { claimsFile, claims, run };
   });
 }
