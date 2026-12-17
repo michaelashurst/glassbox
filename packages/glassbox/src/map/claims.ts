@@ -299,7 +299,7 @@ export interface ResolvedClaims {
 const HASHED = /^(.*)@([0-9a-f]{6})$/;
 
 /** Every ref facts.json holds, by its key (`path#symbol` or `path#*`). */
-function refsByKey(facts: Facts): Map<string, string> {
+export function refsByKey(facts: Facts): Map<string, string> {
   const refs = new Map<string, string>();
   const add = (ref: string | null): void => {
     const m = ref === null ? null : HASHED.exec(ref);
