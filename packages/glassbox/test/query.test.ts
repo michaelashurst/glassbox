@@ -1,10 +1,12 @@
 // The query functions over a crawl (src/query/index.ts), on the calls fixture, with hand-made test
 // results; and the timing check on r3y's UI facts.json, skipped when that file is absent.
-import { existsSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { main } from "../src/main.ts";
 import { crawl } from "../src/crawl.ts";
 import type { Facts } from "../src/crawl.ts";
 import { resolveClaims } from "../src/map/claims.ts";
@@ -146,6 +148,40 @@ describe("query functions on the calls fixture", () => {
     }
     expect(refs.size).toBeGreaterThan(0);
     expect(accepted(facts, [...refs])).toBe(true);
+  });
+});
+
+describe("openCrawl on disk", () => {
+  // A copy beside the fixtures (so Vitest resolves from node_modules), so tests.test.ts's use of the original can't race it.
+  const copy = mkdtempSync(path.join(here, "fixtures", ".query-vitest-"));
+  beforeAll(() => {
+    cpSync(path.join(here, "fixtures", "vitest"), copy, { recursive: true, filter: (s) => !s.includes(`${path.sep}.glassbox`) });
+    const code = main(["crawl", copy], () => {});
+    expect(code).toBe(0);
+  }, 60_000);
+  afterAll(() => rmSync(copy, { recursive: true, force: true }));
+
+  it("lists the tests that ran a declaration, from the real facts.json and test-results.json (proves c2)", () => {
+    const q = openCrawl(copy);
+    const add = q.facts.declarations.find((d) => d.key === "src/add.ts#add");
+    expect(add).toBeDefined();
+    const answer = q.tests_for(add!.ref);
+    if ("error" in answer) throw new Error(answer.error);
+    expect(answer.testsKnown).toBe(true);
+    expect(answer.tests.length).toBeGreaterThan(0);
+    expect(answer.tests.map((t) => t.file)).toContain("src/add.test.ts");
+    const decl = q.get_declaration(add!.ref);
+    if ("error" in decl) throw new Error(decl.error);
+    expect(decl.tests.map((t) => t.id)).toEqual(answer.tests.map((t) => t.id));
+  });
+
+  it("throws a clear message when the folder has no facts.json", () => {
+    const empty = mkdtempSync(path.join(tmpdir(), "glassbox-query-empty-"));
+    try {
+      expect(() => openCrawl(empty)).toThrow(/run glassbox crawl first/);
+    } finally {
+      rmSync(empty, { recursive: true, force: true });
+    }
   });
 });
 
