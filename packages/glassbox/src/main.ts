@@ -14,6 +14,8 @@ import { crawlToFile } from "./crawl.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
 import { ComponentsNotWrittenError, DEFAULT_JOBS, claimsToFiles } from "./map/component-claims.ts";
+import { connectionsToFiles } from "./map/connections.ts";
+import type { UncoveredEdge } from "./map/connections.ts";
 import { groupToFiles } from "./map/group.ts";
 import { testsToFile } from "./tests.ts";
 import { toolsCommand } from "./tools/server.ts";
@@ -34,7 +36,9 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
   --claims       the claims file (JSON, the shape of the Claude trial's output.json)
   --claude       instead of --claims: ask \`claude -p\` (on PATH) to group the crawler's clusters into
                  named components (components.json), then once per component for its behaviours, inputs
-                 and outputs through the tools; merges them into claims.json and writes the map from it.
+                 and outputs through the tools; merges them into claims.json, then once per component
+                 that calls another for its connections (citing the crawl's calls; calls no connection
+                 covers are listed with a reason in map-log.json), and writes the map from it.
                  Tokens, cost and time of every call are in map-run.json
   --group-only   with --claude: stop after components.json
   --jobs n       with --claude: component calls run at once (default 6). A failed call is retried once;
@@ -191,15 +195,19 @@ async function mapClaude(repo: string, jobs: number, out: (s: string) => void, e
     const c = await claimsToFiles(repo, jobs);
     const ct = c.run.totals;
     out(`glassbox: wrote ${c.claimsFile}: ${c.claims.components.length} components, ${ct.calls} claude call${ct.calls === 1 ? "" : "s"}, ${ct.inputTokens} in / ${ct.outputTokens} out tokens, ${ct.toolCalls} tool calls, $${ct.costUsd.toFixed(4)}, ${(ct.durationMs / 1000).toFixed(1)} s of calls (in map-run.json)`);
-    return writeMap(repo, c.claimsFile, out);
+    // Step 3: connections between components, added to claims.json; uncovered calls go to map-log.json.
+    const k = await connectionsToFiles(repo, c.claims, jobs);
+    const kt = k.run.totals;
+    out(`glassbox: connections: ${kt.edges} calls between components, ${kt.connections} connections, ${kt.uncovered} calls left out (listed in map-log.json), ${kt.calls} claude call${kt.calls === 1 ? "" : "s"}, $${kt.costUsd.toFixed(4)} (in map-run.json)`);
+    return writeMap(repo, c.claimsFile, out, k.uncovered);
   } catch (e) {
     return mapFailed(e, err);
   }
 }
 
 /** Runs the generator on a claims file and reports what it wrote. */
-function writeMap(repo: string, claimsFile: string, out: (s: string) => void): number {
-  const run = mapToFiles(repo, claimsFile);
+function writeMap(repo: string, claimsFile: string, out: (s: string) => void, uncovered?: UncoveredEdge[]): number {
+  const run = mapToFiles(repo, claimsFile, uncovered);
   const { map: m, mapLog } = run;
   const behaviours = m.components.flatMap((c) => c.behaviours);
   const status = (s: string) => behaviours.filter((b) => b.status === s).length;
