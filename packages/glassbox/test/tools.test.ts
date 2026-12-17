@@ -44,7 +44,7 @@ describe("glassbox tools", () => {
 
   it("offers each query as a tool with a description and an input schema (proves c1)", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name)).toEqual(["list_clusters", "cluster", "get_declaration", "callers", "callees", "tests_for", "code"]);
+    expect(tools.map((t) => t.name)).toEqual(["list_clusters", "list_entry_points", "cluster", "get_declaration", "callers", "callees", "tests_for", "code"]);
     for (const t of tools) {
       expect(t.description?.length).toBeGreaterThan(10);
       expect(t.inputSchema.type).toBe("object");
@@ -54,6 +54,7 @@ describe("glassbox tools", () => {
   it("gives the same answers as calling the queries directly (proves c2)", async () => {
     const clusters = direct.list_clusters();
     expect((await ask("list_clusters")).value).toEqual(clusters);
+    expect((await ask("list_entry_points")).value).toEqual(direct.list_entry_points());
     expect((await ask("cluster", { id: clusters[0]!.id })).value).toEqual(direct.cluster(clusters[0]!.id));
     const refs = direct.facts.declarations.filter((d) => d.kind !== "class").map((d) => d.ref);
     expect(refs.length).toBeGreaterThan(0);
