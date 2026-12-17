@@ -39,6 +39,14 @@ export const TOOLS: ToolDef[] = [
   },
   {
     tool: {
+      name: "list_entry_points",
+      description: "List where the crawled repo is entered: an app's routes (path and the ref of the screen's component), or a library's public exports.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    },
+    run: (c) => c.list_entry_points(),
+  },
+  {
+    tool: {
       name: "cluster",
       description: "One cluster in full: its members and the call edges between them.",
       inputSchema: {

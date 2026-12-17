@@ -7,6 +7,7 @@ import path from "node:path";
 import type { DeclarationFact } from "../calls.ts";
 import type { SignatureFact } from "../boundary.ts";
 import type { Facts } from "../crawl.ts";
+import type { EntryPointFact } from "../entrypoints.ts";
 import { refsByKey } from "../map/claims.ts";
 import type { TestResult, TestResults } from "../tests.ts";
 import { CodeGoneError, readCitedCode } from "../view/code.ts";
@@ -17,6 +18,9 @@ export interface QueryError {
 }
 
 export type Answer<T> = T | QueryError;
+
+/** A way into the code: an app's route and the ref of the component it shows, or a library's public export. */
+export type EntryPointBrief = EntryPointFact | { kind: "export"; name: string; entry: string; ref: string };
 
 /** A declaration, in brief. */
 export interface DeclarationBrief {
@@ -116,6 +120,8 @@ export interface Crawl {
   readonly facts: Facts;
   readonly testResults: TestResults | null;
   list_clusters(): ClusterBrief[];
+  /** Where the code is entered: an app's routes and their screens, else a library's public exports. */
+  list_entry_points(): EntryPointBrief[];
   cluster(id: string): Answer<ClusterDetail>;
   get_declaration(ref: string): Answer<DeclarationDetail>;
   callers(ref: string): Answer<{ ref: string; callers: CallSite[] }>;
@@ -282,6 +288,10 @@ export function loadCrawl(repoDir: string, facts: Facts, testResults: TestResult
     facts,
     testResults,
     list_clusters: () => facts.clusters.map((c) => clusterBrief(c.id)),
+    list_entry_points: () =>
+      facts.entry_points !== undefined
+        ? facts.entry_points.map((e) => ({ ...e }))
+        : facts.boundary.exports.filter((e) => e.ref !== null).map((e) => ({ kind: "export" as const, name: e.name, entry: e.entry, ref: e.ref! })),
     cluster(id) {
       const c = clusters.get(id) ?? clusters.get(`cluster:${id}`);
       if (!c) return { error: `unknown cluster ${id}` };

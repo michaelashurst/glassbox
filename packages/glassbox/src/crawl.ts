@@ -13,6 +13,8 @@ import { readCalls } from "./calls.ts";
 import type { CallFact, DeclarationFact } from "./calls.ts";
 import { readClusters } from "./clusters.ts";
 import type { ClusterFact } from "./clusters.ts";
+import { isApp, readEntryPoints } from "./entrypoints.ts";
+import type { EntryPointFact } from "./entrypoints.ts";
 import { relativeTo } from "./files.ts";
 import { headCommit } from "./git.ts";
 import { readModules } from "./modules.ts";
@@ -35,6 +37,8 @@ export interface Facts {
   calls: CallFact[];
   /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
   boundary: BoundaryFact;
+  /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin. */
+  entry_points?: EntryPointFact[];
   /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
   clusters: ClusterFact[];
 }
@@ -130,6 +134,8 @@ export function crawlTimed(repoDir: string): { facts: Facts; steps: StepTimes } 
 
   t = performance.now();
   const boundary = readBoundary(project, repo, listed);
+  // An app (no exports, main or bin in package.json) is entered by its routes; a library by its exports.
+  const entryPoints = isApp(repo) ? readEntryPoints(project, repo, listed, modules, new Set(declarations.map((d) => d.ref))) : undefined;
   const boundaryTime = ms(t);
 
   t = performance.now();
@@ -145,6 +151,7 @@ export function crawlTimed(repoDir: string): { facts: Facts; steps: StepTimes } 
     declarations,
     calls,
     boundary,
+    ...(entryPoints !== undefined ? { entry_points: entryPoints } : {}),
     clusters,
   };
   return {
