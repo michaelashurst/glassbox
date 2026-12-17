@@ -13,6 +13,7 @@ import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
+import { claimsToFiles } from "./map/component-claims.ts";
 import { groupToFiles } from "./map/group.ts";
 import { testsToFile } from "./tests.ts";
 import { toolsCommand } from "./tools/server.ts";
@@ -21,7 +22,7 @@ import { viewCommand } from "./view/command.ts";
 
 const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox map <repo> --claims <file>
-       glassbox map <repo> --claude
+       glassbox map <repo> --claude [--group-only]
        glassbox view [repo] [--port n] [--no-open]
        glassbox tools <repo>
 
@@ -32,7 +33,10 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  <repo>/.glassbox/map.yaml, and what was dropped to map-log.json
   --claims       the claims file (JSON, the shape of the Claude trial's output.json)
   --claude       instead of --claims: ask \`claude -p\` (on PATH) to group the crawler's clusters into
-                 named components; writes components.json and, with its tokens, cost and time, map-run.json
+                 named components (components.json), then once per component for its behaviours, inputs
+                 and outputs through the tools; merges them into claims.json and writes the map from it.
+                 Tokens, cost and time of every call are in map-run.json
+  --group-only   with --claude: stop after components.json
   view [repo]    serve the map in <repo>/.glassbox/map.yaml (the current folder if left out)
                  and the code it cites on http://127.0.0.1, and open it in the browser
   --port n       view only: the port (default 4400, or any free one when that is taken)
@@ -103,15 +107,17 @@ function map(args: string[], out: (s: string) => void, err: (s: string) => void)
   const positional: string[] = [];
   let claims: string | undefined;
   let claude = false;
+  let groupOnly = false;
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
     if (a === "--claude" && !claude) claude = true;
+    else if (a === "--group-only" && !groupOnly) groupOnly = true;
     else if (a === "--claims" && claims === undefined && i + 1 < args.length) claims = args[++i];
     else if (a.startsWith("--claims=") && claims === undefined) claims = a.slice("--claims=".length);
     else if (a.startsWith("--")) return usage(err);
     else positional.push(a);
   }
-  if (positional.length !== 1 || (!claims && !claude) || (claims && claude)) return usage(err);
+  if (positional.length !== 1 || (!claims && !claude) || (claims && claude) || (groupOnly && !claude)) return usage(err);
   const repo = path.resolve(positional[0]!);
   if (!existsSync(repo) || !statSync(repo).isDirectory()) {
     err(`glassbox: no such folder: ${positional[0]}`);
@@ -123,21 +129,15 @@ function map(args: string[], out: (s: string) => void, err: (s: string) => void)
       out(`glassbox: wrote ${g.componentsFile}: ${g.components.components.length} components, ${g.components.decisions.length} merge/split decisions`);
       const t = g.run.totals;
       out(`glassbox: wrote ${g.runFile}: ${t.calls} call${t.calls === 1 ? "" : "s"}, ${t.inputTokens} in / ${t.outputTokens} out tokens, $${t.costUsd.toFixed(4)}, ${(t.durationMs / 1000).toFixed(1)} s`);
-      return 0;
+      if (groupOnly) return 0;
+      // Step 2: each component's claims, merged into claims.json, then the generator as with --claims.
+      const c = claimsToFiles(repo);
+      const ct = c.run.totals;
+      out(`glassbox: wrote ${c.claimsFile}: ${c.claims.components.length} components, ${ct.calls} claude call${ct.calls === 1 ? "" : "s"}, ${ct.inputTokens} in / ${ct.outputTokens} out tokens, $${ct.costUsd.toFixed(4)}, ${(ct.durationMs / 1000).toFixed(1)} s (in map-run.json)`);
+      return writeMap(repo, c.claimsFile, out);
     }
     if (!claims) return usage(err);
-    const run = mapToFiles(repo, path.resolve(claims));
-    const { map: m, mapLog } = run;
-    const behaviours = m.components.flatMap((c) => c.behaviours);
-    const status = (s: string) => behaviours.filter((b) => b.status === s).length;
-    out(
-      `glassbox: wrote ${run.file}: ${m.components.length} components, ${behaviours.length} behaviours ` +
-        `(${status("verified")} verified, ${status("failing")} failing, ${status("skipped")} skipped, ${status("unverified")} unverified), ` +
-        `${m.connections.length} connections, ${m.tests.length} tests, ${m.unassigned.length} unassigned files, ${m.gaps.length} gaps ` +
-        `(commit ${m.commit.slice(0, 7)})`,
-    );
-    out(`glassbox: wrote ${run.logFile}: ${mapLog.counts.dropped} dropped, ${mapLog.counts.kept} kept stale, ${mapLog.counts.added} files added to unassigned`);
-    return 0;
+    return writeMap(repo, path.resolve(claims), out);
   } catch (e) {
     if (e instanceof MapInputError || e instanceof OwnershipError) {
       err(`glassbox: ${e.message}`);
@@ -148,6 +148,22 @@ function map(args: string[], out: (s: string) => void, err: (s: string) => void)
     err("glassbox: nothing written");
     return 1;
   }
+}
+
+/** Runs the generator on a claims file and reports what it wrote. */
+function writeMap(repo: string, claimsFile: string, out: (s: string) => void): number {
+  const run = mapToFiles(repo, claimsFile);
+  const { map: m, mapLog } = run;
+  const behaviours = m.components.flatMap((c) => c.behaviours);
+  const status = (s: string) => behaviours.filter((b) => b.status === s).length;
+  out(
+    `glassbox: wrote ${run.file}: ${m.components.length} components, ${behaviours.length} behaviours ` +
+      `(${status("verified")} verified, ${status("failing")} failing, ${status("skipped")} skipped, ${status("unverified")} unverified), ` +
+      `${m.connections.length} connections, ${m.tests.length} tests, ${m.unassigned.length} unassigned files, ${m.gaps.length} gaps ` +
+      `(commit ${m.commit.slice(0, 7)})`,
+  );
+  out(`glassbox: wrote ${run.logFile}: ${mapLog.counts.dropped} dropped, ${mapLog.counts.kept} kept stale, ${mapLog.counts.added} files added to unassigned`);
+  return 0;
 }
 
 function usage(err: (s: string) => void): number {

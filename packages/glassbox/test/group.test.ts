@@ -115,7 +115,7 @@ console.log(JSON.stringify({ type: "result", is_error: false, result: JSON.strin
   const run = (): { code: number; out: string[]; err: string[] } => {
     const out: string[] = [];
     const err: string[] = [];
-    const code = main(["map", path.join(dir, "repo"), "--claude"], (s) => out.push(s), (s) => err.push(s));
+    const code = main(["map", path.join(dir, "repo"), "--claude", "--group-only"], (s) => out.push(s), (s) => err.push(s));
     return { code, out, err };
   };
   const read = (name: string): any => JSON.parse(readFileSync(path.join(dir, "repo", ".glassbox", name), "utf8"));

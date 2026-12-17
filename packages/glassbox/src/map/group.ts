@@ -188,6 +188,31 @@ function readCall(stdout: string, attempt: number): { text: string; model: strin
 
 const CLI = fileURLToPath(new URL("../cli.ts", import.meta.url));
 
+/** Runs `fn` with an MCP config file that serves the glassbox tools over `repo`'s crawl. */
+export function withGlassboxTools<T>(repo: string, fn: (mcpConfig: string) => T): T {
+  const tmp = mkdtempSync(path.join(tmpdir(), "glassbox-mcp-"));
+  try {
+    const mcpConfig = path.join(tmp, "mcp.json");
+    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { glassbox: { command: process.execPath, args: [CLI, "tools", path.resolve(repo)] } } }));
+    return fn(mcpConfig);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** One `claude -p` call with only the glassbox tools allowed; throws when claude can't run or fails. */
+export function callClaude(repo: string, mcpConfig: string, prompt: string, attempt: number): { text: string; model: string | null; record: CallRecord } {
+  const r = spawnSync("claude", ["-p", "--output-format", "json", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
+    input: prompt,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+    cwd: path.resolve(repo),
+  });
+  if (r.error) throw new Error(`could not run claude: ${r.error.message}`);
+  if (r.status !== 0) throw new Error(`claude exited ${r.status}: ${(r.stderr || r.stdout).trim().slice(0, 500)}`);
+  return readCall(r.stdout, attempt);
+}
+
 /**
  * Groups the repo's clusters with Claude and writes components.json and map-run.json beside facts.json.
  * Needs `claude` on PATH. Throws a `MapInputError` (exit 2) for a missing crawl, an `Error` when claude
@@ -200,10 +225,7 @@ export function groupToFiles(repo: string): { componentsFile: string; runFile: s
   const facts = JSON.parse(readFileSync(factsFile, "utf8")) as Facts;
   if (!isObj(facts) || !Array.isArray(facts.modules) || !Array.isArray(facts.clusters)) throw new MapInputError("facts.json is not the shape glassbox crawl writes (format 1)");
 
-  const tmp = mkdtempSync(path.join(tmpdir(), "glassbox-mcp-"));
-  try {
-    const mcpConfig = path.join(tmp, "mcp.json");
-    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { glassbox: { command: process.execPath, args: [CLI, "tools", path.resolve(repo)] } } }));
+  return withGlassboxTools(repo, (mcpConfig) => {
     const name = repoName(repo);
     const clustered = new Set(facts.clusters.flatMap((c) => (Array.isArray(c.files) ? c.files : [])));
     const unclustered = facts.modules.map((m) => m.file).filter((f) => !clustered.has(f));
@@ -211,15 +233,7 @@ export function groupToFiles(repo: string): { componentsFile: string; runFile: s
     let model: string | null = null;
     let problems: string[] = [];
     for (let attempt = 1; attempt <= 2; attempt++) {
-      const r = spawnSync("claude", ["-p", "--output-format", "json", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
-        input: groupPrompt(name, problems, unclustered),
-        encoding: "utf8",
-        maxBuffer: 64 * 1024 * 1024,
-        cwd: path.resolve(repo),
-      });
-      if (r.error) throw new Error(`could not run claude: ${r.error.message}`);
-      if (r.status !== 0) throw new Error(`claude exited ${r.status}: ${(r.stderr || r.stdout).trim().slice(0, 500)}`);
-      const call = readCall(r.stdout, attempt);
+      const call = callClaude(repo, mcpConfig, groupPrompt(name, problems, unclustered), attempt);
       model = call.model ?? model;
       const checked = checkGrouping(call.text, facts);
       call.record.problems = checked.problems;
@@ -243,7 +257,5 @@ export function groupToFiles(repo: string): { componentsFile: string; runFile: s
       }
     }
     throw new Error(`claude's grouping is still not valid after one retry:\n${problems.join("\n")}`);
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
+  });
 }
