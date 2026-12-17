@@ -6,6 +6,7 @@
 //                                          facts.json, test-results.json and a claims file
 //   glassbox view [repo] [--port n] [--no-open]
 //                                          serve the viewer for <repo>/.glassbox/map.yaml on 127.0.0.1
+//   glassbox tools <repo>                  the query functions as an MCP server on stdio
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
@@ -13,12 +14,14 @@ import { crawlToFile } from "./crawl.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
 import { testsToFile } from "./tests.ts";
+import { toolsCommand } from "./tools/server.ts";
 import { version } from "./version.ts";
 import { viewCommand } from "./view/command.ts";
 
 const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox map <repo> --claims <file>
        glassbox view [repo] [--port n] [--no-open]
+       glassbox tools <repo>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
                  then run its own Vitest suite and write <repo>/.glassbox/test-results.json
@@ -30,6 +33,9 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  and the code it cites on http://127.0.0.1, and open it in the browser
   --port n       view only: the port (default 4400, or any free one when that is taken)
   --no-open      view only: print the URL, don't open the browser
+  tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
+                 get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
+                 for a client such as Claude Code (run crawl first)
   --version      print glassbox's version`;
 
 /** Runs the command line with `args` (no node or script path); returns the exit code. */
@@ -45,6 +51,7 @@ export function main(args: string[], out = console.log, err = console.error): nu
   }
   if (command === "map") return map(rest, out, err);
   if (command === "view") return viewCommand(rest, out, err);
+  if (command === "tools") return toolsCommand(rest, USAGE, err);
   const flags = rest.filter((a) => a.startsWith("--"));
   const positional = rest.filter((a) => !a.startsWith("--"));
   if (command !== "crawl" || positional.length !== 1 || flags.some((f) => f !== "--no-tests")) {
