@@ -20,7 +20,7 @@ It reads the repo's `tsconfig.json` (or every `.ts` file when it has none) and w
 | `format` | The shape of the file, `1`. |
 | `commit` | The commit checked out in the repo (`git rev-parse HEAD`), or `null` outside git. |
 | `crawler` | glassbox's version and the TypeScript compiler version it read the code with. |
-| `modules` | Every non-test source file, sorted by path: its `ref` (the whole file), `lines`, `imports` and `exports`. |
+| `modules` | Every non-test source file, sorted by path: its `ref` (the whole file), `lines`, `generated` (`true`, present only for generated code: a `generated` folder in its path, `@generated` / `DO NOT EDIT` / `auto-generated` in its first 5 lines, or `linguist-generated` in `.gitattributes`; the query tool `code` then gives `{ generated: true, signature }`, never the code), `imports` and `exports`. |
 | `diagnostics` | Type errors in those files: `file`, `line`, `code`, `message`. |
 | `declarations` | Every module-level function, const holding a function, and member of a module-level class, sorted by `key`. |
 | `calls` | The call graph: every call, `new`, getter read and function reference in those files, with loose edges marked. |
