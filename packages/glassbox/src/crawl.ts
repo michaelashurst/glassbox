@@ -92,9 +92,11 @@ export interface CrawlTiming {
 
 /** How long the run of the repo's tests took, in milliseconds (to 0.1 ms). */
 export interface TestTiming {
-  /** The version of Vitest that ran. */
-  vitest: string;
-  /** Vitest's process, from start to exit, with glassbox's per-test hook in it. */
+  /** The version of Vitest that ran; absent when Node's own runner did. */
+  vitest?: string;
+  /** The version of Node that ran `node --test`; absent when Vitest did. */
+  node?: string;
+  /** The runner's process, from start to exit, with glassbox's per-test hook in it. */
   run: number;
   /** The whole step: the run, and copying the hook in, reading the reports and placing each test's covers. */
   total: number;

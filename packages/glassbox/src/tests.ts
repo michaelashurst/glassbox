@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import type { DeclarationFact } from "./calls.ts";
 import { recordTestTimes, stableJsonText } from "./crawl.ts";
 import { relativeTo } from "./files.ts";
@@ -37,7 +37,7 @@ export interface TestResults {
   format: 1;
   /** The commit checked out in the repo, or null outside git. */
   commit: string | null;
-  runner: { name: "vitest"; version: string };
+  runner: { name: "vitest" | "node"; version: string };
   /** Every test the run reported, sorted by file, then in the order the reporter lists them. */
   tests: TestResult[];
 }
@@ -90,6 +90,143 @@ export function findVitest(repo: string, resolve = resolveVitest): { bin: string
   const vitestPkg = JSON.parse(readFileSync(vitestPkgFile, "utf8")) as { version: string; bin?: string | Record<string, string> };
   const bin = typeof vitestPkg.bin === "string" ? vitestPkg.bin : (vitestPkg.bin?.vitest ?? "vitest.mjs");
   return { bin: path.join(path.dirname(vitestPkgFile), bin), version: vitestPkg.version };
+}
+
+/** Whether the repo's package.json lists vitest in any dependency field. */
+function vitestListed(repo: string): boolean {
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(repo, "package.json"), "utf8")) as Record<string, unknown>;
+    return DEP_FIELDS.some((f) => {
+      const deps = pkg[f];
+      return deps !== null && typeof deps === "object" && "vitest" in deps;
+    });
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The `node` arguments of the repo's `test` script when it runs Node's built-in runner (`node --test …`),
+ * or why not. Anything the shell would do around the command (`&&`, pipes, `VAR=` prefixes) is left out.
+ */
+export function findNodeTest(repo: string): { args: string[]; version: string } | { reason: string } {
+  let script: unknown;
+  try {
+    script = (JSON.parse(readFileSync(path.join(repo, "package.json"), "utf8")) as { scripts?: Record<string, unknown> }).scripts?.test;
+  } catch {
+    return { reason: "no readable package.json" };
+  }
+  if (typeof script !== "string") return { reason: "its package.json has no test script" };
+  const tokens = script.trim().split(/\s+/);
+  const at = tokens.indexOf("node");
+  if (at === -1) return { reason: "its test script doesn't run node" };
+  const rest: string[] = [];
+  for (const t of tokens.slice(at + 1)) {
+    if (/^(&&|\|\||[|;&])$/.test(t) || /[;&|]$/.test(t)) break;
+    rest.push(t.replace(/^(["'])(.*)\1$/, "$2"));
+  }
+  if (!rest.includes("--test")) return { reason: "its test script doesn't use node --test" };
+  // The run reports through glassbox's reporter, once, and not as a watcher.
+  const args: string[] = [];
+  for (let i = 0; i < rest.length; i++) {
+    const a = rest[i]!;
+    if (a === "--test-reporter" || a === "--test-reporter-destination") i++;
+    else if (!a.startsWith("--test-reporter") && a !== "--watch" && a !== "--test-isolation=none") args.push(a);
+  }
+  return { args, version: process.version.replace(/^v/, "") };
+}
+
+/** One test as GLASSBOX's node-reporter.mjs saw it. */
+interface NodeReported {
+  file: string | null;
+  path: string[];
+  status: TestStatus;
+}
+
+const readLines = <T>(file: string): T[] =>
+  existsSync(file)
+    ? readFileSync(file, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as T)
+    : [];
+
+/**
+ * Runs the repo's `node --test` once, with glassbox's per-test setup (`--import`) and reporter, and
+ * reads what they wrote. Failing tests are results; no results only when the run reported no test.
+ */
+function runNodeTests(repo: string, node: { args: string[]; version: string }, declarations: DeclarationFact[], started: number): TestRun {
+  const tmp = mkdtempSync(path.join(tmpdir(), "glassbox-node-test-"));
+  const hooks = path.join(repo, ".glassbox", "node-test");
+  try {
+    const reportFile = path.join(tmp, "report.jsonl");
+    const perTestOut = path.join(tmp, "per-test");
+    mkdirSync(hooks, { recursive: true });
+    const setup = path.join(hooks, "node-setup.mjs");
+    const reporter = path.join(hooks, "node-reporter.mjs");
+    copyFileSync(path.join(perTestDir, "node-setup.mjs"), setup);
+    copyFileSync(path.join(perTestDir, "node-reporter.mjs"), reporter);
+    const env: Record<string, string | undefined> = {
+      ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("VITEST") && k !== "NODE_TEST_CONTEXT")),
+      GLASSBOX_REPO: repo,
+      GLASSBOX_PER_TEST_OUT: perTestOut,
+      GLASSBOX_NODE_REPORT: reportFile,
+    };
+    const spawned = performance.now();
+    const run = spawnSync(
+      process.execPath,
+      ["--import", pathToFileURL(setup).href, ...node.args, `--test-reporter=${pathToFileURL(reporter).href}`, `--test-reporter-destination=stdout`],
+      { cwd: repo, env, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    );
+    const nodeTime = ms(spawned);
+    const reported = readLines<NodeReported>(reportFile);
+    if (reported.length === 0) {
+      const why = (run.error?.message ?? run.stderr ?? "").trim().split(/\r?\n/).slice(-5).join("\n");
+      return { results: null, reason: `node --test reported no tests (exit code ${run.status})${why ? `:\n${why}` : ""}` };
+    }
+    const snapshots = new Map<string, { name: string; ran: RanFunction[] }[]>();
+    const snapshotFiles = existsSync(perTestOut) ? readdirSync(perTestOut).filter((f) => f.endsWith(".jsonl")) : [];
+    for (const f of snapshotFiles) {
+      for (const r of readLines<{ file: string | null; name: string; ran: RanFunction[] }>(path.join(perTestOut, f))) {
+        const key = testFileOf(repo, r.file ?? "");
+        snapshots.set(key, [...(snapshots.get(key) ?? []), { name: r.name, ran: r.ran }]);
+      }
+    }
+    // Node's `fullName` joins a test's describe names with ` > `. Each test takes the first snapshot of its name,
+    // so tests of one name are matched in the order they ran, which is the order the reporter lists them in.
+    const files = new Map<string, NodeReported[]>();
+    for (const t of reported) {
+      const file = testFileOf(repo, t.file ?? "");
+      files.set(file, [...(files.get(file) ?? []), t]);
+    }
+    const records: PerTestRecord[] = [];
+    const report: VitestReport = { testResults: [] };
+    for (const [file, tests] of files) {
+      const taken = [...(snapshots.get(file) ?? [])];
+      records.push({
+        file,
+        tests: tests.map((t) => {
+          const i = taken.findIndex((s) => s.name === t.path.join(" > "));
+          return { name: t.path.join(" › "), ran: i === -1 ? null : taken.splice(i, 1)[0]!.ran };
+        }),
+      });
+      report.testResults.push({
+        name: file,
+        assertionResults: tests.map((t) => ({ ancestorTitles: t.path.slice(0, -1), title: t.path[t.path.length - 1]!, status: t.status })),
+      });
+    }
+    const { covers, unplaced } = coversFromRecords(records, repo, declarations);
+    const results: TestResults = {
+      format: 1,
+      commit: headCommit(repo),
+      runner: { name: "node", version: node.version },
+      tests: testsFromReport(report, repo, covers),
+    };
+    return { results, unplaced, times: { run: nodeTime, total: ms(started) } };
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+    rmSync(hooks, { recursive: true, force: true });
+  }
 }
 
 /** The parts of Vitest's JSON report glassbox reads. */
@@ -229,7 +366,14 @@ export function runTests(repoDir: string, declarations: DeclarationFact[]): Test
   const started = performance.now();
   const repo = path.resolve(repoDir);
   const vitest = findVitest(repo);
-  if ("reason" in vitest) return { results: null, reason: vitest.reason };
+  if ("reason" in vitest) {
+    // Vitest wins when both are used: Node's runner is only tried when Vitest is not listed.
+    if (!vitestListed(repo)) {
+      const node = findNodeTest(repo);
+      if ("args" in node) return runNodeTests(repo, node, declarations, started);
+    }
+    return { results: null, reason: vitest.reason };
+  }
   const tmp = mkdtempSync(path.join(tmpdir(), "glassbox-vitest-"));
   const hooks = path.join(repo, ".glassbox", "per-test");
   try {
@@ -296,6 +440,7 @@ export function testsToFile(repoDir: string, declarations: DeclarationFact[]): T
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "test-results.json");
   writeFileSync(file, testResultsText(run.results));
-  recordTestTimes(repoDir, { vitest: run.results.runner.version, ...run.times });
+  const { name, version } = run.results.runner;
+  recordTestTimes(repoDir, name === "node" ? { node: version, ...run.times } : { vitest: version, ...run.times });
   return { ...run, file };
 }
