@@ -441,9 +441,9 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         expect(groups.flatMap((g) => g.connections.map((c) => c.id)).sort()).toEqual(map.connections.map((c) => c.id).sort());
         expect(drawn.edges.map((e) => `${e.from}>${e.to}`)).toEqual(groups.filter((g) => g.from !== g.to).map((g) => `${g.from}>${g.to}`));
         const sections = gapSections(map);
-        const gapIndexes = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i) => i.index));
+        const gapIndexes = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i: { index: number }) => i.index));
         expect(gapIndexes.sort((a, b) => a - b)).toEqual(map.gaps.map((_, i) => i));
-        expect(sections.find((s) => s.kind === "unassigned")?.items.map((i) => i.text)).toEqual(map.unassigned.map((u) => u.file));
+        expect(sections.find((s) => s.kind === "unassigned")?.items.map((i: { text: string }) => i.text)).toEqual(map.unassigned.map((u) => u.file));
         for (const item of sections.find((s) => s.kind === "unverified-behaviour")?.items ?? []) expect(item.component, item.text).toBeDefined();
         expect(layout(map, groups)).toEqual(drawn);
       });
@@ -453,12 +453,12 @@ describe.skipIf(!existsSync(path.join(ufo, "package.json")))("glassbox crawl on 
         expect(parseRoute(`#/c/${encodeURIComponent(q.id)}`, map)).toEqual({ view: "component", id: q.id });
         const p = panelModel(map, q.id)!;
         expect(p.summary).toBe(q.summary);
-        expect(p.behaviours.map((b) => b.id).sort()).toEqual(q.behaviours.map((b) => b.id).sort());
+        expect(p.behaviours.map((b: { id: string }) => b.id).sort()).toEqual(q.behaviours.map((b) => b.id).sort());
         expect(p.behaviours[0]!.status).toBe("unverified");
         expect(p.behaviours[0]!.text).toMatch(/__proto__/);
         expect(p.behaviours[0]!.label).toBe("! Unverified");
-        expect(p.inputs.map((i) => i.name)).toEqual(q.inputs.map((i) => i.name));
-        expect(p.outputs.map((o) => o.name)).toEqual(q.outputs.map((o) => o.name));
+        expect(p.inputs.map((i: { name: string }) => i.name)).toEqual(q.inputs.map((i) => i.name));
+        expect(p.outputs.map((o: { name: string }) => o.name)).toEqual(q.outputs.map((o) => o.name));
         expect(p.connections.map((k) => k.id).sort()).toEqual(map.connections.filter((k) => k.from === q.id || k.to === q.id).map((k) => k.id).sort());
       });
 

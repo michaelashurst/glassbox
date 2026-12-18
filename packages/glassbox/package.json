@@ -12,6 +12,7 @@
   },
   "scripts": {
     "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "glassbox": "node src/cli.ts"
   },
   "dependencies": {
@@ -19,5 +20,8 @@
     "ajv": "8.20.0",
     "ts-morph": "28.0.0",
     "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8"
   }
 }

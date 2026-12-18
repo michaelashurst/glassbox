@@ -56,10 +56,11 @@ describe("map.yaml writer", () => {
     for (const c of shuffled.components) {
       c.code.reverse();
       c.inputs.reverse();
-      c.behaviours = reversed(c.behaviours).map((b) => ({ status: b.status, ...b, evidence: reversed(b.evidence) }));
+      c.behaviours = reversed(c.behaviours).map(({ status, ...rest }) => ({ status, ...rest, evidence: reversed(rest.evidence) }));
     }
     for (const t of shuffled.tests) t.covers.reverse();
-    const keysFirst = { gaps: shuffled.gaps, ...shuffled };
+    const { gaps, ...others } = shuffled;
+    const keysFirst = { gaps, ...others };
     expect(mapText(keysFirst)).toBe(text);
   });
 
