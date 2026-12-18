@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { mapSchemaFile, mapText, parseMapText, validateMap, writeMap } from "../src/map/map.ts";
 import type { GlassboxMap } from "../src/map/map.ts";
+import { parseRef } from "../src/view/code.ts";
 import { ufoQueryStrings } from "./fixtures/map/ufo-query-strings.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -97,6 +98,13 @@ describe("map.schema.json", () => {
     expect(validateMap(map)).toEqual([]);
     map.gaps = [{ kind: "unverified-behaviour", note: "n" }];
     expect(validateMap(map)).toContain("/gaps/0 must have required property 'ref'");
+  });
+
+  it("lets a ref cite a private class member, whose symbol holds a second `#`", () => {
+    expect(parseRef("src/a.ts#Foo.#bar@abc123")).toEqual({ path: "src/a.ts", symbol: "Foo.#bar", hash: "abc123" });
+    const map = valid() as unknown as GlassboxMap;
+    map.components[0]!.behaviours[0]!.evidence = ["src/query.ts#Foo.#bar@abc123"];
+    expect(validateMap(map)).toEqual([]);
   });
 
   it("wants every claim to cite evidence with a hash, and known words for status and kind", () => {

@@ -43,7 +43,7 @@ Compared with ufo ($4.80, 288.8 s, 14 calls, 7 components, 71 behaviours): 2.1×
 
 ## Hand check (c3)
 
-A sheet listing all 8 components and all 108 behaviours (the check covers at least 50, spread across every component) is local only. Verdict counts, to be filled in from it once the person has checked:
+A sheet listing all 8 components and all 108 behaviours (the check covers at least 50, spread across every component) is local only: it sits beside the map in the `.glassbox/` folder of the private checkout (not in this repo). Verdict counts, to be filled in from it once the person has checked:
 
 | | Count |
 |---|---:|
