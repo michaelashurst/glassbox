@@ -6,6 +6,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { mapSchemaFile, mapText, parseMapText, validateMap, writeMap } from "../src/map/map.ts";
 import type { GlassboxMap } from "../src/map/map.ts";
+import { parseRef } from "../src/view/code.ts";
 import { ufoQueryStrings } from "./fixtures/map/ufo-query-strings.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -99,6 +100,13 @@ describe("map.schema.json", () => {
     expect(validateMap(map)).toContain("/gaps/0 must have required property 'ref'");
   });
 
+  it("lets a ref cite a private class member, whose symbol holds a second `#`", () => {
+    expect(parseRef("src/a.ts#Foo.#bar@abc123")).toEqual({ path: "src/a.ts", symbol: "Foo.#bar", hash: "abc123" });
+    const map = valid() as unknown as GlassboxMap;
+    map.components[0]!.behaviours[0]!.evidence = ["src/query.ts#Foo.#bar@abc123"];
+    expect(validateMap(map)).toEqual([]);
+  });
+
   it("wants every claim to cite evidence with a hash, and known words for status and kind", () => {
     const map = valid() as unknown as GlassboxMap;
     map.components[0]!.code = [];
@@ -109,7 +117,7 @@ describe("map.schema.json", () => {
     (map as unknown as Record<string, unknown>).generated = "2026-12-08";
     const problems = validateMap(map);
     expect(problems).toContain("/components/0/code must NOT have fewer than 1 items");
-    expect(problems).toContain('/components/0/behaviours/0/evidence/0 must match pattern "^[^#]+#[^#@]+@[0-9a-f]{6}$"');
+    expect(problems).toContain('/components/0/behaviours/0/evidence/0 must match pattern "^[^#]+#[^@]+@[0-9a-f]{6}$"');
     expect(problems).toContain("/components/0/behaviours/1/status must be equal to one of the allowed values");
     expect(problems).toContain("/connections/0/kind must be equal to one of the allowed values");
     expect(problems).toContain("/tests/0/status must be equal to one of the allowed values");

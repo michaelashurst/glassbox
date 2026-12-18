@@ -15,7 +15,7 @@ export interface ParsedRef {
 
 /** `<path>#<symbol>@<hash>` taken apart, or undefined when `ref` isn't one (a test id, a behaviour id). */
 export function parseRef(ref: string): ParsedRef | undefined {
-  const m = /^([^#]+)#([^#@]+)@([0-9a-f]{6})$/.exec(ref);
+  const m = /^([^#]+)#([^@]+)@([0-9a-f]{6})$/.exec(ref);
   return m ? { path: m[1]!, symbol: m[2]!, hash: m[3]! } : undefined;
 }
 
