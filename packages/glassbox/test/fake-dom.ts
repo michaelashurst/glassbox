@@ -8,7 +8,10 @@ export class FakeElement {
   attrs = new Map<string, string>();
   children: (FakeElement | string)[] = [];
   style: Record<string, string> = {};
-  constructor(public tag: string) {}
+  tag: string;
+  constructor(tag: string) {
+    this.tag = tag;
+  }
   setAttribute(k: string, v: string) {
     this.attrs.set(k, String(v));
   }
