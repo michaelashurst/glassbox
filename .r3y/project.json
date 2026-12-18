@@ -14,5 +14,6 @@
       "winget": "pnpm.pnpm",
       "brew": "pnpm"
     }
-  ]
+  ],
+  "checks": ["pnpm --dir packages/glassbox typecheck", "pnpm --dir packages/glassbox test"]
 }

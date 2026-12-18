@@ -156,7 +156,7 @@ describe("behaviour detail", () => {
     ]);
     expect(b.fromCoverage).toBe(true);
     const plain = behaviourModel(geometry, "geometry", "geometry/adds-two-numbers")!;
-    expect(plain.evidence.map((e) => e.fromCoverage)).toEqual([false]);
+    expect(plain.evidence.map((e: { fromCoverage: boolean }) => e.fromCoverage)).toEqual([false]);
     expect(plain.fromCoverage).toBe(false);
     expect(behaviourModel(geometry, "geometry", "nothing")).toBeUndefined();
     expect(behaviourModel(geometry, "nothing", "geometry/adds-two-numbers")).toBeUndefined();
@@ -258,8 +258,8 @@ describe("component panel", () => {
     const p = panelModel(ufo, "query-strings")!;
     expect(p.summary).toBe("Converts between query strings and key-value objects.");
     expect(p.labels.map((l) => l.text)).toEqual(["✓ 5 verified", "! 1 unverified"]);
-    expect(p.inputs.map((i) => `${i.name}: ${i.type}`)).toEqual(["Query object: QueryObject = Record<string, QueryValue | QueryValue[]>", 'Query string: string (optional, default "")']);
-    expect(p.outputs.map((i) => i.name)).toEqual(["Query values by key", "Encoded query string"]);
+    expect(p.inputs.map((i: { name: string; type: string }) => `${i.name}: ${i.type}`)).toEqual(["Query object: QueryObject = Record<string, QueryValue | QueryValue[]>", 'Query string: string (optional, default "")']);
+    expect(p.outputs.map((i: { name: string }) => i.name)).toEqual(["Query values by key", "Encoded query string"]);
     expect(panelModel(ufo, "nothing")).toBeUndefined();
   });
 
@@ -278,7 +278,7 @@ describe("component panel", () => {
 
   it("marks every behaviour in words and symbol, unverified, failing and skipped before verified, map order within each", () => {
     const p = panelModel(ufo, "query-strings")!;
-    expect(p.behaviours.map((b) => `${b.label} · ${b.note} · ${b.id}`)).toEqual([
+    expect(p.behaviours.map((b: { label: string; note: string; id: string }) => `${b.label} · ${b.note} · ${b.id}`)).toEqual([
       "! Unverified · No test checks this behaviour · query-strings/drops-prototype-keys",
       "✓ Verified · 2 tests · query-strings/bare-key-and-undefined-values",
       "✓ Verified · 1 test · query-strings/builtin-names-are-plain-keys",
@@ -287,9 +287,9 @@ describe("component panel", () => {
       "✓ Verified · 4 tests · query-strings/writes-values-as-text",
     ]);
     const g = panelModel(geometry, "geometry")!;
-    expect(g.behaviours.map((b) => b.status)).toEqual(["unverified", "failing", "skipped", "verified", "verified", "verified"]);
-    expect(g.behaviours.map((b) => b.label.split(" ")[0])).toEqual(["!", "✗", "–", "✓", "✓", "✓"]);
-    expect(g.behaviours.filter((b) => b.attention).map((b) => b.status)).toEqual(["unverified", "failing"]);
+    expect(g.behaviours.map((b: { status: string }) => b.status)).toEqual(["unverified", "failing", "skipped", "verified", "verified", "verified"]);
+    expect(g.behaviours.map((b: { label: string }) => b.label.split(" ")[0])).toEqual(["!", "✗", "–", "✓", "✓", "✓"]);
+    expect(g.behaviours.filter((b: { attention: boolean }) => b.attention).map((b: { status: string }) => b.status)).toEqual(["unverified", "failing"]);
   });
 });
 
@@ -304,7 +304,7 @@ describe("gaps", () => {
       ["Open questions", 1],
       ["Files in no component", 1],
     ]);
-    const all = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i) => i.index));
+    const all = sections.filter((s) => s.kind !== "unassigned").flatMap((s) => s.items.map((i: { index: number }) => i.index));
     expect(all.sort((a, b) => a - b)).toEqual(geometry.gaps.map((_, i) => i));
   });
 
@@ -318,8 +318,8 @@ describe("gaps", () => {
       href: "#/c/geometry/b/geometry%2Fpicks-a-value",
     });
     expect(tests!.items[0]).toMatchObject({ text: "test/geometry.test.ts › snapshot", component: undefined, href: "#/t/test%2Fgeometry.test.ts%3A%3Asnapshot" });
-    expect(code!.items.map((i) => i.text)).toEqual(["src/geometry.ts#Box.constructor", "src/geometry.ts#Box.size(set)", "src/geometry.ts#pick"]);
-    expect(code!.items.every((i) => i.component === "geometry" && i.mono)).toBe(true);
+    expect(code!.items.map((i: { text: string }) => i.text)).toEqual(["src/geometry.ts#Box.constructor", "src/geometry.ts#Box.size(set)", "src/geometry.ts#pick"]);
+    expect(code!.items.every((i: { component?: string; mono?: boolean }) => i.component === "geometry" && i.mono)).toBe(true);
     expect(stale!.items[0]).toMatchObject({ text: "src/geometry.ts#area", component: "geometry", href: "#/c/geometry" });
     expect(questions!.items[0]).toMatchObject({ text: "Is the setter for a box's size tested anywhere?", component: undefined, href: "#/gap/0" });
     expect(files!.items[0]).toMatchObject({ text: "src/index.ts", note: geometry.unassigned[0]!.why, mono: true });
