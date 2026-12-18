@@ -109,7 +109,7 @@ describe("map.schema.json", () => {
     (map as unknown as Record<string, unknown>).generated = "2026-12-08";
     const problems = validateMap(map);
     expect(problems).toContain("/components/0/code must NOT have fewer than 1 items");
-    expect(problems).toContain('/components/0/behaviours/0/evidence/0 must match pattern "^[^#]+#[^#@]+@[0-9a-f]{6}$"');
+    expect(problems).toContain('/components/0/behaviours/0/evidence/0 must match pattern "^[^#]+#[^@]+@[0-9a-f]{6}$"');
     expect(problems).toContain("/components/0/behaviours/1/status must be equal to one of the allowed values");
     expect(problems).toContain("/connections/0/kind must be equal to one of the allowed values");
     expect(problems).toContain("/tests/0/status must be equal to one of the allowed values");
