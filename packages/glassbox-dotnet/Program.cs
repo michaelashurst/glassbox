@@ -35,9 +35,27 @@ public static class Program
     {
         // Some SDKs pass the `--` that ends `dotnet run`'s own options through; it is not an argument.
         if (args.Length > 0 && args[0] == "--") args = args[1..];
+        if (args.Length >= 3 && args[0] == "--spans")
+        {
+            // glassbox-dotnet --spans <repo> <file>...: the viewer's question, "where is this ref now, and what does it hash to?".
+            // Parses each file on its own (no MSBuild, no restore), so it answers fast; same facts as a crawl gives for the file.
+            try
+            {
+                var output = Spans(Path.GetFullPath(args[1]), args[2..]);
+                Console.OutputEncoding = new UTF8Encoding(false);
+                Console.Out.Write(JsonSerializer.Serialize(output, Json));
+                Console.Out.Write("\n");
+                return 0;
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine($"glassbox-dotnet: {e.Message}");
+                return 1;
+            }
+        }
         if (args.Length != 2)
         {
-            Console.Error.WriteLine($"usage: glassbox-dotnet <repo> <solution-or-project>");
+            Console.Error.WriteLine($"usage: glassbox-dotnet <repo> <solution-or-project> | --spans <repo> <file>...");
             return 2;
         }
         try
@@ -113,6 +131,23 @@ public static class Program
             typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown",
             files.Values.OrderBy(f => f.File, StringComparer.Ordinal).ToList(),
             declarations.OrderBy(d => d.Key, StringComparer.Ordinal).ThenBy(d => d.Line).ToList());
+    }
+
+    /// <summary>The files and declarations of the given repo-relative files as they are in the working copy now; a file that is not there is left out.</summary>
+    static Output Spans(string repo, string[] relFiles)
+    {
+        var files = new List<FileFact>();
+        var declarations = new List<DeclarationFact>();
+        foreach (var rel in relFiles.Distinct(StringComparer.Ordinal).OrderBy(f => f, StringComparer.Ordinal))
+        {
+            var full = Path.GetFullPath(Path.Combine(repo, rel));
+            if (RelativeTo(repo, full) is null || !File.Exists(full)) continue;
+            var text = File.ReadAllText(full);
+            var tree = CSharpSyntaxTree.ParseText(text);
+            files.Add(new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", null));
+            declarations.AddRange(ReadDeclarations(rel, tree, tree.GetRoot()));
+        }
+        return new Output(typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown", files, declarations);
     }
 
     /// <summary>A path relative to `root` with `/` separators, or null when it is outside it.</summary>
