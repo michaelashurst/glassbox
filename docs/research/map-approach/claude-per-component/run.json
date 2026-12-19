@@ -1,0 +1,294 @@
+{
+  "calls": [
+    {
+      "apiDurationMs": 25241,
+      "attempt": 1,
+      "costUsd": 0.29949200000000004,
+      "durationMs": 25429,
+      "problems": [
+        "component \"Percent encoding & decoding\" merges 3 clusters but no \"merged\" decision gives the reason",
+        "component \"Query string handling\" merges 3 clusters but no \"merged\" decision gives the reason",
+        "component \"URL parsing & serialization\" merges 2 clusters but no \"merged\" decision gives the reason"
+      ],
+      "usage": {
+        "cacheCreationTokens": 27468,
+        "cacheReadTokens": 121640,
+        "inputTokens": 10,
+        "outputTokens": 2769
+      }
+    },
+    {
+      "apiDurationMs": 29675,
+      "attempt": 2,
+      "costUsd": 0.2858984,
+      "durationMs": 29759,
+      "problems": [],
+      "usage": {
+        "cacheCreationTokens": 24601,
+        "cacheReadTokens": 85192,
+        "inputTokens": 8,
+        "outputTokens": 3601
+      }
+    }
+  ],
+  "claims": {
+    "calls": [
+      {
+        "apiDurationMs": 35190,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "percent-encoding-decoding",
+        "costUsd": 0.5774754,
+        "durationMs": 35322,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 20,
+        "usage": {
+          "cacheCreationTokens": 55452,
+          "cacheReadTokens": 210917,
+          "inputTokens": 14,
+          "outputTokens": 4581
+        }
+      },
+      {
+        "apiDurationMs": 25200,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "query-string-handling",
+        "costUsd": 0.49880959999999996,
+        "durationMs": 25340,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 12,
+        "usage": {
+          "cacheCreationTokens": 48870,
+          "cacheReadTokens": 229068,
+          "inputTokens": 14,
+          "outputTokens": 3099
+        }
+      },
+      {
+        "apiDurationMs": 30423,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-parsing-serialization",
+        "costUsd": 0.6904372,
+        "durationMs": 30538,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 15,
+        "usage": {
+          "cacheCreationTokens": 72006,
+          "cacheReadTokens": 168506,
+          "inputTokens": 12,
+          "outputTokens": 4032
+        }
+      },
+      {
+        "apiDurationMs": 31276,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-object-model",
+        "costUsd": 0.3629722,
+        "durationMs": 31415,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 20,
+        "usage": {
+          "cacheCreationTokens": 29968,
+          "cacheReadTokens": 210461,
+          "inputTokens": 14,
+          "outputTokens": 4054
+        }
+      },
+      {
+        "apiDurationMs": 44463,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-string-utilities",
+        "costUsd": 0.5194951999999999,
+        "durationMs": 44594,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 26,
+        "usage": {
+          "cacheCreationTokens": 43525,
+          "cacheReadTokens": 276756,
+          "inputTokens": 16,
+          "outputTokens": 5794
+        }
+      },
+      {
+        "apiDurationMs": 23907,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "punycode-host-conversion",
+        "costUsd": 0.355985,
+        "durationMs": 24036,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 7,
+        "usage": {
+          "cacheCreationTokens": 33571,
+          "cacheReadTokens": 169945,
+          "inputTokens": 12,
+          "outputTokens": 2669
+        }
+      },
+      {
+        "apiDurationMs": 12346,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "public-api-barrel",
+        "costUsd": 0.2557202,
+        "durationMs": 12461,
+        "kind": "claims",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 4,
+        "usage": {
+          "cacheCreationTokens": 25474,
+          "cacheReadTokens": 125341,
+          "inputTokens": 10,
+          "outputTokens": 1341
+        }
+      }
+    ],
+    "totals": {
+      "cacheCreationTokens": 308866,
+      "cacheReadTokens": 1390994,
+      "calls": 7,
+      "componentsNotWritten": [],
+      "costUsd": 3.2608947999999995,
+      "durationMs": 203706,
+      "failedCalls": 0,
+      "inputTokens": 92,
+      "outputTokens": 25570,
+      "toolCalls": 104
+    }
+  },
+  "connections": {
+    "calls": [
+      {
+        "apiDurationMs": 2065,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "percent-encoding-decoding",
+        "costUsd": 0.1723056,
+        "durationMs": 2124,
+        "kind": "connections",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 0,
+        "usage": {
+          "cacheCreationTokens": 20844,
+          "cacheReadTokens": 14328,
+          "inputTokens": 2,
+          "outputTokens": 134
+        }
+      },
+      {
+        "apiDurationMs": 4495,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "query-string-handling",
+        "costUsd": 0.1840376,
+        "durationMs": 4555,
+        "kind": "connections",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 0,
+        "usage": {
+          "cacheCreationTokens": 21363,
+          "cacheReadTokens": 14328,
+          "inputTokens": 2,
+          "outputTokens": 513
+        }
+      },
+      {
+        "apiDurationMs": 3319,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-parsing-serialization",
+        "costUsd": 0.17889359999999999,
+        "durationMs": 3376,
+        "kind": "connections",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 0,
+        "usage": {
+          "cacheCreationTokens": 21060,
+          "cacheReadTokens": 14328,
+          "inputTokens": 2,
+          "outputTokens": 377
+        }
+      },
+      {
+        "apiDurationMs": 10282,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-object-model",
+        "costUsd": 0.2069576,
+        "durationMs": 10343,
+        "kind": "connections",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 0,
+        "usage": {
+          "cacheCreationTokens": 22198,
+          "cacheReadTokens": 14328,
+          "inputTokens": 2,
+          "outputTokens": 1325
+        }
+      },
+      {
+        "apiDurationMs": 9427,
+        "attempt": 1,
+        "attempts": 1,
+        "component": "url-string-utilities",
+        "costUsd": 0.2158856,
+        "durationMs": 9488,
+        "kind": "connections",
+        "problems": [],
+        "status": "ok",
+        "toolCalls": 0,
+        "usage": {
+          "cacheCreationTokens": 23414,
+          "cacheReadTokens": 14328,
+          "inputTokens": 2,
+          "outputTokens": 1285
+        }
+      }
+    ],
+    "totals": {
+      "cacheCreationTokens": 108879,
+      "cacheReadTokens": 71640,
+      "calls": 5,
+      "connections": 20,
+      "costUsd": 0.9580799999999999,
+      "durationMs": 29886,
+      "edges": 66,
+      "failedCalls": 0,
+      "inputTokens": 10,
+      "outputTokens": 3634,
+      "toolCalls": 0,
+      "uncovered": 0
+    }
+  },
+  "format": 1,
+  "model": "claude-opus-5-5",
+  "step": "group-clusters",
+  "totals": {
+    "calls": 2,
+    "costUsd": 0.5853904000000001,
+    "durationMs": 55188,
+    "inputTokens": 18,
+    "outputTokens": 6370
+  }
+}

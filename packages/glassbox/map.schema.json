@@ -44,7 +44,7 @@
     "evidenceRef": {
       "description": "<path>#<symbol>@<hash>: a file and a symbol (or * for the whole file) and the first 6 hex characters of a SHA-256 of its source text.",
       "type": "string",
-      "pattern": "^[^#]+#[^#@]+@[0-9a-f]{6}$"
+      "pattern": "^[^#]+#[^@]+@[0-9a-f]{6}$"
     },
     "evidenceRefs": {
       "type": "array",

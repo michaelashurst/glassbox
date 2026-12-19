@@ -3,6 +3,7 @@
 import { isBuiltin } from "node:module";
 import { ts } from "ts-morph";
 import { inNodeModules, isTestFile, relativeTo } from "./files.ts";
+import { generatedByAttributes, hasGeneratedHeader, inGeneratedFolder } from "./generated.ts";
 import { declarationRef, fileRef } from "./refs.ts";
 
 /** One name an import or re-export brings in: `name` as the other module exports it. */
@@ -50,6 +51,8 @@ export interface ModuleFact {
   ref: string;
   /** The number of the file's last line. */
   lines: number;
+  /** Generated code (a `generated` folder, a header comment, or `.gitattributes`): present only when true. */
+  generated?: true;
   imports: ImportFact[];
   exports: ExportFact[];
 }
@@ -142,6 +145,7 @@ export function readModules(
     return { resolved: null, external: isBuiltin(text) || !isPath };
   };
 
+  const byAttributes = generatedByAttributes(repo, sources.map((sf) => repoFile(sf.fileName)!));
   const modules: ModuleFact[] = [];
   for (const sf of sources) {
     const file = repoFile(sf.fileName)!;
@@ -185,7 +189,8 @@ export function readModules(
     }
     exports.sort((a, b) => compare(a.name, b.name));
 
-    modules.push({ file, ref: fileRef(file, sf), lines: line(sf, sf.end), imports, exports });
+    const generated = inGeneratedFolder(file) || hasGeneratedHeader(sf.text) || byAttributes(file);
+    modules.push({ file, ref: fileRef(file, sf), lines: line(sf, sf.end), ...(generated ? { generated: true as const } : {}), imports, exports });
   }
   modules.sort((a, b) => compare(a.file, b.file));
 
