@@ -70,6 +70,47 @@ export interface DotnetRead {
   declarations: DeclarationFact[];
 }
 
+/** What the helper says about one C# file in the working copy now: its ref and lines, and each declaration's ref and span. */
+export interface DotnetSpans {
+  file: { lines: number; ref: string };
+  declarations: DeclarationFact[];
+}
+
+const spansCache = new Map<string, { stamp: string; spans: DotnetSpans | undefined }>();
+
+/**
+ * Asks the Roslyn helper (`--spans`) about `file` (repo-relative) in `repo`'s working copy; undefined when
+ * the file isn't there. The answer is kept while the file's size and modified time stay the same, so a
+ * page that cites many methods of one file runs the helper once.
+ */
+export function readDotnetSpans(repo: string, file: string): DotnetSpans | undefined {
+  const full = path.resolve(repo, file);
+  if (!existsSync(full)) return undefined;
+  const st = statSync(full);
+  const stamp = `${st.size}:${st.mtimeMs}`;
+  const key = full;
+  const hit = spansCache.get(key);
+  if (hit && hit.stamp === stamp) return hit.spans;
+
+  requireDotnetSdk();
+  const r = spawnSync("dotnet", ["run", "-c", "Release", "--project", helperProject, "--", "--spans", path.resolve(repo), file], {
+    cwd: helperProject,
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+    env: { ...process.env, DOTNET_NOLOGO: "1", DOTNET_CLI_TELEMETRY_OPTOUT: "1" },
+  });
+  const line = r.error ? undefined : r.stdout.split(/\r?\n/).filter((l) => l.startsWith("{")).pop();
+  if (r.error || r.status !== 0 || line === undefined) {
+    const detail = r.error ? r.error.message : `${r.stdout.trim()}\n${r.stderr.trim()}`.trim().split(/\r?\n/).slice(-10).join("\n");
+    throw new Error(`the C# reader failed (exit ${r.status}):\n${detail}`);
+  }
+  const out = JSON.parse(line) as HelperOutput;
+  const f = out.files[0];
+  const spans = f ? { file: { lines: f.lines, ref: f.ref }, declarations: out.declarations } : undefined;
+  spansCache.set(key, { stamp, spans });
+  return spans;
+}
+
 /** Runs the Roslyn helper over `entry` (a .sln, .slnx or .csproj) in `repo`. */
 export function readDotnet(repo: string, entry: string): DotnetRead {
   requireDotnetSdk();

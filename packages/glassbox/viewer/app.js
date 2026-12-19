@@ -303,9 +303,9 @@ function loadCode(/** @type {string} */ ref) {
 }
 
 /** The cited code as numbered, coloured lines; past SHOWN_LINES the rest waits behind a "more lines" button. */
-function codeBlock(/** @type {{ startLine: number, endLine: number, text: string }} */ code) {
+function codeBlock(/** @type {{ path?: string, startLine: number, endLine: number, text: string }} */ code) {
   const pre = el("pre", { class: "code", tabindex: "0" });
-  const lines = colourLines(code.text);
+  const lines = colourLines(code.text, code.path);
   lines.forEach((tokens, n) => {
     const t = el("span", { class: "t" });
     for (const tok of tokens) t.append(tok.c === "" ? tok.t : el("span", { class: tok.c }, tok.t));
