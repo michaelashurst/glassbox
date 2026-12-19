@@ -325,9 +325,9 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
   it("reads the code a boundary export's type ref cites, not stale (proves c2)", () => {
     for (const name of ["Transfer", "Outcome", "ITransferListener"]) {
       const e = facts.boundary.exports.find((x) => x.name === name)!;
-      const got = readCitedCode(fixture, e.ref);
+      const got = readCitedCode(fixture, e.ref!);
       expect(got.stale, name).toBe(false);
-      expect(got.startLine).toBeLessThanOrEqual(e.line);
+      expect(got.startLine).toBeLessThanOrEqual(e.line!);
       expect(got.text).toContain(e.signature!.replace(/^public /, ""));
     }
   }, 120_000);
