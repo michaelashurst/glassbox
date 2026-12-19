@@ -92,7 +92,7 @@ export function mapHeader(repo: string, facts: Pick<Facts, "commit" | "crawler">
     repo: repoName(repo),
     commit: facts.commit!,
     generator: {
-      crawler: `glassbox ${facts.crawler.version} (typescript ${facts.crawler.typescript}, ${results.runner.name} ${results.runner.version})`,
+      crawler: `glassbox ${facts.crawler.version} (${facts.crawler.roslyn !== undefined ? `roslyn ${facts.crawler.roslyn}` : `typescript ${facts.crawler.typescript}`}, ${results.runner.name} ${results.runner.version})`,
       model: claims.generator?.model || "unknown",
       prompt: claims.generator?.prompt || "unknown",
     },

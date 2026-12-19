@@ -91,6 +91,16 @@ describe("the tests list", () => {
   });
 });
 
+describe("tests whose coverage is per class", () => {
+  it("keeps the marker on the map's test, and the map still fits the schema (proves c3)", () => {
+    const weak = { tests: results.tests.map((t) => (t.name === "area › squares" ? { ...t, coverage: "per-class" as const } : t)) };
+    const out = assembleMap(verify(claims), facts, weak, header).map;
+    expect(out.tests.find((t) => t.id === id("area › squares"))!.coverage).toBe("per-class");
+    expect(out.tests.filter((t) => t.coverage !== undefined)).toHaveLength(1);
+    expect(validateMap(JSON.parse(JSON.stringify(out, (k, v) => (k === "fromCoverage" ? undefined : v))))).toEqual([]);
+  });
+});
+
 describe("gaps", () => {
   it("has an unverified-behaviour gap for each behaviour no test verifies", () => {
     expect(gapsOf("unverified-behaviour")).toEqual([{ kind: "unverified-behaviour", ref: "geometry/doubles", note: "No test verifies this behaviour: it is read from the code only." }]);

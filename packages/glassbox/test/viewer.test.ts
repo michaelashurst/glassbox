@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseMapText } from "../src/map/map.ts";
 import type { GlassboxMap, MapComponent } from "../src/map/map.ts";
-import { colourLines, lineSpan, tokenize } from "../viewer/lib/code.js";
+import { colourLines, lineSpan, tokenize, tokenizeCsharp } from "../viewer/lib/code.js";
 import { SIZE, layers, layout } from "../viewer/lib/layout.js";
 import {
   behaviourModel, cardConnections, codeProblem, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, panelModel, parseRoute,
@@ -200,6 +200,20 @@ describe("behaviour detail", () => {
     expect(group.cases.map((c: any) => `${c.word} ${c.name}`)).toEqual(["Failed area › negative", "Skipped area › huge", "Passed area › squares", "Passed area › zero"]);
   });
 
+  it("says a test with per-class coverage links weakly, and one without does not (c3)", () => {
+    const map = {
+      tests: [
+        { id: "A.cs::T › a", file: "A.cs", name: "T › a", status: "passed", verifies: [], covers: [], coverage: "per-class" },
+        { id: "A.cs::T › b", file: "A.cs", name: "T › b", status: "passed", verifies: [], covers: [] },
+      ],
+    };
+    const [weak, exact] = testEntries(map, ["A.cs::T › a", "A.cs::T › b"]) as any[];
+    expect(weak.word).toContain("class-wide coverage");
+    expect(weak.weak).toBe(true);
+    expect(exact.word).not.toContain("class-wide coverage");
+    expect(exact.weak).toBeUndefined();
+  });
+
   it("says an unverified behaviour has no tests, and marks a test ref the map's tests don't hold", () => {
     expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.tests).toEqual([]);
     expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.headline).toBe("! Unverified: no test checks it");
@@ -250,6 +264,39 @@ describe("code colouring", () => {
     expect(colourLines("/* a\nb */\nx").map((l) => l.map((t) => `${t.c}:${t.t}`))).toEqual([["c:/* a"], ["c:b */"], [":x"]]);
     expect(lineSpan(3, 3)).toBe("line 3");
     expect(lineSpan(47, 72)).toBe("lines 47–72");
+  });
+});
+
+describe("C# colouring", () => {
+  const coloured = (text: string) => tokenizeCsharp(text).filter((t) => t.c !== "").map((t) => `${t.c}:${t.t}`);
+
+  it("colours keywords, numbers, comments and called names (proves c1)", () => {
+    expect(coloured("public void Add(Money m) { total += 1.5m; } // done")).toEqual([
+      "k:public", "k:void", "f:Add", "m:1.5m", "c:// done",
+    ]);
+    expect(coloured("var x = new List<int>(0x1F);")).toEqual(["k:var", "k:new", "f:List", "k:int", "m:0x1F"]);
+  });
+
+  it("colours regular, verbatim, interpolated and raw strings, and chars (proves c1)", () => {
+    expect(coloured('var a = "x\\"y";')).toEqual(["k:var", 's:"x\\"y"']);
+    expect(coloured('var p = @"C:\\dir ""q"" \nmore";')).toEqual(["k:var", 's:@"C:\\dir ""q"" \nmore"']);
+    expect(coloured('var s = $"hi {name} {{ {f("a}")} }}"; int n;')).toEqual(["k:var", 's:$"hi {name} {{ {f("a}")} }}"', "k:int"]);
+    expect(coloured('var v = $@"a\n{b}";')).toEqual(["k:var", 's:$@"a\n{b}"']);
+    expect(coloured('var r = """a "quoted" b""";')).toEqual(["k:var", 's:"""a "quoted" b"""']);
+    expect(coloured("var c = 'x' + '\\n';")).toEqual(["k:var", "s:'x'", "s:'\\n'"]);
+  });
+
+  it("picks C# by the file's extension and splits multi-line strings and comments by line (proves c1)", () => {
+    const text = 'var p = @"a\nb"; /* c\nd */';
+    expect(tokenizeCsharp(text).map((t) => t.t).join("")).toBe(text);
+    expect(colourLines(text, "src/A.cs").map((l) => l.map((t) => `${t.c}:${t.t}`))).toEqual([
+      ["k:var", ": p = ", 's:@"a'],
+      ['s:b"', ":; ", "c:/* c"],
+      ["c:d */"],
+    ]);
+    // A TypeScript file still uses the TypeScript colours: `in` is a keyword there but not `foreach`.
+    expect(colourLines("foreach", "a.ts")[0]).toEqual([{ c: "", t: "foreach" }]);
+    expect(colourLines("foreach", "a.cs")[0]).toEqual([{ c: "k", t: "foreach" }]);
   });
 });
 

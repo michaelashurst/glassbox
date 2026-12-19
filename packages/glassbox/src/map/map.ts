@@ -69,6 +69,8 @@ export interface MapTest {
   status: TestStatus;
   verifies: string[];
   covers: EvidenceRef[];
+  /** `"per-class"` when `covers` are the whole class's: the coverage could not tell this test from its neighbours, so its links are weaker. */
+  coverage?: "per-class";
 }
 
 export interface MapUnassigned {
@@ -144,6 +146,7 @@ export function orderedMap(map: GlassboxMap): GlassboxMap {
       status: t.status,
       verifies: sorted(t.verifies),
       covers: sorted(t.covers),
+      ...(t.coverage === undefined ? {} : { coverage: t.coverage }),
     })),
     unassigned: [...map.unassigned].sort((a, b) => compare(a.file, b.file)).map((u) => ({ file: u.file, why: u.why })),
     gaps: [...map.gaps]

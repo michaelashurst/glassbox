@@ -4,6 +4,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { ts } from "ts-morph";
+import { CrawlInputError, readDotnetSpans } from "../dotnet.ts";
+import type { DotnetSpans } from "../dotnet.ts";
 import { contentHash, symbolNodes, symbolRef } from "../refs.ts";
 
 /** An evidence ref taken apart: `<path>#<symbol>@<hash>`. */
@@ -95,6 +97,38 @@ function findSymbol(sf: ts.SourceFile, symbol: string): ts.Node | undefined {
 }
 
 /**
+ * A C# ref: the Roslyn helper says where the symbol is in the working copy now and what it hashes to
+ * (the same hash the crawl gave it); the text is those whole lines of the file.
+ */
+function readCitedCsharp(repo: string, ref: string, parsed: ParsedRef, source: string): CitedCode {
+  let spans: DotnetSpans | undefined;
+  try {
+    spans = readDotnetSpans(repo, parsed.path);
+  } catch (e) {
+    if (e instanceof CrawlInputError) throw new CodeGoneError(`C# code can't be read: ${e.message.replace(/^glassbox: /, "")}`);
+    throw new CodeGoneError(`C# code can't be read: ${(e as Error).message.split("\n")[0]}`);
+  }
+  if (!spans) throw new CodeGoneError(`${parsed.path} is not in the working copy any more`);
+  let startLine: number;
+  let endLine: number;
+  let hash: string;
+  if (parsed.symbol === "*") {
+    startLine = 1;
+    endLine = spans.file.lines;
+    hash = spans.file.ref.slice(spans.file.ref.lastIndexOf("@") + 1);
+  } else {
+    const d = spans.declarations.find((x) => x.key === `${parsed.path}#${parsed.symbol}`);
+    if (!d) throw new CodeGoneError(`${parsed.path} no longer declares ${parsed.symbol}`);
+    startLine = d.line;
+    endLine = d.endLine;
+    hash = d.ref.slice(d.ref.lastIndexOf("@") + 1);
+  }
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const text = lines.slice(startLine - 1, endLine).join("\n").replace(/\n$/, "");
+  return { ref, path: parsed.path, startLine, endLine, text, hash, stale: hash !== parsed.hash };
+}
+
+/**
  * Reads the code `ref` cites from `repo`'s working copy. Throws a `CodeGoneError` when the ref isn't
  * a code ref, its file is outside the repo or gone, or the file no longer declares the symbol.
  */
@@ -107,6 +141,7 @@ export function readCitedCode(repo: string, ref: string): CitedCode {
   if (inside === "" || inside.startsWith("..") || path.isAbsolute(inside)) throw new CodeGoneError(`${parsed.path} is outside the repo`);
   if (!existsSync(file) || !statSync(file).isFile()) throw new CodeGoneError(`${parsed.path} is not in the working copy any more`);
   const source = readFileSync(file, "utf8").replace(/^﻿/, "");
+  if (/\.cs$/i.test(parsed.path)) return readCitedCsharp(root, ref, parsed, source);
   const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const node = findSymbol(sf, parsed.symbol);
   if (!node) throw new CodeGoneError(`${parsed.path} no longer declares ${parsed.symbol}`);
