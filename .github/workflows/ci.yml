@@ -27,4 +27,4 @@ jobs:
       - name: Type check
         run: pnpm --dir packages/glassbox typecheck
       - name: Tests
-        run: pnpm --dir packages/glassbox test
+        run: pnpm test

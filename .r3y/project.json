@@ -15,5 +15,5 @@
       "brew": "pnpm"
     }
   ],
-  "checks": ["pnpm --dir packages/glassbox typecheck", "pnpm --dir packages/glassbox test"]
+  "checks": ["pnpm --dir packages/glassbox typecheck", "pnpm test"]
 }
