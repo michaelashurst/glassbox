@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ledger.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee6eda8def2afe7e4d744ee1baff38317b30e1a9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8655605d5c8ba304b527bcdba30b9fc989eafb5f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ledger.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ledger.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
