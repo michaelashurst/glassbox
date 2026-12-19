@@ -310,7 +310,9 @@ export function expandTestRef(map, ref) {
 /** One test as a row: its name, file, status as a word, symbol and colour. */
 const testRow = (/** @type {any} */ t) => {
   const mark = testMark(t.status);
-  return { id: t.id, name: t.name, file: t.file, result: t.status, symbol: mark.symbol, word: mark.word, status: mark.status };
+  // A test whose coverage is its whole class's links to code less firmly: it is said in words, not only by colour.
+  const weak = t.coverage === "per-class";
+  return { id: t.id, name: t.name, file: t.file, result: t.status, symbol: mark.symbol, word: weak ? `${mark.word} · class-wide coverage` : mark.word, status: mark.status, ...(weak ? { weak } : {}) };
 };
 
 /**

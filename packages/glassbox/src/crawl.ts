@@ -104,10 +104,16 @@ export interface TestTiming {
   vitest?: string;
   /** The version of Node that ran `node --test`; absent when Vitest did. */
   node?: string;
-  /** The runner's process, from start to exit, with glassbox's per-test hook in it. */
+  /** The version of the .NET SDK that ran `dotnet test`; absent for the others. */
+  dotnet?: string;
+  /** The runner's process, from start to exit, with glassbox's per-test hook in it. For .NET: every `dotnet test` run with coverage, added up. */
   run: number;
   /** The whole step: the run, and copying the hook in, reading the reports and placing each test's covers. */
   total: number;
+  /** .NET only: how long a plain `dotnet test` of the solution took (build included), to set `run` against. */
+  plain?: number;
+  /** .NET only: how many `dotnet test` runs with coverage there were: one for the results, and one per test class. */
+  runs?: number;
 }
 
 const tsMorphVersion: string = (createRequire(import.meta.url)("ts-morph/package.json") as { version: string }).version;

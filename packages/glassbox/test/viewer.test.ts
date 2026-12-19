@@ -200,6 +200,20 @@ describe("behaviour detail", () => {
     expect(group.cases.map((c: any) => `${c.word} ${c.name}`)).toEqual(["Failed area › negative", "Skipped area › huge", "Passed area › squares", "Passed area › zero"]);
   });
 
+  it("says a test with per-class coverage links weakly, and one without does not (c3)", () => {
+    const map = {
+      tests: [
+        { id: "A.cs::T › a", file: "A.cs", name: "T › a", status: "passed", verifies: [], covers: [], coverage: "per-class" },
+        { id: "A.cs::T › b", file: "A.cs", name: "T › b", status: "passed", verifies: [], covers: [] },
+      ],
+    };
+    const [weak, exact] = testEntries(map, ["A.cs::T › a", "A.cs::T › b"]) as any[];
+    expect(weak.word).toContain("class-wide coverage");
+    expect(weak.weak).toBe(true);
+    expect(exact.word).not.toContain("class-wide coverage");
+    expect(exact.weak).toBeUndefined();
+  });
+
   it("says an unverified behaviour has no tests, and marks a test ref the map's tests don't hold", () => {
     expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.tests).toEqual([]);
     expect(behaviourModel(geometry, "geometry", "geometry/picks-a-value")!.headline).toBe("! Unverified: no test checks it");
