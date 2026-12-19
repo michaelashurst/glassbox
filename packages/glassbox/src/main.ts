@@ -122,7 +122,8 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
       out("glassbox: tests not run (--no-tests)");
       return 0;
     }
-    const entry = pickDotnetEntry(repo, solution)!;
+    const entry = pickDotnetEntry(repo, solution);
+    if (!entry) throw new CrawlInputError("no .NET solution or project found to run the tests of");
     const run = dotnetTestsToFile(repo, entry, facts.declarations);
     return reportTests(run, facts.declarations.length, out);
   }

@@ -5,7 +5,7 @@
 // temporary Directory.Build.targets under `.glassbox/dotnet-test/` (removed after), and a trx logger.
 //
 //  1. One run of the whole solution gives every test's name, class and result.
-//  2. Then one run per test class (`--filter FullyQualifiedName~<class>.`) with coverlet gives that
+//  2. Then one run per test class (`--filter` naming exactly that class's tests) with coverlet gives that
 //     class's line hits, which are placed in facts.json's declarations by file and line.
 //
 // So coverage is per class: tests in a class that has more than one test run can't be told apart, and
@@ -115,6 +115,16 @@ export function coveredRefs(cobertura: string, repo: string, declarations: Decla
     }
   }
   return refs;
+}
+
+/**
+ * A `dotnet test --filter` that picks exactly the class's tests: each method's full name joined with `|`.
+ * (`~` would also pick `OtherStampTests.X` for `StampTests`, and `Ns.Foo.Bar.X` for `Ns.Foo`.)
+ */
+export function classFilter(className: string, tests: TrxTest[]): string {
+  const escape = (s: string): string => s.replace(/([\\()&|=!~])/g, "\\$1");
+  const methods = [...new Set(tests.filter((t) => t.className === className).map((t) => ownName(className, t.testName).replace(/\s*\(.*$/s, "")))].sort(compare);
+  return methods.map((m) => `FullyQualifiedName=${escape(`${className}.${m}`)}`).join("|");
 }
 
 /** Every `.cs` file of the repo outside build output, relative with `/`, sorted. */
@@ -235,7 +245,7 @@ export function runDotnetTests(repoDir: string, entry: string, declarations: Dec
     let runTime = all.ms;
     ranClasses.forEach((className, i) => {
       const dir = path.join(tmp, `class-${i}`);
-      const run = dotnet(repo, ["test", entry, "--no-build", ...common, "--collect:XPlat Code Coverage", "--filter", `FullyQualifiedName~${className}.`, "--results-directory", dir]);
+      const run = dotnet(repo, ["test", entry, "--no-build", ...common, "--collect:XPlat Code Coverage", "--filter", classFilter(className, tests), "--results-directory", dir]);
       runTime += run.ms;
       const refs = new Set<string>();
       for (const f of filesUnder(dir, ".cobertura.xml")) for (const r of coveredRefs(readFileSync(f, "utf8"), repo, declarations)) refs.add(r);

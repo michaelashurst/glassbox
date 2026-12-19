@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { DeclarationFact } from "../src/calls.ts";
-import { COVERLET_VERSION, coverletTargets, coveredRefs, ownName, readTrx, shortClass, statusOfOutcome } from "../src/dotnet-tests.ts";
+import { COVERLET_VERSION, classFilter,coverletTargets, coveredRefs, ownName, readTrx, shortClass, statusOfOutcome } from "../src/dotnet-tests.ts";
 import { main } from "../src/main.ts";
 import type { TestResults } from "../src/tests.ts";
 
@@ -75,6 +75,13 @@ describe("reading a .NET test run", () => {
       "src/Account.cs#Account.Inner@abc123",
       "src/Account.cs#Account.Outer@abc123",
     ]);
+  });
+
+  it("filters a class's tests exactly, so a class whose name contains another's is not picked", () => {
+    const t = (className: string, testName: string) => ({ className, testName, outcome: "Passed" });
+    const tests = [t("StampTests", "StampTests.Adds"), t("OtherStampTests", "OtherStampTests.Adds"), t("Ns.Foo", "Ns.Foo.Run(x: 1)"), t("Ns.Foo", "Ns.Foo.Run(x: 2)"), t("Ns.Foo.Bar", "Ns.Foo.Bar.Run")];
+    expect(classFilter("StampTests", tests)).toBe("FullyQualifiedName=StampTests.Adds");
+    expect(classFilter("Ns.Foo", tests)).toBe("FullyQualifiedName=Ns.Foo.Run");
   });
 
   it("adds coverlet.collector through a targets file that keeps the repo's own", () => {
