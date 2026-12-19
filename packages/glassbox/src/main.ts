@@ -11,7 +11,8 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
-import { CrawlInputError } from "./dotnet.ts";
+import { CrawlInputError, pickDotnetEntry } from "./dotnet.ts";
+import { dotnetTestsToFile } from "./dotnet-tests.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
 import { ComponentsNotWrittenError, DEFAULT_JOBS, claimsToFiles } from "./map/component-claims.ts";
@@ -117,8 +118,13 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
         (facts.commit ? ` (commit ${facts.commit.slice(0, 7)})` : " (not in a git repo)"),
     );
     out(`glassbox: took ${timing.steps.total} ms; times per step in crawl-timing.json`);
-    out("glassbox: tests not run: running a .NET repo's tests is not built yet");
-    return 0;
+    if (flags.includes("--no-tests")) {
+      out("glassbox: tests not run (--no-tests)");
+      return 0;
+    }
+    const entry = pickDotnetEntry(repo, solution)!;
+    const run = dotnetTestsToFile(repo, entry, facts.declarations);
+    return reportTests(run, facts.declarations.length, out);
   }
   const imports = facts.modules.reduce((n, m) => n + m.imports.length, 0);
   const exports = facts.modules.reduce((n, m) => n + m.exports.length, 0);
@@ -133,7 +139,11 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
     out("glassbox: tests not run (--no-tests)");
     return 0;
   }
-  const run = testsToFile(repo, facts.declarations);
+  return reportTests(testsToFile(repo, facts.declarations), facts.declarations.length, out);
+}
+
+/** Says what a test run wrote, or why it wrote nothing. */
+function reportTests(run: ReturnType<typeof testsToFile>, declarations: number, out: (s: string) => void): number {
   if (!run.results) {
     out(`glassbox: tests not run, no test-results.json: ${run.reason}`);
     return 0;
@@ -144,8 +154,11 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   out(
     `glassbox: wrote ${run.file}: ${tests.length} tests, ${count("passed")} passed, ` +
       `${count("failed")} failed, ${count("skipped")} skipped (${runner.name} ${runner.version}); ` +
-      `${covered} of ${facts.declarations.length} declarations run by a test`,
+      `${covered} of ${declarations} declarations run by a test`,
   );
+  if (run.results.coverage === "per-class") {
+    out("glassbox: coverage is per class: tests in one class can't be told apart, and say so in test-results.json");
+  }
   out(`glassbox: the test run took ${run.times.total} ms; in crawl-timing.json as tests`);
   return 0;
 }

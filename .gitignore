@@ -7,3 +7,5 @@ packages/glassbox-dotnet/obj/
 # Build output of the .NET test fixture (holds local paths).
 packages/glassbox/test/fixtures/dotnet/**/obj/
 packages/glassbox/test/fixtures/dotnet/**/bin/
+# What a crawl of the .NET fixture writes.
+packages/glassbox/test/fixtures/dotnet/.glassbox/

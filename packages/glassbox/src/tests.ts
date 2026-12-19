@@ -30,6 +30,11 @@ export interface TestResult {
    * it is written in, module top-level code left out. Empty for a test that didn't run.
    */
   covers: string[];
+  /**
+   * `"per-class"` when this test's `covers` are those of every test of its class that ran: the
+   * coverage could not tell them apart (.NET). Absent when `covers` are this test's own.
+   */
+  coverage?: "per-class";
 }
 
 /** The shape of test-results.json. Bump `format` when it changes in a way readers must know about. */
@@ -37,7 +42,9 @@ export interface TestResults {
   format: 1;
   /** The commit checked out in the repo, or null outside git. */
   commit: string | null;
-  runner: { name: "vitest" | "node"; version: string };
+  runner: { name: "vitest" | "node" | "dotnet"; version: string };
+  /** `"per-class"` when some tests' coverage can't be told apart from their class's (each such test says so); absent or `"per-test"` otherwise. */
+  coverage?: "per-test" | "per-class";
   /** Every test the run reported, sorted by file, then in the order the reporter lists them. */
   tests: TestResult[];
 }
@@ -48,6 +55,8 @@ export interface TestTimes {
   run: number;
   /** The whole step: the Vitest process, and copying the hooks in, reading the reports and placing covers. */
   total: number;
+  /** A .NET run: how long a plain `dotnet test` of the same solution took, to set `run` against. */
+  plain?: number;
 }
 
 /**
