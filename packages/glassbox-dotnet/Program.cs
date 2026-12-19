@@ -25,7 +25,8 @@ public sealed record FileFact(string File, int Lines, string Ref, [property: Jso
 
 public sealed record DeclarationFact(string Key, string Ref, string Kind, bool Exported, string File, int Line, int EndLine, int Column, int EndColumn);
 
-public sealed record Output(string Roslyn, List<FileFact> Files, List<DeclarationFact> Declarations, List<CallFact> Calls, List<ImportFact> Imports);
+public sealed record Output(string Roslyn, List<FileFact> Files, List<DeclarationFact> Declarations, List<CallFact> Calls, List<ImportFact> Imports,
+    List<EntryPointFact> EntryPoints, BoundaryFact Boundary);
 
 public static class Program
 {
@@ -124,7 +125,7 @@ public static class Program
                 var generated = IsGenerated(rel, text);
                 files[rel] = new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", generated ? true : null);
                 var model = await doc.GetSemanticModelAsync() ?? throw new InvalidOperationException($"no semantic model for {rel}");
-                units.Add(new SourceUnit(rel, tree, root, model, ReadDeclarations(rel, tree, root)));
+                units.Add(new SourceUnit(rel, tree, root, model, ReadDeclarations(rel, tree, root), IsApp(project.FilePath!)));
             }
         }
 
@@ -132,11 +133,12 @@ public static class Program
             .OrderBy(d => d.Key, StringComparer.Ordinal).ThenBy(d => d.Line).ToList();
         var reader = new CallReader(repo, files, units);
         var (calls, imports) = reader.Read();
+        var entries = new EntryReader(units);
 
         return new Output(
             typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown",
             files.Values.OrderBy(f => f.File, StringComparer.Ordinal).ToList(),
-            declarations, calls, imports);
+            declarations, calls, imports, entries.ReadEntryPoints(files), entries.ReadBoundary());
     }
 
     /// <summary>The files and declarations of the given repo-relative files as they are in the working copy now; a file that is not there is left out.</summary>
@@ -151,9 +153,32 @@ public static class Program
             var text = File.ReadAllText(full);
             var tree = CSharpSyntaxTree.ParseText(text);
             files.Add(new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", null));
-            declarations.AddRange(ReadDeclarations(rel, tree, tree.GetRoot()));
+            declarations.AddRange(ReadDeclarations(rel, tree, tree.GetRoot()).Select(d => d.Fact));
+            // Types too (only here, not in the crawl's declarations): a library boundary export cites `file#Type@hash`.
+            foreach (var node in tree.GetRoot().DescendantNodes().Where(n => n is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax))
+            {
+                var names = new List<string>();
+                for (SyntaxNode? n = node; n is not null; n = n.Parent)
+                {
+                    if (n is BaseTypeDeclarationSyntax t) names.Insert(0, t.Identifier.Text);
+                    else if (n is DelegateDeclarationSyntax d) names.Insert(0, d.Identifier.Text);
+                }
+                var key = $"{rel}#{string.Join(".", names)}";
+                var span = tree.GetLineSpan(node.Span);
+                declarations.Add(new DeclarationFact(key, $"{key}@{ContentHash(node.ToString())}", "type", false, rel,
+                    span.StartLinePosition.Line + 1, span.EndLinePosition.Line + 1, span.StartLinePosition.Character, span.EndLinePosition.Character));
+            }
         }
-        return new Output(typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown", files, declarations);
+        return new Output(typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown", files, declarations,
+            new List<CallFact>(), new List<ImportFact>(), new List<EntryPointFact>(), new BoundaryFact(new List<string>(), new List<BoundaryExport>()));
+    }
+
+    /// <summary>A web or executable project (`Microsoft.NET.Sdk.Web`, or an `Exe` output): an app, not a library. Read as text, like `IsTestProject`.</summary>
+    static bool IsApp(string projectFile)
+    {
+        var text = File.ReadAllText(projectFile);
+        return text.Contains("Microsoft.NET.Sdk.Web", StringComparison.OrdinalIgnoreCase)
+            || Regex.IsMatch(text, @"<OutputType>\s*(Win)?Exe\s*</OutputType>", RegexOptions.IgnoreCase);
     }
 
     /// <summary>A path relative to `root` with `/` separators, or null when it is outside it.</summary>

@@ -11,6 +11,7 @@ import type { Facts } from "../src/crawl.ts";
 import { CrawlInputError, pickDotnetEntry } from "../src/dotnet.ts";
 import { main } from "../src/main.ts";
 import { contentHash } from "../src/refs.ts";
+import { readCitedCode } from "../src/view/code.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = path.join(here, "fixtures", "dotnet");
@@ -24,7 +25,17 @@ const sdk = hasSdk();
 
 /** Every declaration the fixture should give: key, kind, first and last line, and how its source starts. */
 const EXPECTED: [key: string, kind: string, line: number, endLine: number, starts: string][] = [
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Add", "method", 18, 19, "[HttpPost]"],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Balance", "method", 12, 13, "[HttpGet]"],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Find", "method", 15, 16, '[HttpGet("{id}")]'],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Health", "method", 26, 27, '[HttpGet("~/health")]'],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.NotAnAction", "method", 32, 34, "public void NotAnAction()"],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Remove", "method", 21, 24, '[HttpDelete("{id}")]'],
+  ["src/Api/Controllers/AccountsController.cs#AccountsController.Rename", "method", 29, 30, '[HttpPut("[action]")]'],
   ["src/Api/Program.cs#Greeter.Hello", "method", 14, 14, "public static string Hello"],
+  ["src/Api/Routes.cs#Handlers.Create", "method", 21, 21, "public static string Create"],
+  ["src/Api/Routes.cs#Handlers.Remove", "method", 23, 25, "public static void Remove"],
+  ["src/Api/Routes.cs#Routes.Map", "method", 5, 16, "public static void Map"],
   ["src/Ledger/Account.cs#Account.Add(Money)", "method", 32, 35, "public void Add(Money amount)"],
   ["src/Ledger/Account.cs#Account.Add(Money,string)", "method", 39, 43, "public void Add(Money amount, string note)"],
   ["src/Ledger/Account.cs#Account.Add(decimal)", "method", 37, 37, "public void Add(decimal amount)"],
@@ -44,6 +55,12 @@ const EXPECTED: [key: string, kind: string, line: number, endLine: number, start
   ["src/Ledger/Rules.cs#Validator.constructor", "constructor", 35, 39, "public Validator(IRule rule"],
   ["src/Ledger/Rules.cs#ZeroRule.Check", "method", 20, 20, "public string Check(Money amount)"],
   ["src/Ledger/Stamp.cs#Stamp.Now", "method", 10, 10, "public static string Now()"],
+  ["src/Ledger/Transfer.cs#Transfer.From", "getter", 25, 25, "public Account From"],
+  ["src/Ledger/Transfer.cs#Transfer.Hidden", "method", 49, 51, "protected void Hidden()"],
+  ["src/Ledger/Transfer.cs#Transfer.Reset", "method", 47, 47, "internal void Reset()"],
+  ["src/Ledger/Transfer.cs#Transfer.Run", "method", 35, 45, "public Money Run("],
+  ["src/Ledger/Transfer.cs#Transfer.constructor", "constructor", 18, 22, "public Transfer(Account from"],
+  ["src/Ledger/Transfer.cs#Unlisted.Nope", "method", 71, 73, "public void Nope()"],
   ["src/Ledger/Widgets.g.cs#Widgets.Count", "method", 5, 5, "public static int Count()"],
 ];
 
@@ -95,12 +112,15 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
   it("lists every non-test C# file, and the test project's files not at all (proves c1)", () => {
     expect(facts.language).toBe("csharp");
     expect(facts.modules.map((m) => m.file)).toEqual([
+      "src/Api/Controllers/AccountsController.cs",
       "src/Api/Program.cs",
+      "src/Api/Routes.cs",
       "src/Ledger/Account.cs",
       "src/Ledger/Migrations/20240101000000_Init.cs",
       "src/Ledger/Money.cs",
       "src/Ledger/Rules.cs",
       "src/Ledger/Stamp.cs",
+      "src/Ledger/Transfer.cs",
       "src/Ledger/Widgets.g.cs",
     ]);
     for (const m of facts.modules) {
@@ -150,6 +170,10 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
 
   // [from, to, kind, line, loose]: the call site's file is `from`'s file.
   const EDGES: [string, string, string, number, boolean][] = [
+    ["src/Api/Controllers/AccountsController.cs#<module>", "src/Ledger/Account.cs#Account.constructor(string)", "new", 10, false],
+    ["src/Api/Controllers/AccountsController.cs#AccountsController.Add", "src/Ledger/Account.cs#Account.Add(decimal)", "call", 19, false],
+    ["src/Api/Controllers/AccountsController.cs#AccountsController.Balance", "src/Ledger/Account.cs#Account.Balance", "getter", 13, false],
+    ["src/Api/Controllers/AccountsController.cs#AccountsController.Balance", "src/Ledger/Money.cs#Money.ToString", "call", 13, false],
     ["src/Api/Program.cs#<module>", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 8, false],
     ["src/Api/Program.cs#<module>", "lib:WebApplication.CreateBuilder", "call", 3, false],
     ["src/Api/Program.cs#<module>", "lib:WebApplication.Run", "call", 10, false],
@@ -157,6 +181,14 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     ["src/Api/Program.cs#<module>", "src/Ledger/Account.cs#Account.Balance", "getter", 8, false],
     ["src/Api/Program.cs#<module>", "src/Ledger/Account.cs#Account.constructor(string)", "new", 6, false],
     ["src/Api/Program.cs#<module>", "src/Ledger/Money.cs#Money.ToString", "call", 8, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapDelete", "call", 12, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 8, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGroup", "call", 10, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPatch", "call", 11, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPost", "call", 7, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPut", "call", 15, false],
+    ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Handlers.Create", "reference", 7, false],
+    ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Handlers.Remove", "reference", 12, false],
     ["src/Ledger/Account.cs#<module>", "lib:List", "new", 5, false],
     ["src/Ledger/Account.cs#Account.Add(Money)", "lib:List.Add", "call", 34, false],
     ["src/Ledger/Account.cs#Account.Add(Money,string)", "src/Ledger/Account.cs#Account.Add(Money)", "call", 41, false],
@@ -179,6 +211,11 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     ["src/Ledger/Rules.cs#Validator.Show", "src/Ledger/Account.cs#Account.Count", "getter", 49, false],
     ["src/Ledger/Rules.cs#Validator.Show", "src/Ledger/Account.cs#Account.constructor()", "new", 49, false],
     ["src/Ledger/Rules.cs#Validator.Show", "src/Ledger/Money.cs#Money.ToString", "call", 49, false],
+    ["src/Ledger/Transfer.cs#Transfer.Run", "lib:InvalidOperationException", "new", 37, false],
+    ["src/Ledger/Transfer.cs#Transfer.Run", "src/Ledger/Account.cs#Account.Add(Money)", "call", 40, false],
+    ["src/Ledger/Transfer.cs#Transfer.Run", "src/Ledger/Account.cs#Account.Add(Money)", "call", 41, false],
+    ["src/Ledger/Transfer.cs#Transfer.Run", "src/Ledger/Account.cs#Account.Balance", "getter", 44, false],
+    ["src/Ledger/Transfer.cs#Transfer.constructor", "lib:ArgumentNullException", "new", 20, false],
   ];
 
   it("lists every call, new, property read and method used as a value, edge for edge, each with refs (proves c1)", () => {
@@ -212,6 +249,88 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     const group = (key: string) => facts.clusters.find((c) => c.members.includes(facts.declarations.find((d) => d.key === key)!.ref))!;
     expect(group("src/Ledger/Account.cs#Account.Add(decimal)")).toBe(group("src/Ledger/Account.cs#Account.Add(Money)"));
   });
+
+  it("lists each HTTP endpoint with its method, route and handler: controller actions and minimal APIs (proves c1)", () => {
+    const ref = (key: string) => facts.declarations.find((d) => d.key === key)!.ref;
+    const file = (f: string) => facts.modules.find((m) => m.file === f)!.ref;
+    const controller = (name: string) => ref(`src/Api/Controllers/AccountsController.cs#AccountsController.${name}`);
+    const map = ref("src/Api/Routes.cs#Routes.Map");
+    expect(facts.entry_points).toEqual([
+      // The class route `api/[controller]` and the action's own, combined.
+      { kind: "route", method: "GET", path: "/api/Accounts", handler: controller("Balance") },
+      { kind: "route", method: "POST", path: "/api/Accounts", handler: controller("Add") },
+      // `[action]` is the method's name.
+      { kind: "route", method: "PUT", path: "/api/Accounts/Rename", handler: controller("Rename") },
+      { kind: "route", method: "DELETE", path: "/api/Accounts/{id}", handler: controller("Remove") },
+      { kind: "route", method: "GET", path: "/api/Accounts/{id}", handler: controller("Find") },
+      // A top-level `MapGet` with a lambda: the handler is the file it is in.
+      { kind: "route", method: "GET", path: "/balance", handler: file("src/Api/Program.cs") },
+      // `~/` starts from the root, not from the controller's route.
+      { kind: "route", method: "GET", path: "/health", handler: controller("Health") },
+      // A lambda inside a method: the method that registers it.
+      { kind: "route", method: "GET", path: "/ping", handler: map },
+      // A method group names its handler.
+      { kind: "route", method: "POST", path: "/transfers", handler: ref("src/Api/Routes.cs#Handlers.Create") },
+      // `MapGroup("/v1")` in front, through a local variable.
+      { kind: "route", method: "DELETE", path: "/v1/accounts/{id}", handler: ref("src/Api/Routes.cs#Handlers.Remove") },
+      { kind: "route", method: "PATCH", path: "/v1/accounts/{id}", handler: map },
+    ]);
+    // Not an action (no verb attribute) and not a constant route: neither is listed.
+    expect(facts.entry_points!.some((e) => e.kind === "route" && ("handler" in e) && e.handler === controller("Health") && e.method !== "GET")).toBe(false);
+    expect(JSON.stringify(facts.entry_points)).not.toContain("dynamic");
+    expect(JSON.stringify(facts.entry_points)).not.toContain("NotAnAction");
+  });
+
+  it("lists a library's public types and members as its boundary, with signatures and doc summaries (proves c2)", () => {
+    const exp = (name: string) => facts.boundary.exports.find((e) => e.name === name)!;
+    // Only public types: `Unlisted` is internal. The Api project is an app, so Greeter is not a boundary.
+    expect(facts.boundary.exports.map((e) => e.name)).toEqual([
+      "Account", "Init", "Money", "AuditLog", "IAudit", "IRule", "LimitRule", "Validator", "ZeroRule", "Stamp",
+      "ITransferListener", "Outcome", "Transfer", "Widgets",
+    ]);
+    expect(facts.boundary.entries).toContain("src/Ledger/Transfer.cs");
+    expect(facts.boundary.entries).not.toContain("src/Api/Program.cs");
+
+    const transfer = exp("Transfer");
+    expect(transfer.signature).toBe("public class Transfer");
+    expect(transfer.summary).toBe("Moves money from one Account to another.");
+    expect(transfer.ref).toMatch(/^src\/Ledger\/Transfer\.cs#Transfer@[0-9a-f]{6}$/);
+    // Public members only: no private fields, no internal Reset, no protected Hidden.
+    expect(transfer.members!.map((m) => [m.kind, m.name, m.signature])).toEqual([
+      ["other", "Limit", "public const decimal Limit = 1000m"],
+      ["constructor", "constructor", "public Transfer(Account from, Account to)"],
+      ["property", "From", "public Account From { get; }"],
+      ["property", "Runs", "public int Runs { get; }"],
+      ["method", "Run", "public Money Run(Money amount, bool dryRun = false)"],
+    ]);
+    const run = transfer.members!.find((m) => m.name === "Run")!;
+    // Summary: the first paragraph only. Throws: in the member's own body, at their lines.
+    expect(run.summary).toBe("Moves amount and returns the new balance.");
+    expect(run.throws).toEqual([{ what: "new InvalidOperationException", line: 37 }]);
+    expect(run.type).toBe("Money");
+    expect(run.ref).toBe(facts.declarations.find((d) => d.key === "src/Ledger/Transfer.cs#Transfer.Run")!.ref);
+    expect(transfer.members!.find((m) => m.kind === "constructor")!.throws).toEqual([{ what: "new ArgumentNullException", line: 20 }]);
+    expect(transfer.members!.find((m) => m.name === "Limit")!.summary).toBe("The largest amount one transfer may move.");
+
+    // An interface's members are public and have no code, so no ref.
+    expect(exp("ITransferListener").members).toEqual([
+      expect.objectContaining({ name: "Done", signature: "void Done(Transfer transfer)", summary: "Called after each run.", ref: null }),
+    ]);
+    expect(exp("Outcome").kind).toBe("enum");
+    expect(exp("Outcome").members!.map((m) => m.signature)).toEqual(["Moved", "Refused = 5"]);
+    expect(exp("LimitRule").implements).toEqual(["IRule"]);
+    expect(exp("IRule").signature).toBe("public interface IRule");
+  });
+
+  it("reads the code a boundary export's type ref cites, not stale (proves c2)", () => {
+    for (const name of ["Transfer", "Outcome", "ITransferListener"]) {
+      const e = facts.boundary.exports.find((x) => x.name === name)!;
+      const got = readCitedCode(fixture, e.ref!);
+      expect(got.stale, name).toBe(false);
+      expect(got.startLine).toBeLessThanOrEqual(e.line!);
+      expect(got.text).toContain(e.signature!.replace(/^public /, ""));
+    }
+  }, 120_000);
 
   it("gives byte-identical facts on two crawls of the same commit (proves c4)", () => {
     expect(factsText(crawl(fixture))).toBe(factsText(facts));
