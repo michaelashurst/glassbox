@@ -1,3 +1,6 @@
 node_modules/
 # Repos cloned for research trials. Their commit is recorded in the write-up.
 .trial/
+# Build output of the C# helper.
+packages/glassbox-dotnet/bin/
+packages/glassbox-dotnet/obj/

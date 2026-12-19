@@ -1,0 +1,108 @@
+// The .NET reader: picks it for a repo with a solution, and runs the Roslyn helper in
+// packages/glassbox-dotnet (architecture note §1–2). The helper prints the files and declarations
+// as one line of JSON; this turns them into the same facts the TypeScript reader gives.
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { DeclarationFact } from "./calls.ts";
+import { generatedByAttributes, inGeneratedFolder } from "./generated.ts";
+import type { ModuleFact } from "./modules.ts";
+
+/** The crawl can't go on for a reason the person can fix: `main` says it and exits with `exitCode`. */
+export class CrawlInputError extends Error {
+  readonly exitCode = 2;
+}
+
+const helperProject = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "glassbox-dotnet");
+const MIN_SDK = 8;
+
+const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+/**
+ * The solution or project a crawl of `repo` reads with the .NET reader, as an absolute path; null when
+ * the TypeScript reader is to read it. `solution` is `--solution <path>`: it always picks the .NET reader.
+ * Otherwise a `.sln` or `.slnx` at the top of the repo, or failing that a `.csproj`, does.
+ */
+export function pickDotnetEntry(repo: string, solution?: string): string | null {
+  if (solution !== undefined) {
+    const entry = [path.resolve(solution), path.resolve(repo, solution)].find((p) => existsSync(p) && statSync(p).isFile());
+    if (!entry) throw new CrawlInputError(`glassbox: no such solution or project: ${solution}`);
+    if (!/\.(sln|slnx|csproj)$/i.test(entry)) throw new CrawlInputError(`glassbox: --solution wants a .sln, .slnx or .csproj file: ${solution}`);
+    return entry;
+  }
+  const top = readdirSync(repo, { withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => e.name)
+    .sort(compare);
+  const solutions = top.filter((n) => /\.(sln|slnx)$/i.test(n));
+  if (solutions.length > 1) {
+    throw new CrawlInputError(`glassbox: more than one solution at the top of the repo (${solutions.join(", ")}): name one with --solution <path>`);
+  }
+  if (solutions.length === 1) return path.join(repo, solutions[0]!);
+  const projects = top.filter((n) => /\.csproj$/i.test(n));
+  if (projects.length > 1) {
+    throw new CrawlInputError(`glassbox: more than one project at the top of the repo (${projects.join(", ")}): name one with --solution <path>`);
+  }
+  return projects.length === 1 ? path.join(repo, projects[0]!) : null;
+}
+
+const NEEDS_SDK = "glassbox: reading C# needs the .NET SDK (8 or later), and `dotnet` is not on PATH with one installed. Install it from https://dotnet.microsoft.com/download and run the crawl again.";
+
+/** Throws a `CrawlInputError` that says the .NET SDK is needed, when `dotnet` is missing or has no SDK of 8 or later. */
+export function requireDotnetSdk(): void {
+  const r = spawnSync("dotnet", ["--list-sdks"], { encoding: "utf8" });
+  if (r.error || r.status !== 0) throw new CrawlInputError(NEEDS_SDK);
+  const majors = r.stdout.split(/\r?\n/).map((l) => Number.parseInt(l.trim(), 10)).filter((n) => Number.isFinite(n));
+  if (!majors.some((m) => m >= MIN_SDK)) throw new CrawlInputError(NEEDS_SDK);
+}
+
+interface HelperOutput {
+  roslyn: string;
+  files: { file: string; lines: number; ref: string; generated?: true }[];
+  declarations: DeclarationFact[];
+}
+
+/** What the C# reader found in a repo. */
+export interface DotnetRead {
+  roslyn: string;
+  modules: ModuleFact[];
+  declarations: DeclarationFact[];
+}
+
+/** Runs the Roslyn helper over `entry` (a .sln, .slnx or .csproj) in `repo`. */
+export function readDotnet(repo: string, entry: string): DotnetRead {
+  requireDotnetSdk();
+  // Run from the helper's folder, so that a global.json in the repo doesn't pick the SDK that builds it.
+  const r = spawnSync(
+    "dotnet",
+    ["run", "-c", "Release", "--project", helperProject, "--", repo, entry],
+    { cwd: helperProject, encoding: "utf8", maxBuffer: 1024 * 1024 * 1024, env: { ...process.env, DOTNET_NOLOGO: "1", DOTNET_CLI_TELEMETRY_OPTOUT: "1" } },
+  );
+  if (r.error) throw new CrawlInputError(NEEDS_SDK);
+  // The JSON is the last line; a build prints its own lines before it.
+  const line = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("{")).pop();
+  if (r.status !== 0 || line === undefined) {
+    // A failed build lists its errors on stdout; a failed run says why on stderr.
+    const detail = `${r.stdout.trim()}\n${r.stderr.trim()}`.trim().split(/\r?\n/).slice(-25).join("\n");
+    throw new Error(`the C# reader failed (exit ${r.status}):\n${detail}`);
+  }
+  const out = JSON.parse(line) as HelperOutput;
+
+  const byAttributes = generatedByAttributes(repo, out.files.map((f) => f.file));
+  const modules: ModuleFact[] = out.files
+    .map((f) => {
+      const generated = f.generated === true || inGeneratedFolder(f.file) || byAttributes(f.file);
+      return {
+        file: f.file,
+        ref: f.ref,
+        lines: f.lines,
+        ...(generated ? { generated: true as const } : {}),
+        imports: [],
+        exports: [],
+      };
+    })
+    .sort((a, b) => compare(a.file, b.file));
+  const declarations = out.declarations.slice().sort((a, b) => compare(a.key, b.key) || a.line - b.line);
+  return { roslyn: out.roslyn, modules, declarations };
+}
