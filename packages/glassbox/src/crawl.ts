@@ -119,13 +119,13 @@ export interface CrawlOptions {
   solution?: string;
 }
 
-/** The facts of a .NET repo: its files and declarations; calls, boundary and entry points come with later readers. */
+/** The facts of a .NET repo: its files, declarations, calls and clusters; boundary and entry points come with later readers. */
 function crawlDotnet(repo: string, entry: string, started: number): { facts: Facts; steps: StepTimes } {
   let t = performance.now();
-  const { roslyn, modules, declarations } = readDotnet(repo, entry);
+  const { roslyn, modules, declarations, calls, uses } = readDotnet(repo, entry);
   const loadAndTypeCheck = ms(t);
   t = performance.now();
-  const clusters = readClusters(declarations, [], []);
+  const clusters = readClusters(declarations, calls, uses);
   const clustersTime = ms(t);
   const facts: Facts = {
     format: 1,
@@ -135,7 +135,7 @@ function crawlDotnet(repo: string, entry: string, started: number): { facts: Fac
     modules,
     diagnostics: [],
     declarations,
-    calls: [],
+    calls,
     boundary: { entries: [], exports: [] },
     clusters,
   };

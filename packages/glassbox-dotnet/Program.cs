@@ -25,7 +25,7 @@ public sealed record FileFact(string File, int Lines, string Ref, [property: Jso
 
 public sealed record DeclarationFact(string Key, string Ref, string Kind, bool Exported, string File, int Line, int EndLine, int Column, int EndColumn);
 
-public sealed record Output(string Roslyn, List<FileFact> Files, List<DeclarationFact> Declarations);
+public sealed record Output(string Roslyn, List<FileFact> Files, List<DeclarationFact> Declarations, List<CallFact> Calls, List<ImportFact> Imports);
 
 public static class Program
 {
@@ -85,7 +85,7 @@ public static class Program
         if (projects.Count == 0) throw new InvalidOperationException($"no C# projects could be loaded from {entry}");
 
         var files = new Dictionary<string, FileFact>(StringComparer.Ordinal);
-        var declarations = new List<DeclarationFact>();
+        var units = new List<SourceUnit>();
         var testProjects = new Dictionary<string, bool>(StringComparer.Ordinal);
 
         foreach (var project in projects)
@@ -105,18 +105,24 @@ public static class Program
                 var root = await tree.GetRootAsync();
                 var generated = IsGenerated(rel, text);
                 files[rel] = new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", generated ? true : null);
-                declarations.AddRange(ReadDeclarations(rel, tree, root));
+                var model = await doc.GetSemanticModelAsync() ?? throw new InvalidOperationException($"no semantic model for {rel}");
+                units.Add(new SourceUnit(rel, tree, root, model, ReadDeclarations(rel, tree, root)));
             }
         }
+
+        var declarations = units.SelectMany(u => u.Declarations.Select(d => d.Fact))
+            .OrderBy(d => d.Key, StringComparer.Ordinal).ThenBy(d => d.Line).ToList();
+        var reader = new CallReader(repo, files, units);
+        var (calls, imports) = reader.Read();
 
         return new Output(
             typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown",
             files.Values.OrderBy(f => f.File, StringComparer.Ordinal).ToList(),
-            declarations.OrderBy(d => d.Key, StringComparer.Ordinal).ThenBy(d => d.Line).ToList());
+            declarations, calls, imports);
     }
 
     /// <summary>A path relative to `root` with `/` separators, or null when it is outside it.</summary>
-    static string? RelativeTo(string root, string file)
+    internal static string? RelativeTo(string root, string file)
     {
         var rel = Path.GetRelativePath(root, Path.GetFullPath(file));
         if (rel == "." || rel.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(rel)) return null;
@@ -165,7 +171,7 @@ public static class Program
     static readonly Regex Whitespace = new(@"[\f\n\r\t\v    -     　﻿]+", RegexOptions.Compiled);
 
     /// <summary>The first 6 hex characters of a SHA-256 of `text`, with every run of whitespace read as one space.</summary>
-    static string ContentHash(string text)
+    internal static string ContentHash(string text)
     {
         var normalised = Whitespace.Replace(text, " ").Trim(' ');
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalised))).ToLowerInvariant()[..6];
@@ -173,8 +179,9 @@ public static class Program
 
     sealed record Found(SyntaxNode Node, string Kind, string BaseKey, string TypeParameters, string Parameters, bool Exported);
 
-    static IEnumerable<DeclarationFact> ReadDeclarations(string file, SyntaxTree tree, SyntaxNode root)
+    static List<(SyntaxNode Node, DeclarationFact Fact)> ReadDeclarations(string file, SyntaxTree tree, SyntaxNode root)
     {
+        var result = new List<(SyntaxNode, DeclarationFact)>();
         var found = new List<Found>();
         foreach (var node in root.DescendantNodes().Where(n => n.Parent is TypeDeclarationSyntax))
         {
@@ -220,10 +227,11 @@ public static class Program
         {
             var key = counts[f.BaseKey] > 1 ? f.BaseKey + f.TypeParameters + f.Parameters : f.BaseKey;
             var span = tree.GetLineSpan(f.Node.Span);
-            yield return new DeclarationFact(
+            result.Add((f.Node, new DeclarationFact(
                 key, $"{key}@{ContentHash(f.Node.ToString())}", f.Kind, f.Exported, file,
-                span.StartLinePosition.Line + 1, span.EndLinePosition.Line + 1, span.StartLinePosition.Character, span.EndLinePosition.Character);
+                span.StartLinePosition.Line + 1, span.EndLinePosition.Line + 1, span.StartLinePosition.Character, span.EndLinePosition.Character)));
         }
+        return result;
     }
 
     /// <summary>A property or indexer: an expression body is its getter; each accessor with a body is a getter or a setter. Auto accessors have no code.</summary>
@@ -245,13 +253,13 @@ public static class Program
 
     static bool HasCode(BlockSyntax? body, ArrowExpressionClauseSyntax? expression) => body is not null || expression is not null;
 
-    static string Strip(string s) => Whitespace.Replace(s, "");
+    internal static string Strip(string s) => Whitespace.Replace(s, "");
 
-    static string TypeParametersOf(TypeParameterListSyntax? list) =>
+    internal static string TypeParametersOf(TypeParameterListSyntax? list) =>
         list is null ? "" : "<" + string.Join(",", list.Parameters.Select(p => p.Identifier.Text)) + ">";
 
     /// <summary>`(Money,ref int)`: each parameter's type as written, with spaces removed, after its modifiers.</summary>
-    static string ParametersOf(BaseParameterListSyntax? list)
+    internal static string ParametersOf(BaseParameterListSyntax? list)
     {
         if (list is null) return "()";
         var parts = list.Parameters.Select(p =>

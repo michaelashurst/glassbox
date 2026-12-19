@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { DeclarationFact } from "./calls.ts";
+import type { CallFact, DeclarationFact, ImportUse } from "./calls.ts";
 import { generatedByAttributes, inGeneratedFolder } from "./generated.ts";
 import type { ModuleFact } from "./modules.ts";
 
@@ -61,6 +61,8 @@ interface HelperOutput {
   roslyn: string;
   files: { file: string; lines: number; ref: string; generated?: true }[];
   declarations: DeclarationFact[];
+  calls: CallFact[];
+  imports: ImportUse[];
 }
 
 /** What the C# reader found in a repo. */
@@ -68,11 +70,17 @@ export interface DotnetRead {
   roslyn: string;
   modules: ModuleFact[];
   declarations: DeclarationFact[];
+  calls: CallFact[];
+  /** The types each declaration uses (`file#Type` in the repo, `Namespace#Type` outside): what `clusters.ts` reads as imports. */
+  uses: ImportUse[];
 }
 
 /** Runs the Roslyn helper over `entry` (a .sln, .slnx or .csproj) in `repo`. */
 export function readDotnet(repo: string, entry: string): DotnetRead {
   requireDotnetSdk();
+  // The semantic model needs what a restore writes (package assets; the implicit `using`s come from it), or calls
+  // through `List<T>` and the like don't resolve. Best effort: a project that can't restore is read as far as it goes.
+  spawnSync("dotnet", ["restore", entry, "--verbosity", "quiet"], { cwd: repo, encoding: "utf8", maxBuffer: 1024 * 1024 * 64, env: { ...process.env, DOTNET_NOLOGO: "1", DOTNET_CLI_TELEMETRY_OPTOUT: "1" } });
   // Run from the helper's folder, so that a global.json in the repo doesn't pick the SDK that builds it.
   const r = spawnSync(
     "dotnet",
@@ -104,5 +112,9 @@ export function readDotnet(repo: string, entry: string): DotnetRead {
     })
     .sort((a, b) => compare(a.file, b.file));
   const declarations = out.declarations.slice().sort((a, b) => compare(a.key, b.key) || a.line - b.line);
-  return { roslyn: out.roslyn, modules, declarations };
+  const calls = out.calls
+    .slice()
+    .sort((a, b) => compare(a.from, b.from) || compare(a.to, b.to) || compare(a.file, b.file) || a.line - b.line || compare(a.kind, b.kind));
+  const uses = out.imports.slice().sort((a, b) => compare(a.from, b.from) || compare(a.name, b.name));
+  return { roslyn: out.roslyn, modules, declarations, calls, uses };
 }

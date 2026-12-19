@@ -52,7 +52,7 @@ export interface CallSite {
   /** The calling (or called) declaration's ref; a whole file's (`file#*@hash`) for top-level code. */
   ref: string;
   key: string;
-  kind: "call" | "new" | "getter" | "reference";
+  kind: "call" | "new" | "getter" | "reference" | "dispatch";
   /** The call site. */
   file: string;
   line: number;
