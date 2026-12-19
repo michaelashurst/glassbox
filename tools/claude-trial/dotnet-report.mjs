@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(path.resolve("packages/glassbox/package.json"));
 const YAML = require("yaml");
@@ -89,7 +90,31 @@ export function handCheckSheet(map, repoName) {
 
 const count = (arr, f) => arr.filter(f).length;
 
-export function writeup({ facts, timing, map, mapLog, run, ufo, commit }) {
+/** Counts the marks in a filled sheet: a non-blank Right, Wrong or Invented cell is one verdict. */
+export function sheetCounts(text) {
+  const z = () => ({ right: 0, wrong: 0, invented: 0 });
+  const out = { components: z(), behaviours: z(), unmarked: { components: 0, behaviours: 0 } };
+  let section = null;
+  for (const line of text.split("\n")) {
+    if (/^## Components/.test(line)) { section = "components"; continue; }
+    if (/^## Behaviours/.test(line)) { section = "behaviours"; continue; }
+    if (!section || !line.startsWith("|")) continue;
+    const cells = line.split("|").slice(1, -1).map((s) => s.trim());
+    const first = cells[0] ?? "";
+    let marks;
+    if (section === "components" && /^\d+$/.test(first)) marks = cells.slice(2, 5);
+    else if (section === "behaviours" && /^\d+\.\d+$/.test(first)) marks = cells.slice(3, 6);
+    else continue;
+    const [r, w, i] = marks.map((m) => m !== undefined && m !== "");
+    if (r) out[section].right += 1;
+    if (w) out[section].wrong += 1;
+    if (i) out[section].invented += 1;
+    if (!r && !w && !i) out.unmarked[section] += 1;
+  }
+  return out;
+}
+
+export function writeup({ facts, timing, map, mapLog, run, ufo, commit, verdicts }) {
   const names = new Map(map.components.map((c) => [c.id, c.name]));
   const rows = perComponent(run, names);
   const t = total(rows);
@@ -132,8 +157,13 @@ export function writeup({ facts, timing, map, mapLog, run, ufo, commit }) {
     L.push(`| Cost | ${money(ut.cost)} | ${money(t.cost)} |`, `| Time (summed) | ${secs(ut.ms)} | ${secs(t.ms)} |`, "");
   }
   L.push("## Hand check (c3)", "");
-  L.push("The sheet lists all components and behaviours with right / wrong / invented columns. It is in `.trial/mavlas/.glassbox/hand-check.md`, not committed. The verdict counts go below once the person who reviews has filled it in.", "");
-  L.push("| | Right | Wrong | Invented |", "|---|---:|---:|---:|", "| Components | | | |", "| Behaviours | | | |", "");
+  const v = verdicts;
+  const filled = v && [v.components, v.behaviours].some((x) => x.right + x.wrong + x.invented > 0);
+  L.push(`The sheet lists all components and behaviours with right / wrong / invented columns. It is in \`.trial/mavlas/.glassbox/hand-check.md\`, not committed. ${filled ? `The counts below are the marks in the filled sheet (${v.unmarked.components} components and ${v.unmarked.behaviours} behaviours still unmarked).` : "The verdict counts go below once the person who reviews has filled it in; run this report again then."}`, "");
+  const cell = (x, k) => (filled ? String(x[k]) : "");
+  const vr = (name, x) => `| ${name} | ${cell(x, "right")} | ${cell(x, "wrong")} | ${cell(x, "invented")} |`;
+  const none = { right: 0, wrong: 0, invented: 0 };
+  L.push("| | Right | Wrong | Invented |", "|---|---:|---:|---:|", vr("Components", v?.components ?? none), vr("Behaviours", v?.behaviours ?? none), "");
   return L.join("\n");
 }
 
@@ -158,13 +188,16 @@ function main() {
   const ufoFile = ufoPath ?? "docs/research/map-approach/claude-per-component/run.json";
   const ufo = existsSync(ufoFile) ? readJson(ufoFile) : null;
 
-  writeFileSync(path.join(g, "hand-check.md"), handCheckSheet(map, path.basename(path.resolve(repo))));
+  const sheetFile = path.join(g, "hand-check.md");
+  const kept = existsSync(sheetFile);
+  if (!kept) writeFileSync(sheetFile, handCheckSheet(map, path.basename(path.resolve(repo))));
+  const verdicts = sheetCounts(readFileSync(sheetFile, "utf8"));
   const out = readmeArg ?? "docs/research/dotnet/mavlas/README.md";
   mkdirSync(path.dirname(out), { recursive: true });
-  writeFileSync(out, writeup({ facts, timing, map, mapLog, run, ufo, commit: facts.commit?.slice(0, 7) }));
+  writeFileSync(out, writeup({ facts, timing, map, mapLog, run, ufo, commit: facts.commit?.slice(0, 7), verdicts }));
   const bad = mapLog.counts.dropped + mapLog.counts.kept;
-  console.log(`dotnet-report: wrote ${path.join(g, "hand-check.md")} and ${out}; ${bad} dropped or stale claims`);
+  console.log(`dotnet-report: ${kept ? "kept" : "wrote"} ${sheetFile} and wrote ${out}; ${bad} dropped or stale claims`);
   process.exit(bad === 0 ? 0 : 1);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) main();
