@@ -130,7 +130,8 @@ console.log(JSON.stringify({ type: "result", is_error: false, result: JSON.strin
     expect(mr.totals).toMatchObject({ calls: 1, durationMs: 1000, costUsd: 0.25, inputTokens: 10, outputTokens: 20 });
     expect(mr.model).toBe("claude-test");
     const args = JSON.parse(readFileSync(path.join(dir, "args0"), "utf8")) as string[];
-    expect(args).toEqual(expect.arrayContaining(["-p", "--output-format", "json", "--mcp-config", "--allowedTools", "mcp__glassbox__*"]));
+    expect(args).toEqual(expect.arrayContaining(["-p", "--output-format", "json", "--mcp-config", "--strict-mcp-config", "--allowedTools", "mcp__glassbox__*"]));
+    expect(args[args.indexOf("--tools") + 1]).toBe(""); // every built-in tool is off
     const stdin = readFileSync(path.join(dir, "stdin0"), "utf8");
     expect(stdin).not.toContain("src/a.ts"); // clustered files are found through the tools
     expect(stdin).toContain("- src/gen/x.ts"); // a file in no cluster is named in the prompt

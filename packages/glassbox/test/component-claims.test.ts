@@ -167,8 +167,13 @@ setTimeout(finish, ${delayMs});
     // One grouping call and one call per component, each with only the glassbox tools.
     for (const key of ["group", "geometry", "entry"]) {
       expect(readFileSync(path.join(dir, `n-${key}`), "utf8")).toBe("1");
-      expect(JSON.parse(readFileSync(path.join(dir, `args-${key}-0`), "utf8"))).toEqual(expect.arrayContaining(["--allowedTools", "mcp__glassbox__*"]));
+      const args = JSON.parse(readFileSync(path.join(dir, `args-${key}-0`), "utf8")) as string[];
+      expect(args).toEqual(expect.arrayContaining(["--allowedTools", "mcp__glassbox__*", "--strict-mcp-config"]));
+      expect(args[args.indexOf("--tools") + 1]).toBe(""); // every built-in tool (Read, Grep, Glob, Bash…) is off
     }
+    // The streamed calls name each tool they used, and all are glassbox's.
+    const names = read("map-run.json").claims.calls.flatMap((c: { toolNames: string[] }) => c.toolNames);
+    expect(names).toEqual(["mcp__glassbox__cluster", "mcp__glassbox__code", "mcp__glassbox__cluster", "mcp__glassbox__code"]);
     const first = stdinOf("geometry");
     expect(first).toContain('id "geometry"');
     expect(first).toContain("- src/geometry.ts");

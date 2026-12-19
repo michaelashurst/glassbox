@@ -51,7 +51,15 @@ export interface CallRecord {
   problems: string[];
   /** Tool calls Claude made (counted from the streamed events; only the parallel claims calls). */
   toolCalls?: number;
+  /** The name of each tool call Claude made, in order (only the streamed calls); all should be `mcp__glassbox__*`. */
+  toolNames?: string[];
 }
+
+/**
+ * The tool flags for every `claude -p` call: `--tools ""` turns off all built-in tools (Read, Grep, Glob,
+ * Bash…), `--strict-mcp-config` uses only our config, and `--allowedTools` lets the glassbox tools run unasked.
+ */
+export const CLAUDE_TOOL_FLAGS = ["--tools", "", "--strict-mcp-config", "--allowedTools", "mcp__glassbox__*"];
 
 export interface MapRunFile {
   format: 1;
@@ -204,7 +212,7 @@ export function withGlassboxTools<T>(repo: string, fn: (mcpConfig: string) => T)
 
 /** One `claude -p` call with only the glassbox tools allowed; throws when claude can't run or fails. */
 export function callClaude(repo: string, mcpConfig: string, prompt: string, attempt: number): { text: string; model: string | null; record: CallRecord } {
-  const r = spawnSync("claude", ["-p", "--output-format", "json", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
+  const r = spawnSync("claude", ["-p", "--output-format", "json", "--mcp-config", mcpConfig, ...CLAUDE_TOOL_FLAGS], {
     input: prompt,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
@@ -234,7 +242,7 @@ export async function withGlassboxToolsAsync<T>(repo: string, fn: (mcpConfig: st
  */
 export function callClaudeAsync(repo: string, mcpConfig: string, prompt: string, attempt: number): Promise<{ text: string; model: string | null; record: CallRecord }> {
   return new Promise((resolve, reject) => {
-    const child = spawn("claude", ["-p", "--output-format", "stream-json", "--verbose", "--mcp-config", mcpConfig, "--allowedTools", "mcp__glassbox__*"], {
+    const child = spawn("claude", ["-p", "--output-format", "stream-json", "--verbose", "--mcp-config", mcpConfig, ...CLAUDE_TOOL_FLAGS], {
       cwd: path.resolve(repo),
       stdio: ["pipe", "pipe", "pipe"],
     });
@@ -247,7 +255,7 @@ export function callClaudeAsync(repo: string, mcpConfig: string, prompt: string,
     child.on("close", (code) => {
       if (code !== 0) return reject(new Error(`claude exited ${code}: ${(stderr || stdout).trim().slice(0, 500)}`));
       let result: string | undefined;
-      let toolCalls = 0;
+      const toolNames: string[] = [];
       for (const line of stdout.split("\n")) {
         if (line.trim() === "") continue;
         let ev: unknown;
@@ -259,13 +267,14 @@ export function callClaudeAsync(repo: string, mcpConfig: string, prompt: string,
         if (!isObj(ev)) continue;
         if (ev.type === "result") result = line;
         else if (ev.type === "assistant" && isObj(ev.message) && Array.isArray(ev.message.content)) {
-          toolCalls += ev.message.content.filter((b) => isObj(b) && b.type === "tool_use").length;
+          for (const b of ev.message.content) if (isObj(b) && b.type === "tool_use") toolNames.push(typeof b.name === "string" ? b.name : "(unnamed)");
         }
       }
       if (result === undefined) return reject(new Error("claude did not print JSON (is `claude -p --output-format stream-json` available?)"));
       try {
         const call = readCall(result, attempt);
-        call.record.toolCalls = toolCalls;
+        call.record.toolCalls = toolNames.length;
+        call.record.toolNames = toolNames;
         resolve(call);
       } catch (e) {
         reject(e as Error);
