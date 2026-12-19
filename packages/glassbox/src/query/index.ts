@@ -21,7 +21,7 @@ export interface QueryError {
 export type Answer<T> = T | QueryError;
 
 /** A way into the code: an app's route and the ref of the component it shows, or a library's public export. */
-export type EntryPointBrief = EntryPointFact | EndpointFact |{ kind: "export"; name: string; entry: string; ref: string };
+export type EntryPointBrief = EntryPointFact | EndpointFact | { kind: "export"; name: string; entry: string; ref: string };
 
 /** A declaration, in brief. */
 export interface DeclarationBrief {

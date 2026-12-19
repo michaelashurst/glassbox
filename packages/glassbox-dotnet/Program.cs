@@ -154,6 +154,20 @@ public static class Program
             var tree = CSharpSyntaxTree.ParseText(text);
             files.Add(new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", null));
             declarations.AddRange(ReadDeclarations(rel, tree, tree.GetRoot()).Select(d => d.Fact));
+            // Types too (only here, not in the crawl's declarations): a library boundary export cites `file#Type@hash`.
+            foreach (var node in tree.GetRoot().DescendantNodes().Where(n => n is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax))
+            {
+                var names = new List<string>();
+                for (SyntaxNode? n = node; n is not null; n = n.Parent)
+                {
+                    if (n is BaseTypeDeclarationSyntax t) names.Insert(0, t.Identifier.Text);
+                    else if (n is DelegateDeclarationSyntax d) names.Insert(0, d.Identifier.Text);
+                }
+                var key = $"{rel}#{string.Join(".", names)}";
+                var span = tree.GetLineSpan(node.Span);
+                declarations.Add(new DeclarationFact(key, $"{key}@{ContentHash(node.ToString())}", "type", false, rel,
+                    span.StartLinePosition.Line + 1, span.EndLinePosition.Line + 1, span.StartLinePosition.Character, span.EndLinePosition.Character));
+            }
         }
         return new Output(typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown", files, declarations,
             new List<CallFact>(), new List<ImportFact>(), new List<EntryPointFact>(), new BoundaryFact(new List<string>(), new List<BoundaryExport>()));

@@ -11,6 +11,7 @@ import type { Facts } from "../src/crawl.ts";
 import { CrawlInputError, pickDotnetEntry } from "../src/dotnet.ts";
 import { main } from "../src/main.ts";
 import { contentHash } from "../src/refs.ts";
+import { readCitedCode } from "../src/view/code.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const fixture = path.join(here, "fixtures", "dotnet");
@@ -320,6 +321,16 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     expect(exp("LimitRule").implements).toEqual(["IRule"]);
     expect(exp("IRule").signature).toBe("public interface IRule");
   });
+
+  it("reads the code a boundary export's type ref cites, not stale (proves c2)", () => {
+    for (const name of ["Transfer", "Outcome", "ITransferListener"]) {
+      const e = facts.boundary.exports.find((x) => x.name === name)!;
+      const got = readCitedCode(fixture, e.ref);
+      expect(got.stale, name).toBe(false);
+      expect(got.startLine).toBeLessThanOrEqual(e.line);
+      expect(got.text).toContain(e.signature!.replace(/^public /, ""));
+    }
+  }, 120_000);
 
   it("gives byte-identical facts on two crawls of the same commit (proves c4)", () => {
     expect(factsText(crawl(fixture))).toBe(factsText(facts));

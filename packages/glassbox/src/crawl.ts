@@ -42,7 +42,7 @@ export interface Facts {
   calls: CallFact[];
   /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
   boundary: BoundaryFact;
-  /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin. */
+  /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin; for .NET, the ASP.NET endpoints. */
   entry_points?: (EntryPointFact | EndpointFact)[];
   /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
   clusters: ClusterFact[];
