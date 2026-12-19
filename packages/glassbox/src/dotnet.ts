@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import type { BoundaryExport, BoundaryFact, MemberFact, ThrowFact } from "./boundary.ts";
 import type { CallFact, DeclarationFact, ImportUse } from "./calls.ts";
 import { generatedByAttributes, inGeneratedFolder } from "./generated.ts";
 import type { ModuleFact } from "./modules.ts";
@@ -57,12 +58,52 @@ export function requireDotnetSdk(): void {
   if (!majors.some((m) => m >= MIN_SDK)) throw new CrawlInputError(NEEDS_SDK);
 }
 
+/** An HTTP endpoint of an ASP.NET project: a controller action or a minimal-API `Map{Get,Post,Put,Delete,Patch}`. */
+export interface EndpointFact {
+  kind: "route";
+  /** `GET`, `POST`, `PUT`, `DELETE` or `PATCH`. */
+  method: string;
+  /** The route from `/`: the controller's route and the action's, or a minimal API's with its `MapGroup` prefixes. */
+  path: string;
+  /** The evidence ref of the method that handles it (of the method that registers it, or of its file, for a lambda). */
+  handler: string;
+}
+
+interface HelperMember {
+  name: string;
+  kind: MemberFact["kind"];
+  type: string | null;
+  optional: boolean;
+  signature: string;
+  summary: string | null;
+  line: number;
+  ref: string | null;
+  throws: ThrowFact[];
+}
+
+interface HelperExport {
+  entry: string;
+  name: string;
+  kind: BoundaryExport["kind"];
+  file: string;
+  line: number;
+  ref: string;
+  summary: string | null;
+  signature: string;
+  extends: string[];
+  implements: string[];
+  members: HelperMember[];
+  throws: ThrowFact[];
+}
+
 interface HelperOutput {
   roslyn: string;
   files: { file: string; lines: number; ref: string; generated?: true }[];
   declarations: DeclarationFact[];
   calls: CallFact[];
   imports: ImportUse[];
+  entryPoints: EndpointFact[];
+  boundary: { entries: string[]; exports: HelperExport[] };
 }
 
 /** What the C# reader found in a repo. */
@@ -71,6 +112,10 @@ export interface DotnetRead {
   modules: ModuleFact[];
   declarations: DeclarationFact[];
   calls: CallFact[];
+  /** The HTTP endpoints, sorted by path, method, handler. */
+  entryPoints: EndpointFact[];
+  /** The public types and members of the class libraries, with signatures, doc summaries and `throw`s. */
+  boundary: BoundaryFact;
   /** The types each declaration uses (`file#Type` in the repo, `Namespace#Type` outside): what `clusters.ts` reads as imports. */
   uses: ImportUse[];
 }
@@ -157,5 +202,37 @@ export function readDotnet(repo: string, entry: string): DotnetRead {
     .slice()
     .sort((a, b) => compare(a.from, b.from) || compare(a.to, b.to) || compare(a.file, b.file) || a.line - b.line || compare(a.kind, b.kind));
   const uses = out.imports.slice().sort((a, b) => compare(a.from, b.from) || compare(a.name, b.name));
-  return { roslyn: out.roslyn, modules, declarations, calls, uses };
+  const entryPoints = out.entryPoints
+    .map((e) => ({ kind: e.kind, method: e.method, path: e.path, handler: e.handler }))
+    .sort((a, b) => compare(a.path, b.path) || compare(a.method, b.method) || compare(a.handler, b.handler));
+  const exports: BoundaryExport[] = out.boundary.exports
+    .map((e) => ({
+      entry: e.entry,
+      name: e.name,
+      kind: e.kind,
+      file: e.file,
+      line: e.line,
+      ref: e.ref,
+      summary: e.summary,
+      tags: [],
+      signature: e.signature,
+      ...(e.extends.length > 0 ? { extends: e.extends } : {}),
+      ...(e.implements.length > 0 ? { implements: e.implements } : {}),
+      members: e.members.map((m) => ({
+        name: m.name,
+        kind: m.kind,
+        type: m.type,
+        optional: m.optional,
+        signature: m.signature,
+        summary: m.summary,
+        line: m.line,
+        ref: m.ref,
+        throws: m.throws,
+      })),
+      throws: e.throws,
+      schemaImports: [],
+    }))
+    .sort((a, b) => compare(a.entry, b.entry) || compare(a.name, b.name) || a.line - b.line);
+  const boundary: BoundaryFact = { entries: out.boundary.entries.slice().sort(compare), exports };
+  return { roslyn: out.roslyn, modules, declarations, calls, entryPoints, boundary, uses };
 }

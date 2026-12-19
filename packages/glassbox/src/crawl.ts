@@ -14,6 +14,7 @@ import type { CallFact, DeclarationFact } from "./calls.ts";
 import { readClusters } from "./clusters.ts";
 import type { ClusterFact } from "./clusters.ts";
 import { pickDotnetEntry, readDotnet } from "./dotnet.ts";
+import type { EndpointFact } from "./dotnet.ts";
 import { isApp, readEntryPoints } from "./entrypoints.ts";
 import type { EntryPointFact } from "./entrypoints.ts";
 import { relativeTo } from "./files.ts";
@@ -42,7 +43,7 @@ export interface Facts {
   /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
   boundary: BoundaryFact;
   /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin. */
-  entry_points?: EntryPointFact[];
+  entry_points?: (EntryPointFact | EndpointFact)[];
   /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
   clusters: ClusterFact[];
 }
@@ -119,10 +120,10 @@ export interface CrawlOptions {
   solution?: string;
 }
 
-/** The facts of a .NET repo: its files, declarations, calls and clusters; boundary and entry points come with later readers. */
+/** The facts of a .NET repo: its files, declarations, calls, boundary, HTTP endpoints and clusters. */
 function crawlDotnet(repo: string, entry: string, started: number): { facts: Facts; steps: StepTimes } {
   let t = performance.now();
-  const { roslyn, modules, declarations, calls, uses } = readDotnet(repo, entry);
+  const { roslyn, modules, declarations, calls, entryPoints, boundary, uses } = readDotnet(repo, entry);
   const loadAndTypeCheck = ms(t);
   t = performance.now();
   const clusters = readClusters(declarations, calls, uses);
@@ -136,7 +137,8 @@ function crawlDotnet(repo: string, entry: string, started: number): { facts: Fac
     diagnostics: [],
     declarations,
     calls,
-    boundary: { entries: [], exports: [] },
+    boundary,
+    ...(entryPoints.length > 0 ? { entry_points: entryPoints } : {}),
     clusters,
   };
   return { facts, steps: { loadAndTypeCheck, modules: 0, callGraph: 0, boundary: 0, clusters: clustersTime, total: ms(started) } };

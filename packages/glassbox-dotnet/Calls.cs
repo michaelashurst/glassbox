@@ -15,7 +15,8 @@ public sealed record CallFact(string From, string FromRef, string To, string? To
 /// <summary>A declaration uses a type: `file#Type` in the solution, `Namespace#Type` outside it.</summary>
 public sealed record ImportFact(string From, string Name);
 
-public sealed record SourceUnit(string Rel, SyntaxTree Tree, SyntaxNode Root, SemanticModel Model, List<(SyntaxNode Node, DeclarationFact Fact)> Declarations);
+/// <summary>`App`: the file is in a web or executable project, whose public types are no library boundary.</summary>
+public sealed record SourceUnit(string Rel, SyntaxTree Tree, SyntaxNode Root, SemanticModel Model, List<(SyntaxNode Node, DeclarationFact Fact)> Declarations, bool App = false);
 
 public sealed class CallReader
 {
