@@ -106,6 +106,7 @@ export class ComponentsNotWrittenError extends Error {
   constructor(components: string[], detail: string) {
     super(`claims not written for ${components.length} component${components.length === 1 ? "" : "s"}: ${components.join(", ")}\n${detail}`);
     this.name = "ComponentsNotWrittenError";
+    this.components = components;
   }
 }
 

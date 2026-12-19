@@ -110,16 +110,19 @@ describe("query functions on the calls fixture", () => {
     const ref = decl("src/parse.ts#each").ref;
     const full = q.code(ref);
     if ("error" in full) throw new Error(full.error);
+    if (!("text" in full)) throw new Error("unexpected generated answer");
     expect(full.text.split("\n")[0]).toMatch(/^export function each/);
     expect(full.startLine).toBe(decl("src/parse.ts#each").line);
     expect(full).toMatchObject({ truncated: false, stale: false, file: "src/parse.ts" });
     const capped = q.code(ref, 2);
     if ("error" in capped) throw new Error(capped.error);
+    if (!("text" in capped)) throw new Error("unexpected generated answer");
     expect(capped.text.split("\n")).toHaveLength(2);
     expect(capped).toMatchObject({ truncated: true, totalLines: full.totalLines, endLine: full.startLine + 1 });
     // The default cap is 80 lines; a whole file's ref is capped the same.
     const file = q.code(facts.modules.find((m) => m.file === "src/point.ts")!.ref!);
     if ("error" in file) throw new Error(file.error);
+    if (!("text" in file)) throw new Error("unexpected generated answer");
     expect(file.text.split("\n").length).toBeLessThanOrEqual(80);
   });
 

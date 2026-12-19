@@ -6,5 +6,6 @@ export default defineConfig({
     include: ["test/*.test.ts"],
     // Each crawl builds a TypeScript program.
     testTimeout: 60_000,
+    hookTimeout: 120_000,
   },
 });

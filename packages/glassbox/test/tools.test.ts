@@ -56,7 +56,7 @@ describe("glassbox tools", () => {
     expect((await ask("list_clusters")).value).toEqual(clusters);
     expect((await ask("list_entry_points")).value).toEqual(direct.list_entry_points());
     expect((await ask("cluster", { id: clusters[0]!.id })).value).toEqual(direct.cluster(clusters[0]!.id));
-    const refs = direct.facts.declarations.filter((d) => d.kind !== "class").map((d) => d.ref);
+    const refs = direct.facts.declarations.map((d) => d.ref);
     expect(refs.length).toBeGreaterThan(0);
     for (const ref of refs) {
       expect((await ask("get_declaration", { ref })).value).toEqual(direct.get_declaration(ref));

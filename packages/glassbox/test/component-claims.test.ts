@@ -19,8 +19,8 @@ const results: TestResults = { format: 1, commit: COMMIT, runner: { name: "vites
 
 const grouping = {
   components: [
-    { name: "Geometry", description: "Sums and areas.", files: ["src/geometry.ts"], clusters: [] },
-    { name: "Entry", description: "The public entry point.", files: ["src/index.ts"], clusters: [] },
+    { name: "Geometry", description: "Sums and areas.", files: ["src/geometry.ts"], clusters: [], generated: false },
+    { name: "Entry", description: "The public entry point.", files: ["src/index.ts"], clusters: [], generated: false },
   ],
   decisions: [],
 };
