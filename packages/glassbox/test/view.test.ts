@@ -167,6 +167,15 @@ describe("glassbox view: the server", () => {
     expect((await get(`${url}map.json`, `localhost:${new URL(url).port}`)).status).toBe(200);
   });
 
+  it("answers any host name when started with --share (a sharing proxy sends its own)", async () => {
+    const shared = await startViewer(repo, 0, undefined, true);
+    try {
+      expect((await get(`${shared.url}map.json`, "demo.r3y.example")).status).toBe(200);
+    } finally {
+      shared.server.close();
+    }
+  });
+
   it("GET /map.json gives the map, with each behaviour's refs from coverage", async () => {
     const r = await getJson(`${url}map.json`);
     expect(r.status).toBe(200);

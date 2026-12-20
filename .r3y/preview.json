@@ -1,4 +1,23 @@
 {
+  "live": {
+    "setup": [["pnpm", "install"], ["node", "tools/demo/mavlas.mjs", "setup"]],
+    "run": [
+      {
+        "name": "Map",
+        "argv": ["pnpm", "glassbox", "view", ".trial/mavlas", "--share", "--no-open", "--port", "4400"],
+        "port": 4400,
+        "ready": "/map.json",
+        "share": true,
+        "open": true,
+        "about": "The saved Claude map of Mavlas's .NET solution, served by glassbox view; no crawl or model call."
+      }
+    ]
+  },
+  "checks": [
+    { "name": "c6 Mavlas map overview", "argv": ["node", "tools/demo/mavlas-shots.mjs", "overview"], "live": true, "minutes": 1 },
+    { "name": "c7 Mavlas service opened", "argv": ["node", "tools/demo/mavlas-shots.mjs", "service"], "live": true, "minutes": 1 },
+    { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 1 }
+  ],
   "run": {
     "commands": [["pnpm", "glassbox"]],
     "minutes": 10,
@@ -6,7 +25,9 @@
   },
   "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**"] },
   "steps": [
-    "Run `pnpm glassbox crawl --no-tests packages/glassbox/test/fixtures/dotnet` (needs the .NET SDK), then open its .glassbox/facts.json: the files, declarations, calls and entry_points (including /v2/status, a route group handed to a helper)",
-    "For a real solution, name it: `pnpm glassbox crawl --solution services/Mavlas.slnx .trial/mavlas` (coverage runs one dotnet test per test class and can take over an hour on Mavlas)"
+    "Open Map: the overview of Mavlas's components (saved map, no crawl or model call)",
+    "Click one component: its behaviours open beside the map",
+    "Click a behaviour: the C# code and the tests it cites show with their files and lines",
+    "On a phone, open the same link: the page and its code load through r3y's link"
   ]
 }

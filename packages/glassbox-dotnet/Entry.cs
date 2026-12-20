@@ -163,8 +163,13 @@ public sealed class EntryReader
                 return Prefixes(model, p.Expression, depth + 1, seen);
             case InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax a } inv:
                 var before = Prefixes(model, a.Expression, depth + 1, seen);
-                if (a.Name.Identifier.Text == "MapGroup" && inv.ArgumentList.Arguments.Count > 0 && Constant(model, inv.ArgumentList.Arguments[0].Expression) is { } g)
-                    return before.Select(b => Join(b, g)).Distinct().ToList();
+                if (a.Name.Identifier.Text == "MapGroup")
+                {
+                    // A prefix that is not a constant is unknown: list no route under it rather than one without its prefix.
+                    if (inv.ArgumentList.Arguments.Count > 0 && Constant(model, inv.ArgumentList.Arguments[0].Expression) is { } g)
+                        return before.Select(b => Join(b, g)).Distinct().ToList();
+                    return new List<string>();
+                }
                 return before;
             case IdentifierNameSyntax id:
                 var symbol = model.GetSymbolInfo(id).Symbol;
@@ -174,8 +179,10 @@ public sealed class EntryReader
                 if (symbol is IParameterSymbol { ContainingSymbol: IMethodSymbol owner } param && seen.Add(owner))
                 {
                     var result = new List<string>();
+                    var sites = 0;
                     foreach (var (cu, call) in CallsOf(owner))
                     {
+                        sites++;
                         var site = cu.Model.GetSymbolInfo(call).Symbol as IMethodSymbol;
                         var reduced = site?.ReducedFrom is not null;
                         ExpressionSyntax? arg = null;
@@ -190,7 +197,7 @@ public sealed class EntryReader
                         if (arg is not null) result.AddRange(Prefixes(cu.Model, arg, depth + 1, seen));
                     }
                     seen.Remove(owner);
-                    return result.Count > 0 ? result.Distinct().ToList() : none;
+                    return sites == 0 ? none : result.Distinct().ToList();
                 }
                 return none;
         }

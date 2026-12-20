@@ -90,10 +90,11 @@ function isLocalHost(host: string | undefined): boolean {
 }
 
 /** The request handler for `repo`'s viewer. */
-export function viewerHandler(repo: string, pageDir: string = viewerDir): (req: IncomingMessage, res: ServerResponse) => void {
+export function viewerHandler(repo: string, pageDir: string = viewerDir, anyHost = false): (req: IncomingMessage, res: ServerResponse) => void {
   const root = path.resolve(repo);
   return (req, res) => {
-    if (!isLocalHost(req.headers.host)) return send(res, 403, "text/plain; charset=utf-8", "glassbox view answers only to 127.0.0.1 or localhost.");
+    // `anyHost` (`view --share`) is for a viewer reached through a sharing proxy, which sends its own host name.
+    if (!anyHost && !isLocalHost(req.headers.host)) return send(res, 403, "text/plain; charset=utf-8", "glassbox view answers only to 127.0.0.1 or localhost.");
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "text/plain; charset=utf-8", "Only GET is served.");
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
 
@@ -129,8 +130,8 @@ export function viewerHandler(repo: string, pageDir: string = viewerDir): (req: 
 }
 
 /** Starts `repo`'s viewer on 127.0.0.1:`port` (0 for any free port). Resolves with the server and its URL once it listens. */
-export function startViewer(repo: string, port: number, pageDir?: string): Promise<{ server: Server; url: string }> {
-  const handler = viewerHandler(repo, pageDir);
+export function startViewer(repo: string, port: number, pageDir?: string, anyHost = false): Promise<{ server: Server; url: string }> {
+  const handler = viewerHandler(repo, pageDir, anyHost);
   const server = createServer((req, res) => {
     try {
       handler(req, res);

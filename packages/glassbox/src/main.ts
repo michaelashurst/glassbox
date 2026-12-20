@@ -53,6 +53,7 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  and the code it cites on http://127.0.0.1, and open it in the browser
   --port n       view only: the port (default 4400, or any free one when that is taken)
   --no-open      view only: print the URL, don't open the browser
+  --share        view only: answer to any host name (for a viewer reached through a sharing link)
   tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
                  get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
                  for a client such as Claude Code (run crawl first)

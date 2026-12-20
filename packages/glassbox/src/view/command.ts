@@ -43,9 +43,11 @@ export function viewCommand(args: string[], out: (s: string) => void, err: (s: s
   const positional: string[] = [];
   let port: string | undefined;
   let open = true;
+  let share = false;
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
     if (a === "--no-open") open = false;
+    else if (a === "--share") share = true;
     else if (a === "--port" && port === undefined && i + 1 < args.length) port = args[++i];
     else if (a.startsWith("--port=") && port === undefined) port = a.slice("--port=".length);
     else if (a.startsWith("--")) return usage(err);
@@ -83,9 +85,9 @@ export function viewCommand(args: string[], out: (s: string) => void, err: (s: s
     if (hooks.failed) hooks.failed(1);
     else process.exitCode = 1;
   };
-  startViewer(repo, portNumber).then(listening, (e: NodeJS.ErrnoException) => {
+  startViewer(repo, portNumber, undefined, share).then(listening, (e: NodeJS.ErrnoException) => {
     // The default port is only a preference: when it is taken, take any free one.
-    if (port === undefined && e.code === "EADDRINUSE") startViewer(repo, 0).then(listening, fail);
+    if (port === undefined && e.code === "EADDRINUSE") startViewer(repo, 0, undefined, share).then(listening, fail);
     else fail(e);
   });
   return 0;
