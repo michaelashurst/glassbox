@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { parseMapText } from "../src/map/map.ts";
 import type { GlassboxMap, MapComponent } from "../src/map/map.ts";
 import { colourLines, lineSpan, tokenize, tokenizeCsharp } from "../viewer/lib/code.js";
-import { SIZE, layers, layout } from "../viewer/lib/layout.js";
+import { LABEL_HALF_HEIGHT, LABEL_HALF_WIDTH, SIZE, layers, layout, separateLabels } from "../viewer/lib/layout.js";
 import {
   behaviourModel, cardConnections, codeProblem, connectionGroups, countLabels, gapComponent, gapSections, needsAttention, panelModel, parseRoute,
   pillLines, refName, statusCounts, testEntries, testHref, testModel,
@@ -63,6 +63,20 @@ describe("connections", () => {
     const q = cardConnections(groups, "query-strings");
     expect(q.usedBy).toEqual(["url-helpers", "url-object"]);
     expect(q.sends.map((g) => g.to)).toEqual(["text-encoding"]);
+  });
+});
+
+describe("connection labels", () => {
+  it("are kept apart: pills that sit on one spot are pushed up and down until none overlap", () => {
+    const labels = [{ x: 100, y: 100 }, { x: 110, y: 100 }, { x: 105, y: 110 }, { x: 900, y: 100 }];
+    separateLabels(labels);
+    for (let i = 0; i < labels.length; i++)
+      for (let j = i + 1; j < labels.length; j++) {
+        const apart = Math.abs(labels[i]!.x - labels[j]!.x) >= LABEL_HALF_WIDTH * 2 || Math.abs(labels[i]!.y - labels[j]!.y) >= LABEL_HALF_HEIGHT * 2;
+        expect(apart).toBe(true);
+      }
+    // A pill nothing touches stays where it was.
+    expect(labels[3]).toEqual({ x: 900, y: 100 });
   });
 });
 

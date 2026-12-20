@@ -181,6 +181,8 @@ export function layout(map, groups) {
     return { group, points: [p0, p1, p2, p3], label };
   });
 
+  separateLabels(raw.map((e) => e.label));
+
   // Arrows that bulge past the cards (long spans, arcs over a layer) and their pills get room: the
   // whole drawing is moved and grown so that nothing falls outside it.
   const xs = [0, width];
@@ -188,6 +190,7 @@ export function layout(map, groups) {
   for (const e of raw) {
     for (const p of e.points) xs.push(p.x - pad / 2, p.x + pad / 2), ys.push(p.y - pad / 2, p.y + pad / 2);
     xs.push(e.label.x - LABEL_HALF_WIDTH, e.label.x + LABEL_HALF_WIDTH);
+    ys.push(e.label.y - LABEL_HALF_HEIGHT, e.label.y + LABEL_HALF_HEIGHT);
   }
   const dx = -Math.min(...xs);
   const dy = -Math.min(...ys);
@@ -205,3 +208,31 @@ export function layout(map, groups) {
 
 /** Half the widest a label pill is drawn (its max-width in style.css), so pills near the edge stay inside. */
 export const LABEL_HALF_WIDTH = 110;
+/** Half the height a pill is given when pills are kept apart (room for two lines of text). */
+export const LABEL_HALF_HEIGHT = 22;
+
+/**
+ * Moves pills up or down until no two overlap: arrows that run close together put their pills on the
+ * same spot. Pills are taken as `2 * LABEL_HALF_WIDTH` wide, so only pills that could touch are moved.
+ * Deterministic: it works in the order given and moves the later pill first. Changes the points in place.
+ * @param {{ x: number, y: number }[]} labels
+ */
+export function separateLabels(labels) {
+  const w = LABEL_HALF_WIDTH * 2;
+  const h = LABEL_HALF_HEIGHT * 2;
+  for (let round = 0; round < 100; round++) {
+    let moved = false;
+    for (let i = 0; i < labels.length; i++) {
+      for (let j = i + 1; j < labels.length; j++) {
+        const a = /** @type {{ x: number, y: number }} */ (labels[i]);
+        const b = /** @type {{ x: number, y: number }} */ (labels[j]);
+        if (Math.abs(a.x - b.x) >= w || Math.abs(a.y - b.y) >= h) continue;
+        const push = (h - Math.abs(a.y - b.y)) / 2 + 0.5;
+        if (b.y >= a.y) (a.y -= push), (b.y += push);
+        else (a.y += push), (b.y -= push);
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+}

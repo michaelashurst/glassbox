@@ -7,7 +7,8 @@
 //   <repo>/.glassbox/hand-check.md   the sheet (stays local: .trial/ is not committed)
 //   <readme-out>                      the write-up: numbers only, no claims, names or code
 //                                     (default docs/research/dotnet/mavlas/README.md)
-// Exits 1 if map-log.json says any claim was dropped or kept stale (the map is not fully cited).
+// Dropped or stale claims in map-log.json are counted in the write-up; they do not make it exit with an error.
+// `--solution <path>` (before the repo) is the one the crawl was given; the write-up's re-run steps use it.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -114,7 +115,7 @@ export function sheetCounts(text) {
   return out;
 }
 
-export function writeup({ facts, timing, map, mapLog, run, ufo, commit, verdicts }) {
+export function writeup({ facts, timing, map, mapLog, run, ufo, commit, verdicts, coverage, solution }) {
   const names = new Map(map.components.map((c) => [c.id, c.name]));
   const rows = perComponent(run, names);
   const t = total(rows);
@@ -127,22 +128,24 @@ export function writeup({ facts, timing, map, mapLog, run, ufo, commit, verdicts
   const loose = count(calls, (c) => c.loose === true);
   const dispatch = count(calls, (c) => c.kind === "dispatch");
   const tests = timing?.tests ?? null;
+  // Coverage is per test class: tests of one class share their coverage (the map shows those links as weaker).
+  const took = tests?.total ? ` The coverage runs took ${(tests.total / 60000).toFixed(0)} min (one test database per test class: see docs/research/dotnet/README.md).` : "";
   const cov = tests
     ? tests.runs && tests.runs > 1
-      ? `per-test: ${tests.runs} \`dotnet test\` runs with coverage (one for the results, the rest one per test class)`
-      : "one `dotnet test` run with coverage (no per-test split)"
-    : "no test run gave results";
+      ? `per test class: ${tests.runs} \`dotnet test\` runs with coverage (one for the results, the rest one per test class)${coverage === "per-test" ? "" : "; tests in a class with several tests share its coverage"}.${took}`
+      : "one `dotnet test` run with coverage (no per-class split)."
+    : "no test run gave results.";
   const c = mapLog.counts;
   const L = [];
   L.push("# Claude per component: Mavlas, a .NET solution", "");
   L.push(`\`glassbox crawl\` then \`glassbox map --claude\` on Mavlas${commit ? ` at \`${commit}\`` : ""}. Only numbers are committed here: the facts, claims, map and hand-check sheet stay in \`.trial/mavlas/.glassbox/\`, because the repo is not ours to publish. To run it again:`, "");
-  L.push("```", "git clone <Mavlas> .trial/mavlas", "pnpm glassbox crawl .trial/mavlas", "pnpm glassbox map --claude .trial/mavlas", "node tools/claude-trial/dotnet-report.mjs .trial/mavlas", "pnpm glassbox view .trial/mavlas", "```", "");
+  L.push("```", "git clone <Mavlas> .trial/mavlas", `pnpm glassbox crawl --solution ${solution ?? "<the .sln or .slnx, e.g. services/Mavlas.slnx>"} .trial/mavlas`, "pnpm glassbox map --claude .trial/mavlas", "node tools/claude-trial/dotnet-report.mjs .trial/mavlas", "pnpm glassbox view .trial/mavlas", "```", "");
   L.push("## Result (c1)", "");
   L.push(`- **${map.components.length} components, ${nb} behaviours, ${(map.connections ?? []).length} connections.**`);
   L.push(`- Behaviours: ${status.verified} verified by a passing test, ${status.unverified} unverified, ${status.failing} failing, ${status.skipped} skipped.`);
   L.push(`- \`map-log.json\`: **${c.dropped} dropped, ${c.kept} kept stale, ${c.added} files added to unassigned.** ${c.dropped === 0 && c.kept === 0 ? "Nothing in the map is uncited." : "Some claims lost their citations: see the verdict below."}`);
   L.push(`- Crawl: ${endpoints} ASP.NET endpoints, ${calls.length} calls in the call graph, ${(facts.modules ?? []).length} source files, ${(facts.clusters ?? []).length} clusters.`);
-  L.push(`- Coverage mode: ${cov}.${tests?.dotnet ? ` .NET SDK ${tests.dotnet}.` : ""}`);
+  L.push(`- Coverage mode: ${cov}${tests?.dotnet ? ` .NET SDK ${tests.dotnet}.` : ""}`);
   L.push(`- Call-graph gaps found: ${unresolved} calls the reader could not resolve (\`unresolved:\`), ${loose} loose edges, ${dispatch} interface dispatch edges added. Each is a place the map may be missing a connection.`, "");
   L.push("## Tokens, cost and time per component (c2)", "");
   L.push("Claims call plus connections call for each component. Time is the sum of call durations (the claim calls run in parallel, so wall clock is less).", "");
@@ -168,9 +171,17 @@ export function writeup({ facts, timing, map, mapLog, run, ufo, commit, verdicts
 }
 
 function main() {
-  const [repo, ufoPath, readmeArg] = process.argv.slice(2);
+  let solution;
+  const args = [];
+  const rest = process.argv.slice(2);
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i] === "--solution" && i + 1 < rest.length) solution = rest[++i];
+    else if (rest[i].startsWith("--solution=")) solution = rest[i].slice("--solution=".length);
+    else args.push(rest[i]);
+  }
+  const [repo, ufoPath, readmeArg] = args;
   if (!repo) {
-    console.error("usage: node tools/claude-trial/dotnet-report.mjs <repo> [<ufo-run.json>] [<readme-out>]");
+    console.error("usage: node tools/claude-trial/dotnet-report.mjs [--solution <path>] <repo> [<ufo-run.json>] [<readme-out>]");
     process.exit(2);
   }
   const g = path.join(repo, ".glassbox");
@@ -194,10 +205,12 @@ function main() {
   const verdicts = sheetCounts(readFileSync(sheetFile, "utf8"));
   const out = readmeArg ?? "docs/research/dotnet/mavlas/README.md";
   mkdirSync(path.dirname(out), { recursive: true });
-  writeFileSync(out, writeup({ facts, timing, map, mapLog, run, ufo, commit: facts.commit?.slice(0, 7), verdicts }));
+  const resultsFile = path.join(g, "test-results.json");
+  const coverage = existsSync(resultsFile) ? readJson(resultsFile).coverage : undefined;
+  writeFileSync(out, writeup({ facts, timing, map, mapLog, run, ufo, commit: facts.commit?.slice(0, 7), verdicts, coverage, solution }));
+  // Dropped claims are a finding the write-up reports, not an error: the report always finishes.
   const bad = mapLog.counts.dropped + mapLog.counts.kept;
   console.log(`dotnet-report: ${kept ? "kept" : "wrote"} ${sheetFile} and wrote ${out}; ${bad} dropped or stale claims`);
-  process.exit(bad === 0 ? 0 : 1);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) main();

@@ -96,9 +96,17 @@ describe("writeup", () => {
   });
   it("reports endpoints, coverage mode and call-graph gaps, and says nothing is uncited (proves c1)", () => {
     expect(text).toContain("2 ASP.NET endpoints");
-    expect(text).toContain("per-test: 5");
+    // Coverage is per test class, not per test; the re-run steps name the solution.
+    expect(text).toContain("per test class: 5");
+    expect(text).not.toContain("per-test");
+    expect(text).toContain("crawl --solution");
     expect(text).toContain("1 calls the reader could not resolve");
     expect(text).toContain("Nothing in the map is uncited.");
+  });
+  it("gives the solution the crawl was run with in the re-run steps", () => {
+    const t = writeup({ facts: {}, timing: null, map, mapLog: { counts: { dropped: 3, kept: 0, added: 0 } }, run: ufo, ufo: null, solution: "services/Mavlas.slnx" });
+    expect(t).toContain("crawl --solution services/Mavlas.slnx .trial/mavlas");
+    expect(t).toContain("3 dropped");
   });
   it("names no behaviour from the map, which stays local", () => {
     expect(text).not.toContain("b/one");

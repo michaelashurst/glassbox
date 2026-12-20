@@ -13,6 +13,13 @@ public static class Routes
 
         var path = "/dynamic";
         app.MapPut(path, () => "not listed: the route is not a constant");
+        MapV2(app.MapGroup("/v2"));
+    }
+
+    // A group handed to a helper: its prefix still counts.
+    static void MapV2(RouteGroupBuilder v2)
+    {
+        v2.MapGet("/status", () => "ok");
     }
 }
 

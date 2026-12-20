@@ -1,0 +1,12 @@
+{
+  "run": {
+    "commands": [["pnpm", "glassbox"]],
+    "minutes": 10,
+    "health": [{ "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" }]
+  },
+  "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**"] },
+  "steps": [
+    "Run `pnpm glassbox crawl --no-tests packages/glassbox/test/fixtures/dotnet` (needs the .NET SDK), then open its .glassbox/facts.json: the files, declarations, calls and entry_points (including /v2/status, a route group handed to a helper)",
+    "For a real solution, name it: `pnpm glassbox crawl --solution services/Mavlas.slnx .trial/mavlas` (coverage runs one dotnet test per test class and can take over an hour on Mavlas)"
+  ]
+}

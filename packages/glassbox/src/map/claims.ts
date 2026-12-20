@@ -314,17 +314,24 @@ export function refsByKey(facts: Facts): Map<string, string> {
   return refs;
 }
 
-type Resolution = { ref: string; stale?: { now: string } } | { unresolved: string };
+type Resolution = { ref: string; stale?: { now: string } } | { refs: string[] } | { unresolved: string };
 
 /** Resolves one citation: `path#symbol`, `path#symbol@hash`, `path#*`, or a bare path for the whole file. */
 function resolver(facts: Facts): (cite: string) => Resolution {
   const refs = refsByKey(facts);
   const files = new Set(facts.modules.map((m) => m.file));
+  const csharp = facts.language === "csharp";
   return (cite) => {
     const hashed = HASHED.exec(cite);
     const written = hashed ? hashed[1]! : cite;
     const key = written.includes("#") ? written : `${written}#*`;
     const now = refs.get(key);
+    if (now === undefined && csharp && written.includes("#")) {
+      // C# lists methods only, and an overload by its parameter types. A bare method name stands for all
+      // its overloads (`Calc.Run` for `Calc.Run(int)`), a type name for the members it has code for.
+      const found = [...refs].filter(([k]) => k.startsWith(`${key}(`) || k.startsWith(`${key}.`)).map(([, r]) => r);
+      if (found.length > 0) return { refs: found };
+    }
     if (now === undefined) {
       const file = key.slice(0, key.indexOf("#"));
       return { unresolved: files.has(file) ? `${file} has no symbol ${key.slice(file.length + 1)} in facts.json` : `${file} is not a source file in facts.json` };
@@ -353,6 +360,10 @@ export function resolveClaims(claims: Claims, facts: Facts): ResolvedClaims {
       const r = resolve(cite);
       if ("unresolved" in r) {
         log.push({ rule: 1, action: "dropped", what: "ref", at, ref: cite, note: r.unresolved });
+        continue;
+      }
+      if ("refs" in r) {
+        for (const x of r.refs) if (!out.includes(x)) out.push(x);
         continue;
       }
       if (r.stale) {

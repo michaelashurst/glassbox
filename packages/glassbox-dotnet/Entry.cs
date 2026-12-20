@@ -135,7 +135,66 @@ public sealed class EntryReader
         if (route is null) return;
 
         var handler = HandlerOf(u, args[1].Expression, inv, files);
-        found.Add(new EntryPointFact("route", name[3..].ToUpperInvariant(), Join(Prefix(u.Model, access.Expression, 0), route), handler));
+        foreach (var prefix in Prefixes(u.Model, access.Expression, 0, new HashSet<IMethodSymbol>(SymbolEqualityComparer.Default)))
+            found.Add(new EntryPointFact("route", name[3..].ToUpperInvariant(), Join(prefix, route), handler));
+    }
+
+    List<(SourceUnit Unit, InvocationExpressionSyntax Call)>? allCalls;
+
+    /// <summary>Every call in the solution whose target is `method`.</summary>
+    IEnumerable<(SourceUnit Unit, InvocationExpressionSyntax Call)> CallsOf(IMethodSymbol method)
+    {
+        allCalls ??= units.SelectMany(u => u.Root.DescendantNodes().OfType<InvocationExpressionSyntax>().Select(c => (u, c))).ToList();
+        foreach (var (u, c) in allCalls)
+            if (u.Model.GetSymbolInfo(c).Symbol is IMethodSymbol m && SymbolEqualityComparer.Default.Equals(m.OriginalDefinition, method.OriginalDefinition)
+                || u.Model.GetSymbolInfo(c).Symbol is IMethodSymbol { ReducedFrom: { } r } && SymbolEqualityComparer.Default.Equals(r.OriginalDefinition, method.OriginalDefinition))
+                yield return (u, c);
+    }
+
+    /// <summary>The `MapGroup` prefixes in front of a route: `app.MapGroup("/api")`, directly, through a local variable,
+    /// or through a parameter of a helper (`MapGoals(app.MapGroup("/goals"))`): one prefix per call site of the helper.</summary>
+    List<string> Prefixes(SemanticModel model, ExpressionSyntax? e, int depth, HashSet<IMethodSymbol> seen)
+    {
+        var none = new List<string> { "" };
+        if (e is null || depth > 10) return none;
+        switch (e)
+        {
+            case ParenthesizedExpressionSyntax p:
+                return Prefixes(model, p.Expression, depth + 1, seen);
+            case InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax a } inv:
+                var before = Prefixes(model, a.Expression, depth + 1, seen);
+                if (a.Name.Identifier.Text == "MapGroup" && inv.ArgumentList.Arguments.Count > 0 && Constant(model, inv.ArgumentList.Arguments[0].Expression) is { } g)
+                    return before.Select(b => Join(b, g)).Distinct().ToList();
+                return before;
+            case IdentifierNameSyntax id:
+                var symbol = model.GetSymbolInfo(id).Symbol;
+                if (symbol is ILocalSymbol local
+                    && local.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer: { } init })
+                    return Prefixes(model, init.Value, depth + 1, seen);
+                if (symbol is IParameterSymbol { ContainingSymbol: IMethodSymbol owner } param && seen.Add(owner))
+                {
+                    var result = new List<string>();
+                    foreach (var (cu, call) in CallsOf(owner))
+                    {
+                        var site = cu.Model.GetSymbolInfo(call).Symbol as IMethodSymbol;
+                        var reduced = site?.ReducedFrom is not null;
+                        ExpressionSyntax? arg = null;
+                        if (reduced && param.Ordinal == 0 && call.Expression is MemberAccessExpressionSyntax ma) arg = ma.Expression;
+                        else
+                        {
+                            var args = call.ArgumentList.Arguments;
+                            var named = args.FirstOrDefault(x => x.NameColon?.Name.Identifier.Text == param.Name);
+                            var index = param.Ordinal - (reduced ? 1 : 0);
+                            arg = named?.Expression ?? (index >= 0 && index < args.Count && args[index].NameColon is null ? args[index].Expression : null);
+                        }
+                        if (arg is not null) result.AddRange(Prefixes(cu.Model, arg, depth + 1, seen));
+                    }
+                    seen.Remove(owner);
+                    return result.Count > 0 ? result.Distinct().ToList() : none;
+                }
+                return none;
+        }
+        return none;
     }
 
     /// <summary>The ref of the method named as the handler, else of the declaration the endpoint is registered in, else of the file.</summary>
@@ -152,28 +211,6 @@ public sealed class EntryReader
         for (var n = at; n is not null; n = n.Parent)
             if (declarations.TryGetValue(Id(n), out var d)) return d.Ref;
         return files[u.Rel].Ref;
-    }
-
-    /// <summary>The `MapGroup` prefixes in front of a route: `app.MapGroup("/api")`, directly or through a local variable.</summary>
-    static string Prefix(SemanticModel model, ExpressionSyntax? e, int depth)
-    {
-        if (e is null || depth > 10) return "";
-        switch (e)
-        {
-            case ParenthesizedExpressionSyntax p:
-                return Prefix(model, p.Expression, depth + 1);
-            case InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax a } inv:
-                var before = Prefix(model, a.Expression, depth + 1);
-                if (a.Name.Identifier.Text == "MapGroup" && inv.ArgumentList.Arguments.Count > 0 && Constant(model, inv.ArgumentList.Arguments[0].Expression) is { } g)
-                    return Join(before, g);
-                return before;
-            case IdentifierNameSyntax id:
-                if (model.GetSymbolInfo(id).Symbol is ILocalSymbol local
-                    && local.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer: { } init })
-                    return Prefix(model, init.Value, depth + 1);
-                return "";
-        }
-        return "";
     }
 
     // ---- boundary -------------------------------------------------------------------------------
