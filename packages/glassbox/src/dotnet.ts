@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import type { BoundaryExport, BoundaryFact, MemberFact, ThrowFact } from "./boundary.ts";
 import type { CallFact, DeclarationFact, ImportUse } from "./calls.ts";
 import { generatedByAttributes, inGeneratedFolder } from "./generated.ts";
-import type { ModuleFact } from "./modules.ts";
+import type { ExportFact, ModuleFact } from "./modules.ts";
 
 /** The crawl can't go on for a reason the person can fix: `main` says it and exits with `exitCode`. */
 export class CrawlInputError extends Error {
@@ -98,7 +98,7 @@ interface HelperExport {
 
 interface HelperOutput {
   roslyn: string;
-  files: { file: string; lines: number; ref: string; generated?: true }[];
+  files: { file: string; lines: number; ref: string; generated?: true; types?: { name: string; kind: ExportFact["kind"]; line: number; ref: string }[] }[];
   declarations: DeclarationFact[];
   calls: CallFact[];
   imports: ImportUse[];
@@ -193,7 +193,17 @@ export function readDotnet(repo: string, entry: string): DotnetRead {
         lines: f.lines,
         ...(generated ? { generated: true as const } : {}),
         imports: [],
-        exports: [],
+        // The types the file declares: what lets a citation of a type with no method bodies resolve to something real.
+        exports: (f.types ?? []).map((t) => ({
+          name: t.name,
+          kind: t.kind,
+          typeOnly: false,
+          file: f.file,
+          line: t.line,
+          reExported: false,
+          external: false,
+          ref: t.ref,
+        })),
       };
     })
     .sort((a, b) => compare(a.file, b.file));

@@ -218,8 +218,14 @@ describe("resolving citations in a C# repo", () => {
     expect(cite(["src/Plan.cs#Calc.Add"], csharp)).toEqual(["src/Plan.cs#Calc.Add@abc123"]);
   });
 
-  it("keeps a citation of a type that only has auto-properties, as the file's code", () => {
-    expect(cite(["src/Plan.cs#User"], csharp)).toEqual(["src/Plan.cs#*@aaaaaa"]);
+  it("keeps a citation of a declared type with no method bodies, and drops one the file doesn't declare", () => {
+    const withUser = {
+      ...csharp,
+      modules: [{ file: "src/Plan.cs", ref: "src/Plan.cs#*@aaaaaa", exports: [{ name: "User", kind: "class", ref: "src/Plan.cs#User@bbbbbb" }] }],
+    } as unknown as Facts;
+    expect(cite(["src/Plan.cs#User"], withUser)).toEqual(["src/Plan.cs#User@bbbbbb"]);
+    expect(cite(["src/Plan.cs#Invented"], withUser)).toEqual([]);
+    expect(cite(["src/Plan.cs#User"], csharp)).toEqual([]);
     expect(cite(["src/Plan.cs#user.x"], csharp)).toEqual([]);
     expect(cite(["src/Nope.cs#User"], csharp)).toEqual([]);
   });

@@ -21,7 +21,11 @@ using Microsoft.CodeAnalysis.MSBuild;
 
 namespace Glassbox.Dotnet;
 
-public sealed record FileFact(string File, int Lines, string Ref, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Generated);
+/// <summary>A type (class, struct, interface, record, enum, delegate) a file declares, as the module's export: `Outer.Inner` for a nested one.</summary>
+public sealed record TypeFact(string Name, string Kind, int Line, string Ref);
+
+public sealed record FileFact(string File, int Lines, string Ref, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] bool? Generated,
+    List<TypeFact>? Types = null);
 
 public sealed record DeclarationFact(string Key, string Ref, string Kind, bool Exported, string File, int Line, int EndLine, int Column, int EndColumn);
 
@@ -123,7 +127,7 @@ public static class Program
                 var tree = await doc.GetSyntaxTreeAsync() ?? throw new InvalidOperationException($"no syntax tree for {rel}");
                 var root = await tree.GetRootAsync();
                 var generated = IsGenerated(rel, text);
-                files[rel] = new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", generated ? true : null);
+                files[rel] = new FileFact(rel, tree.GetText().Lines.Count, $"{rel}#*@{ContentHash(text)}", generated ? true : null, ReadTypes(rel, tree, root));
                 var model = await doc.GetSemanticModelAsync() ?? throw new InvalidOperationException($"no semantic model for {rel}");
                 units.Add(new SourceUnit(rel, tree, root, model, ReadDeclarations(rel, tree, root), IsApp(project.FilePath!)));
             }
@@ -171,6 +175,31 @@ public static class Program
         }
         return new Output(typeof(SyntaxNode).Assembly.GetName().Version?.ToString() ?? "unknown", files, declarations,
             new List<CallFact>(), new List<ImportFact>(), new List<EntryPointFact>(), new BoundaryFact(new List<string>(), new List<BoundaryExport>()));
+    }
+
+    /// <summary>Every type the file declares, ordered by name then line; the ref hashes the type's own text, as `--spans` does.</summary>
+    static List<TypeFact> ReadTypes(string rel, SyntaxTree tree, SyntaxNode root)
+    {
+        var types = new List<TypeFact>();
+        foreach (var node in root.DescendantNodes().Where(n => n is BaseTypeDeclarationSyntax or DelegateDeclarationSyntax))
+        {
+            var names = new List<string>();
+            for (SyntaxNode? n = node; n is not null; n = n.Parent)
+            {
+                if (n is BaseTypeDeclarationSyntax t) names.Insert(0, t.Identifier.Text);
+                else if (n is DelegateDeclarationSyntax d) names.Insert(0, d.Identifier.Text);
+            }
+            var name = string.Join(".", names);
+            var kind = node switch
+            {
+                InterfaceDeclarationSyntax => "interface",
+                EnumDeclarationSyntax => "enum",
+                DelegateDeclarationSyntax => "type",
+                _ => "class",
+            };
+            types.Add(new TypeFact(name, kind, tree.GetLineSpan(node.Span).StartLinePosition.Line + 1, $"{rel}#{name}@{ContentHash(node.ToString())}"));
+        }
+        return types.OrderBy(t => t.Name, StringComparer.Ordinal).ThenBy(t => t.Line).ToList();
     }
 
     /// <summary>A web or executable project (`Microsoft.NET.Sdk.Web`, or an `Exe` output): an app, not a library. Read as text, like `IsTestProject`.</summary>

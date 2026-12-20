@@ -20,7 +20,7 @@ That is many runs. When each test class starts its own database (Mavlas starts o
 
 ## Citations in the map
 
-Claude is asked to cite the `key` the tools give. The map also accepts, for a C# repo, a bare method name for all of its overloads (`PlanCalculator.Calculate`) and a type name for all the members of the type that have code (`User`). Anything else that does not resolve is dropped and counted in `map-log.json`; the write-up counts it and does not fail.
+Claude is asked to cite the `key` the tools give. The map also accepts, for a C# repo, a bare method name for all of its overloads (`PlanCalculator.Calculate`) and a type name. A type the file declares is listed as an export of its file in `facts.json`, so an entity type with no method bodies (`User`) resolves to its own text; a type name the file does not declare (`Invented`) is dropped. Anything else that does not resolve is dropped and counted in `map-log.json`; the write-up counts it and does not fail.
 
 ## Endpoints
 

@@ -331,12 +331,6 @@ function resolver(facts: Facts): (cite: string) => Resolution {
       // its overloads (`Calc.Run` for `Calc.Run(int)`), a type name for the members it has code for.
       const found = [...refs].filter(([k]) => k.startsWith(`${key}(`) || k.startsWith(`${key}.`)).map(([, r]) => r);
       if (found.length > 0) return { refs: found };
-      // A type with no method bodies (only auto-properties, as an entity) has no declaration: a bare type
-      // name in a file facts.json knows stands for the file's code.
-      const file = key.slice(0, key.indexOf("#"));
-      const type = key.slice(file.length + 1);
-      const whole = refs.get(`${file}#*`);
-      if (whole !== undefined && /^[A-Z]\w*$/.test(type)) return { ref: whole };
     }
     if (now === undefined) {
       const file = key.slice(0, key.indexOf("#"));
