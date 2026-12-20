@@ -218,6 +218,12 @@ describe("resolving citations in a C# repo", () => {
     expect(cite(["src/Plan.cs#Calc.Add"], csharp)).toEqual(["src/Plan.cs#Calc.Add@abc123"]);
   });
 
+  it("keeps a citation of a type that only has auto-properties, as the file's code", () => {
+    expect(cite(["src/Plan.cs#User"], csharp)).toEqual(["src/Plan.cs#*@aaaaaa"]);
+    expect(cite(["src/Plan.cs#user.x"], csharp)).toEqual([]);
+    expect(cite(["src/Nope.cs#User"], csharp)).toEqual([]);
+  });
+
   it("leaves a TypeScript repo's citations exact: a name that is not a symbol is dropped", () => {
     expect(cite(["src/Plan.cs#Calc"], { ...csharp, language: undefined } as unknown as Facts)).toEqual([]);
   });

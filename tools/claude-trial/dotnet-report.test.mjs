@@ -70,6 +70,24 @@ describe("hand-check counts", () => {
   });
 });
 
+describe("dropped claims", () => {
+  it("do not make the report exit with an error, and the count is in the write-up", () => {
+    const repo = mkdtempSync(path.join(tmpdir(), "mavlas-"));
+    const g = path.join(repo, ".glassbox");
+    mkdirSync(g);
+    writeFileSync(path.join(g, "map.yaml"), JSON.stringify(map));
+    writeFileSync(path.join(g, "map-run.json"), JSON.stringify(ufo));
+    writeFileSync(path.join(g, "map-log.json"), JSON.stringify({ counts: { dropped: 4, kept: 1, added: 0 } }));
+    writeFileSync(path.join(g, "facts.json"), "{}");
+    const readme = path.join(repo, "README.md");
+    const script = path.join(root, "tools/claude-trial/dotnet-report.mjs");
+    const ufoFile = path.join(root, "docs/research/map-approach/claude-per-component/run.json");
+    // execFileSync throws on a non-zero exit.
+    execFileSync("node", [script, repo, ufoFile, readme], { cwd: root });
+    expect(readFileSync(readme, "utf8")).toContain("4 dropped, 1 kept stale");
+  });
+});
+
 describe("per-component numbers", () => {
   it("add up to the totals the run itself records (proves c2)", () => {
     const rows = perComponent(ufo, new Map());
