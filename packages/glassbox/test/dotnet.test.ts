@@ -33,10 +33,11 @@ const EXPECTED: [key: string, kind: string, line: number, endLine: number, start
   ["src/Api/Controllers/AccountsController.cs#AccountsController.Remove", "method", 21, 24, '[HttpDelete("{id}")]'],
   ["src/Api/Controllers/AccountsController.cs#AccountsController.Rename", "method", 29, 30, '[HttpPut("[action]")]'],
   ["src/Api/Program.cs#Greeter.Hello", "method", 14, 14, "public static string Hello"],
-  ["src/Api/Routes.cs#Handlers.Create", "method", 28, 28, "public static string Create"],
-  ["src/Api/Routes.cs#Handlers.Remove", "method", 30, 32, "public static void Remove"],
-  ["src/Api/Routes.cs#Routes.Map", "method", 5, 17, "public static void Map"],
-  ["src/Api/Routes.cs#Routes.MapV2", "method", 20, 23, "static void MapV2"],
+  ["src/Api/Routes.cs#Handlers.Create", "method", 38, 38, "public static string Create"],
+  ["src/Api/Routes.cs#Handlers.Remove", "method", 40, 42, "public static void Remove"],
+  ["src/Api/Routes.cs#Routes.Map", "method", 5, 22, "public static void Map"],
+  ["src/Api/Routes.cs#Routes.MapV2", "method", 30, 33, "static void MapV2"],
+  ["src/Api/Routes.cs#Routes.MapV3", "method", 24, 27, "static void MapV3"],
   ["src/Ledger/Account.cs#Account.Add(Money)", "method", 32, 35, "public void Add(Money amount)"],
   ["src/Ledger/Account.cs#Account.Add(Money,string)", "method", 39, 43, "public void Add(Money amount, string note)"],
   ["src/Ledger/Account.cs#Account.Add(decimal)", "method", 37, 37, "public void Add(decimal amount)"],
@@ -184,15 +185,20 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     ["src/Api/Program.cs#<module>", "src/Ledger/Money.cs#Money.ToString", "call", 8, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapDelete", "call", 12, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 8, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 19, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGroup", "call", 10, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGroup", "call", 16, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGroup", "call", 19, false],
+    ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapGroup", "call", 21, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPatch", "call", 11, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPost", "call", 7, false],
     ["src/Api/Routes.cs#Routes.Map", "lib:EndpointRouteBuilderExtensions.MapPut", "call", 15, false],
     ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Handlers.Create", "reference", 7, false],
     ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Handlers.Remove", "reference", 12, false],
     ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Routes.MapV2", "call", 16, false],
-    ["src/Api/Routes.cs#Routes.MapV2", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 22, false],
+    ["src/Api/Routes.cs#Routes.Map", "src/Api/Routes.cs#Routes.MapV3", "call", 21, false],
+    ["src/Api/Routes.cs#Routes.MapV2", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 32, false],
+    ["src/Api/Routes.cs#Routes.MapV3", "lib:EndpointRouteBuilderExtensions.MapGet", "call", 26, false],
     ["src/Ledger/Account.cs#<module>", "lib:List", "new", 5, false],
     ["src/Ledger/Account.cs#Account.Add(Money)", "lib:List.Add", "call", 34, false],
     ["src/Ledger/Account.cs#Account.Add(Money,string)", "src/Ledger/Account.cs#Account.Add(Money)", "call", 41, false],
@@ -285,6 +291,9 @@ describe.skipIf(!sdk)("crawling the fixture solution", () => {
     expect(facts.entry_points!.some((e) => e.kind === "route" && ("handler" in e) && e.handler === controller("Health") && e.method !== "GET")).toBe(false);
     expect(JSON.stringify(facts.entry_points)).not.toContain("dynamic");
     expect(JSON.stringify(facts.entry_points)).not.toContain("NotAnAction");
+    // Under a MapGroup whose prefix is not constant (directly, or through a helper): left out.
+    expect(JSON.stringify(facts.entry_points)).not.toContain("groupless");
+    expect(JSON.stringify(facts.entry_points)).not.toContain("helperless");
   });
 
   it("lists a library's public types and members as its boundary, with signatures and doc summaries (proves c2)", () => {

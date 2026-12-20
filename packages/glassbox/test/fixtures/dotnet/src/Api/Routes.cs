@@ -14,6 +14,16 @@ public static class Routes
         var path = "/dynamic";
         app.MapPut(path, () => "not listed: the route is not a constant");
         MapV2(app.MapGroup("/v2"));
+
+        // A group whose prefix is not a constant: its routes are left out, not listed without the prefix.
+        app.MapGroup(path).MapGet("/groupless", () => "not listed: unknown prefix");
+        // A helper whose only call site hands it a group with an unknown prefix: also left out.
+        MapV3(app.MapGroup(path));
+    }
+
+    static void MapV3(RouteGroupBuilder v3)
+    {
+        v3.MapGet("/helperless", () => "not listed: unknown prefix at the call site");
     }
 
     // A group handed to a helper: its prefix still counts.

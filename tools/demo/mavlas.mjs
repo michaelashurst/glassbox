@@ -10,8 +10,9 @@
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const clone = path.join(root, ".trial", "mavlas");
 const saved = path.join(root, "docs", "research", "dotnet", "mavlas", "saved");
 const FILES = ["map.yaml", "facts.json", "test-results.json", "map-log.json"];
@@ -40,7 +41,7 @@ function setup() {
   }
   const map = path.join(saved, "map.yaml");
   if (!existsSync(map)) {
-    console.error("mavlas: there is no saved map yet. Build it once (see docs/research/dotnet/README.md, \"The Mavlas demo\"), then run `pnpm trial:dotnet:save`.");
+    console.error("mavlas: there is no saved map yet. Build it once (see .r3y/demo/guide.md), then run `pnpm trial:dotnet:save`.");
     return 1;
   }
   const commit = /^commit:\s*["']?([0-9a-f]{7,40})/m.exec(readFileSync(map, "utf8"))?.[1];
