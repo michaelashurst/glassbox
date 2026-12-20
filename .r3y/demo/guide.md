@@ -2,7 +2,7 @@
 
 ## What the demo shows
 
-The **Map** part serves the saved Claude map of Mavlas's .NET solution with `glassbox view`. The demo never crawls Mavlas and never calls a model: the crawl with coverage takes about 82 minutes, so it is run once and its output is kept in `docs/research/dotnet/mavlas/saved/`.
+The **Map** part serves the saved Claude map of Mavlas's .NET solution with `glassbox view`. The demo never crawls Mavlas and never calls a model: the crawl with coverage takes about 82 minutes, so it is run once and its output is kept in `~/.glassbox/mavlas-saved`.
 
 ## Try it
 
@@ -21,14 +21,15 @@ The **Map** part serves the saved Claude map of Mavlas's .NET solution with `gla
 
 You need the .NET SDK (8 or later), your Mavlas clone, and Claude calls.
 
-1. Set the clone address: `MAVLAS_REPO_URL=<url>`, or `{"repo": "<url>"}` in `docs/research/dotnet/mavlas/source.json`. `node tools/demo/mavlas.mjs setup` clones its `main` branch into `.trial/mavlas`; or clone it there yourself.
-2. Crawl with tests (about 82 minutes): `pnpm glassbox crawl --solution services/Mavlas.slnx .trial/mavlas`. Add `--no-tests` to skip the test run and its coverage.
-3. Build the map with Claude: `pnpm glassbox map --claude .trial/mavlas`.
-4. Write the report and the hand-check sheet: `pnpm trial:dotnet:report`. It rewrites the sheet every time; copy a filled one aside first.
-5. Keep the map for the demo: `pnpm trial:dotnet:save`. It copies `map.yaml`, `facts.json`, `test-results.json` and `map-log.json` into `docs/research/dotnet/mavlas/saved/`. Commit them only if this repo may hold Mavlas's claims and code references.
-6. Each demo then runs `node tools/demo/mavlas.mjs setup` (clone if needed, check out the commit the map was built from, copy the saved map in) and `pnpm glassbox view .trial/mavlas --share --no-open --port 4400`.
+1. `node tools/demo/mavlas.mjs setup` clones `https://github.com/mavlas2-0/mavlas` (`main`) into `.trial/mavlas` if it is missing. Another address: `MAVLAS_REPO_URL=<url>`, or `{"repo": "<url>"}` in `docs/research/dotnet/mavlas/source.json`.
+2. With no saved map, setup crawls with tests (about 82 minutes): `pnpm glassbox crawl --solution services/Mavlas.slnx .trial/mavlas`.
+3. Then it builds the map with Claude: `pnpm glassbox map --claude .trial/mavlas`.
+4. Then it saves the map (`pnpm trial:dotnet:save` does the same by hand): `map.yaml`, `facts.json`, `test-results.json` and `map-log.json` go to `~/.glassbox/mavlas-saved`, outside this public repo. Mavlas's map stays local.
+5. Setup checks out the commit the map was built from and copies the map into `.trial/mavlas/.glassbox`. Later runs find the saved map and only do this step.
+6. Write the report and the hand-check sheet: `pnpm trial:dotnet:report`. It rewrites the sheet every time; copy a filled one aside first.
+7. The demo serves it with `pnpm glassbox view .trial/mavlas --share --no-open --port 4400`.
 
-Until step 5 is done there is no saved map, and the demo's setup stops with a message saying so.
+**The first setup takes about 82 minutes for the crawl, plus the Claude map run.** Run it once on its own before using the demo; every later setup takes seconds. If a step fails, setup stops with an error and saves nothing.
 
 ## What the checks save
 

@@ -1,49 +1,63 @@
 // The Mavlas demo: `node tools/demo/mavlas.mjs setup` makes .trial/mavlas ready to view; `save` keeps the
 // map you built there, so the demo can show it without the 82-minute crawl or any model call.
 //
-//   setup  clone Mavlas (its main branch) into .trial/mavlas if it is not there, check out the commit the saved
-//          map was built from, and copy the saved map into .trial/mavlas/.glassbox/
+//   setup  clone Mavlas (its main branch) into .trial/mavlas if it is not there. If there is no saved map in
+//          ~/.glassbox/mavlas-saved, build it: crawl with tests (about 82 minutes), `map --claude`, save.
+//          Then check out the commit the saved map was built from and copy the map into .trial/mavlas/.glassbox/
 //   save   copy .trial/mavlas/.glassbox/{map.yaml,facts.json,test-results.json,map-log.json} into
-//          docs/research/dotnet/mavlas/saved/ (run it once, after `glassbox crawl` and `glassbox map --claude`)
+//          ~/.glassbox/mavlas-saved (outside this public repo: Mavlas's map stays local)
 //
-// The clone address is MAVLAS_REPO_URL, else "repo" in docs/research/dotnet/mavlas/source.json.
+// The clone address is MAVLAS_REPO_URL, else "repo" in docs/research/dotnet/mavlas/source.json, else
+// https://github.com/mavlas2-0/mavlas. MAVLAS_SAVED_DIR overrides the saved-map folder.
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const clone = path.join(root, ".trial", "mavlas");
-const saved = path.join(root, "docs", "research", "dotnet", "mavlas", "saved");
+const saved = process.env.MAVLAS_SAVED_DIR || path.join(os.homedir(), ".glassbox", "mavlas-saved");
+const DEFAULT_URL = "https://github.com/mavlas2-0/mavlas";
+const SOLUTION = "services/Mavlas.slnx";
 const FILES = ["map.yaml", "facts.json", "test-results.json", "map-log.json"];
 
-function git(args, cwd) {
-  const r = spawnSync("git", args, { cwd, stdio: "inherit" });
+function run(cmd, args, cwd) {
+  const r = spawnSync(cmd, args, { cwd, stdio: "inherit" });
   return r.status === 0;
 }
+const git = (args, cwd) => run("git", args, cwd);
 
 function repoUrl() {
   if (process.env.MAVLAS_REPO_URL) return process.env.MAVLAS_REPO_URL;
   const f = path.join(root, "docs", "research", "dotnet", "mavlas", "source.json");
-  if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8")).repo ?? "";
-  return "";
+  if (existsSync(f)) {
+    const repo = JSON.parse(readFileSync(f, "utf8")).repo;
+    if (repo) return repo;
+  }
+  return DEFAULT_URL;
+}
+
+function build() {
+  console.log("mavlas: no saved map yet. Building it once: crawl with tests (about 82 minutes), then map --claude.");
+  if (!run("pnpm", ["glassbox", "crawl", "--solution", SOLUTION, clone], root)) {
+    console.error("mavlas: the crawl failed.");
+    return false;
+  }
+  if (!run("pnpm", ["glassbox", "map", "--claude", clone], root)) {
+    console.error("mavlas: `glassbox map --claude` failed.");
+    return false;
+  }
+  return save() === 0;
 }
 
 function setup() {
   if (!existsSync(path.join(clone, ".git"))) {
-    const url = repoUrl();
-    if (!url) {
-      console.error("mavlas: no clone address. Set MAVLAS_REPO_URL, or put {\"repo\": \"<url>\"} in docs/research/dotnet/mavlas/source.json.");
-      return 1;
-    }
     mkdirSync(path.dirname(clone), { recursive: true });
-    if (!git(["clone", "--branch", "main", url, clone], root)) return 1;
+    if (!git(["clone", "--branch", "main", repoUrl(), clone], root)) return 1;
   }
   const map = path.join(saved, "map.yaml");
-  if (!existsSync(map)) {
-    console.error("mavlas: there is no saved map yet. Build it once (see .r3y/demo/guide.md), then run `pnpm trial:dotnet:save`.");
-    return 1;
-  }
+  if (!existsSync(map) && !build()) return 1;
   const commit = /^commit:\s*["']?([0-9a-f]{7,40})/m.exec(readFileSync(map, "utf8"))?.[1];
   // The map cites the code of the commit it was built from; main may have moved on since.
   if (commit && !git(["checkout", "--quiet", commit], clone)) console.error(`mavlas: commit ${commit} is not in the clone; showing main, so some code may be marked changed.`);
@@ -61,7 +75,7 @@ function save() {
   }
   mkdirSync(saved, { recursive: true });
   for (const f of FILES) if (existsSync(path.join(from, f))) copyFileSync(path.join(from, f), path.join(saved, f));
-  console.log(`mavlas: saved to ${path.relative(root, saved)}. The map cites Mavlas's code: keep it only if this repo may hold that.`);
+  console.log(`mavlas: saved to ${saved} (outside this repo).`);
   return 0;
 }
 

@@ -10,7 +10,7 @@ const which = process.argv[2];
 const out = process.env.R3Y_OUT;
 const base = (process.env.R3Y_ADDRESS_MAP || (process.env.R3Y_PORT_MAP ? `http://127.0.0.1:${process.env.R3Y_PORT_MAP}` : "")).replace(/\/$/, "");
 if (!["overview", "service", "callpath"].includes(which) || !out || !base) {
-  console.error("usage: mavlas-shots.mjs overview|service|callpath, with R3Y_OUT and R3Y_PORT_MAP set");
+  console.error("usage: mavlas-shots.mjs overview|service|callpath, with R3Y_OUT and R3Y_PORT_MAP (or R3Y_ADDRESS_MAP) set");
   process.exit(2);
 }
 
