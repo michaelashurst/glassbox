@@ -178,7 +178,9 @@ export function readDotnet(repo: string, entry: string): DotnetRead {
   const line = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("{")).pop();
   if (r.status !== 0 || line === undefined) {
     // A failed build lists its errors on stdout; a failed run says why on stderr.
-    const detail = `${r.stdout.trim()}\n${r.stderr.trim()}`.trim().split(/\r?\n/).slice(-25).join("\n");
+    const all = `${r.stdout.trim()}\n${r.stderr.trim()}`.trim();
+    if (/No instances of MSBuild/i.test(all)) throw new CrawlInputError(NEEDS_SDK);
+    const detail = all.split(/\r?\n/).slice(-25).join("\n");
     throw new Error(`the C# reader failed (exit ${r.status}):\n${detail}`);
   }
   const out = JSON.parse(line) as HelperOutput;

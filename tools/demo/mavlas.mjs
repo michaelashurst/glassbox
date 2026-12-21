@@ -4,7 +4,7 @@
 //   setup  clone Mavlas (its main branch) into .trial/mavlas if it is not there. If there is no saved map in
 //          ~/.glassbox/mavlas-saved, build it: crawl with tests (about 82 minutes), `map --claude`, save.
 //          Then check out the commit the saved map was built from and copy the map into .trial/mavlas/.glassbox/
-//   save   copy .trial/mavlas/.glassbox/{map.yaml,facts.json,test-results.json,map-log.json} into
+//   save   copy .trial/mavlas/.glassbox/{map.yaml,facts.json,test-results.json,map-log.json,map-run.json} into
 //          ~/.glassbox/mavlas-saved (outside this public repo: Mavlas's map stays local)
 //
 // The clone address is MAVLAS_REPO_URL, else "repo" in docs/research/dotnet/mavlas/source.json, else
@@ -20,7 +20,7 @@ const clone = path.join(root, ".trial", "mavlas");
 const saved = process.env.MAVLAS_SAVED_DIR || path.join(os.homedir(), ".glassbox", "mavlas-saved");
 const DEFAULT_URL = "https://github.com/mavlas2-0/mavlas";
 const SOLUTION = "services/Mavlas.slnx";
-const FILES = ["map.yaml", "facts.json", "test-results.json", "map-log.json"];
+const FILES = ["map.yaml", "facts.json", "test-results.json", "map-log.json", "map-run.json"];
 
 function run(cmd, args, cwd) {
   const r = spawnSync(cmd, args, { cwd, stdio: "inherit" });
