@@ -89,6 +89,30 @@ const behaviour = (slug: string): MapBehaviour => {
 };
 const id = (name: string): string => `${FILE}::${name}`;
 
+describe("a cited group of theory cases", () => {
+  it("matches test names that end in (args), as a C# theory's ids do", () => {
+    const theory = { ...test("Calc › Add(1, 2)", "passed", ["add"]), id: `${FILE}::Calc › Add(1, 2)` };
+    const theory2 = { ...test("Calc › Add(3, 4)", "passed", ["add"]), id: `${FILE}::Calc › Add(3, 4)` };
+    const c = parseClaims({
+      components: [
+        {
+          id: "calc",
+          name: "Calc",
+          purpose: "Adds.",
+          files: [],
+          symbols: ["src/geometry.ts#add"],
+          behaviours: [{ id: "adds", text: "Adds.", status: "verified", tests: [group("Calc › Add")], code: ["src/geometry.ts#add"] }],
+        },
+      ],
+      unassigned: [],
+      gaps: [],
+    });
+    const out = holdTestsToCoverage(resolveClaims(c, facts), { tests: [theory, theory2] });
+    expect(out.components[0]!.behaviours[0]!.verified_by).toEqual([`${FILE}::Calc › Add › *`]);
+    expect(out.log.filter((l) => l.rule === 3)).toEqual([]);
+  });
+});
+
 describe("holding test links to coverage", () => {
   it("resolves a cited test to its test-results id, once, and a passed test that ran the evidence verifies it", () => {
     expect(behaviour("passed")).toEqual({

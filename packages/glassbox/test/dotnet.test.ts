@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { crawl, factsText } from "../src/crawl.ts";
 import type { Facts } from "../src/crawl.ts";
-import { CrawlInputError, pickDotnetEntry } from "../src/dotnet.ts";
+import { CrawlInputError, helperFailure, pickDotnetEntry } from "../src/dotnet.ts";
 import { main } from "../src/main.ts";
 import { contentHash } from "../src/refs.ts";
 import { readCitedCode } from "../src/view/code.ts";
@@ -83,6 +83,20 @@ describe("choosing the reader", () => {
     const facts = crawl(path.join(here, "fixtures", "sample"));
     expect(facts).not.toHaveProperty("language");
     expect(facts.crawler.typescript).toBeTypeOf("string");
+  });
+});
+
+describe("a helper run that finds no MSBuild", () => {
+  it("says the .NET SDK is needed, not a stack trace", () => {
+    const e = helperFailure(1, "", "Unhandled exception. System.InvalidOperationException: No instances of MSBuild could be detected.\n   at Microsoft.Build.Locator");
+    expect(e).toBeInstanceOf(CrawlInputError);
+    expect(e.message).toContain("needs the .NET SDK");
+    expect(e.message).not.toContain("at Microsoft");
+  });
+  it("keeps the last lines of any other failure", () => {
+    const e = helperFailure(1, "error CS1002", "");
+    expect(e).not.toBeInstanceOf(CrawlInputError);
+    expect(e.message).toContain("error CS1002");
   });
 });
 

@@ -324,7 +324,9 @@ function resolver(facts: Facts): (cite: string) => Resolution {
   return (cite) => {
     const hashed = HASHED.exec(cite);
     const written = hashed ? hashed[1]! : cite;
-    const key = written.includes("#") ? written : `${written}#*`;
+    let key = written.includes("#") ? written : `${written}#*`;
+    // C# top-level statements (Program.cs) have no declaration: calls name them `file#<module>`, which is the file's own ref.
+    if (csharp && key.endsWith("#<module>") && !refs.has(key)) key = `${key.slice(0, -"<module>".length)}*`;
     const now = refs.get(key);
     if (now === undefined && csharp && written.includes("#")) {
       // C# lists methods only, and an overload by its parameter types. A bare method name stands for all

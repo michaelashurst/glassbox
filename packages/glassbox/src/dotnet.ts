@@ -161,6 +161,13 @@ export function readDotnetSpans(repo: string, file: string): DotnetSpans | undef
   return spans;
 }
 
+/** The error for a failed helper run: "the .NET SDK is needed" when no MSBuild was found, else its last output lines. */
+export function helperFailure(status: number | null, stdout: string, stderr: string): Error {
+  const all = `${stdout.trim()}\n${stderr.trim()}`.trim();
+  if (/No instances of MSBuild/i.test(all)) return new CrawlInputError(NEEDS_SDK);
+  return new Error(`the C# reader failed (exit ${status}):\n${all.split(/\r?\n/).slice(-25).join("\n")}`);
+}
+
 /** Runs the Roslyn helper over `entry` (a .sln, .slnx or .csproj) in `repo`. */
 export function readDotnet(repo: string, entry: string): DotnetRead {
   requireDotnetSdk();
@@ -178,10 +185,7 @@ export function readDotnet(repo: string, entry: string): DotnetRead {
   const line = r.stdout.split(/\r?\n/).filter((l) => l.startsWith("{")).pop();
   if (r.status !== 0 || line === undefined) {
     // A failed build lists its errors on stdout; a failed run says why on stderr.
-    const all = `${r.stdout.trim()}\n${r.stderr.trim()}`.trim();
-    if (/No instances of MSBuild/i.test(all)) throw new CrawlInputError(NEEDS_SDK);
-    const detail = all.split(/\r?\n/).slice(-25).join("\n");
-    throw new Error(`the C# reader failed (exit ${r.status}):\n${detail}`);
+    throw helperFailure(r.status, r.stdout, r.stderr);
   }
   const out = JSON.parse(line) as HelperOutput;
 

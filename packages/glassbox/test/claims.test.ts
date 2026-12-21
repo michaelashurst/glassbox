@@ -230,6 +230,11 @@ describe("resolving citations in a C# repo", () => {
     expect(cite(["src/Nope.cs#User"], csharp)).toEqual([]);
   });
 
+  it("takes top-level statements cited as `file#<module>` for the file's own ref", () => {
+    expect(cite(["src/Plan.cs#<module>"], csharp)).toEqual(["src/Plan.cs#*@aaaaaa"]);
+    expect(cite(["src/Nope.cs#<module>"], csharp)).toEqual([]);
+  });
+
   it("leaves a TypeScript repo's citations exact: a name that is not a symbol is dropped", () => {
     expect(cite(["src/Plan.cs#Calc"], { ...csharp, language: undefined } as unknown as Facts)).toEqual([]);
   });

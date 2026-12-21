@@ -16,7 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const clone = path.join(root, ".trial", "mavlas");
+const clone = process.env.MAVLAS_CLONE_DIR || path.join(root, ".trial", "mavlas");
 const saved = process.env.MAVLAS_SAVED_DIR || path.join(os.homedir(), ".glassbox", "mavlas-saved");
 const DEFAULT_URL = "https://github.com/mavlas2-0/mavlas";
 const SOLUTION = "services/Mavlas.slnx";
