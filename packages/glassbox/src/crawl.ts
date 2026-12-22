@@ -13,6 +13,8 @@ import { readCalls } from "./calls.ts";
 import type { CallFact, DeclarationFact } from "./calls.ts";
 import { readClusters } from "./clusters.ts";
 import type { ClusterFact } from "./clusters.ts";
+import { pickDotnetEntry, readDotnet } from "./dotnet.ts";
+import type { EndpointFact } from "./dotnet.ts";
 import { isApp, readEntryPoints } from "./entrypoints.ts";
 import type { EntryPointFact } from "./entrypoints.ts";
 import { relativeTo } from "./files.ts";
@@ -26,7 +28,10 @@ export interface Facts {
   format: 1;
   /** The commit checked out in the repo, or null outside git. */
   commit: string | null;
-  crawler: { name: "glassbox"; version: string; typescript: string };
+  /** `"csharp"` when the .NET reader made these facts; absent for TypeScript, so those facts are as they were. */
+  language?: "csharp";
+  /** The versions of the tools that read the repo: `typescript` for a TypeScript repo, `roslyn` for a .NET one. */
+  crawler: { name: "glassbox"; version: string; typescript?: string; roslyn?: string };
   /** Every non-test source file, sorted by path. */
   modules: ModuleFact[];
   /** Type errors in those files. The crawl carries on past them. */
@@ -37,8 +42,8 @@ export interface Facts {
   calls: CallFact[];
   /** The public exports of the entry modules, with their signatures, docs and `throw`s. */
   boundary: BoundaryFact;
-  /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin. */
-  entry_points?: EntryPointFact[];
+  /** The routes of an app and the screen each shows; present only when package.json has no exports, main or bin; for .NET, the ASP.NET endpoints. */
+  entry_points?: (EntryPointFact | EndpointFact)[];
   /** Proposed groups of declarations, from the call graph and shared imports: each declaration is in exactly one. */
   clusters: ClusterFact[];
 }
@@ -86,7 +91,7 @@ export interface StepTimes {
 export interface CrawlTiming {
   format: 1;
   commit: string | null;
-  tools: { glassbox: string; typescript: string; tsMorph: string; node: string; platform: string };
+  tools: { glassbox: string; typescript?: string; tsMorph?: string; roslyn?: string; node: string; platform: string };
   /** SHA-256 of facts.json's text, in hex: equal runs give equal hashes. */
   factsSha256: string;
   steps: StepTimes;
@@ -100,20 +105,58 @@ export interface TestTiming {
   vitest?: string;
   /** The version of Node that ran `node --test`; absent when Vitest did. */
   node?: string;
-  /** The runner's process, from start to exit, with glassbox's per-test hook in it. */
+  /** The version of the .NET SDK that ran `dotnet test`; absent for the others. */
+  dotnet?: string;
+  /** The runner's process, from start to exit, with glassbox's per-test hook in it. For .NET: every `dotnet test` run with coverage, added up. */
   run: number;
   /** The whole step: the run, and copying the hook in, reading the reports and placing each test's covers. */
   total: number;
+  /** .NET only: how long a plain `dotnet test` of the solution took (build included), to set `run` against. */
+  plain?: number;
+  /** .NET only: how many `dotnet test` runs with coverage there were: one for the results, and one per test class. */
+  runs?: number;
 }
 
 const tsMorphVersion: string = (createRequire(import.meta.url)("ts-morph/package.json") as { version: string }).version;
 const ms = (start: number): number => Math.round((performance.now() - start) * 10) / 10;
 
+/** What a crawl can be told besides the folder. */
+export interface CrawlOptions {
+  /** A `.sln`, `.slnx` or `.csproj` to read with the .NET reader, instead of the one at the top of the repo. */
+  solution?: string;
+}
+
+/** The facts of a .NET repo: its files, declarations, calls, boundary, HTTP endpoints and clusters. */
+function crawlDotnet(repo: string, entry: string, started: number): { facts: Facts; steps: StepTimes } {
+  let t = performance.now();
+  const { roslyn, modules, declarations, calls, entryPoints, boundary, uses } = readDotnet(repo, entry);
+  const loadAndTypeCheck = ms(t);
+  t = performance.now();
+  const clusters = readClusters(declarations, calls, uses);
+  const clustersTime = ms(t);
+  const facts: Facts = {
+    format: 1,
+    commit: headCommit(repo),
+    language: "csharp",
+    crawler: { name: "glassbox", version, roslyn },
+    modules,
+    diagnostics: [],
+    declarations,
+    calls,
+    boundary,
+    ...(entryPoints.length > 0 ? { entry_points: entryPoints } : {}),
+    clusters,
+  };
+  return { facts, steps: { loadAndTypeCheck, modules: 0, callGraph: 0, boundary: 0, clusters: clustersTime, total: ms(started) } };
+}
+
 /** Reads the repo at `repoDir` and returns its facts, with how long each step took. */
-export function crawlTimed(repoDir: string): { facts: Facts; steps: StepTimes } {
+export function crawlTimed(repoDir: string, options: CrawlOptions = {}): { facts: Facts; steps: StepTimes } {
   const started = performance.now();
   let t = started;
   const repo = realpathSync(path.resolve(repoDir));
+  const dotnetEntry = pickDotnetEntry(repo, options.solution);
+  if (dotnetEntry !== null) return crawlDotnet(repo, dotnetEntry, started);
   const project = loadProject(repo);
   const program = project.getProgram().compilerObject;
   const preEmit = ts.getPreEmitDiagnostics(program);
@@ -161,8 +204,8 @@ export function crawlTimed(repoDir: string): { facts: Facts; steps: StepTimes } 
 }
 
 /** Reads the repo at `repoDir` and returns its facts. */
-export function crawl(repoDir: string): Facts {
-  return crawlTimed(repoDir).facts;
+export function crawl(repoDir: string, options: CrawlOptions = {}): Facts {
+  return crawlTimed(repoDir, options).facts;
 }
 
 const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
@@ -197,7 +240,10 @@ export function timingOf(facts: Facts, text: string, steps: StepTimes): CrawlTim
   return {
     format: 1,
     commit: facts.commit,
-    tools: { glassbox: version, typescript: ts.version, tsMorph: tsMorphVersion, node: process.versions.node, platform: process.platform },
+    tools:
+      facts.language === "csharp"
+        ? { glassbox: version, roslyn: facts.crawler.roslyn, node: process.versions.node, platform: process.platform }
+        : { glassbox: version, typescript: ts.version, tsMorph: tsMorphVersion, node: process.versions.node, platform: process.platform },
     factsSha256: createHash("sha256").update(text).digest("hex"),
     steps,
     tests: null,
@@ -222,8 +268,8 @@ export function recordTestTimes(repoDir: string, tests: TestTiming): CrawlTiming
  * Crawls the repo and writes `<repo>/.glassbox/facts.json`, and what the run took to
  * `<repo>/.glassbox/crawl-timing.json`. Returns the facts, the timing and the files written.
  */
-export function crawlToFile(repoDir: string): { facts: Facts; file: string; timing: CrawlTiming; timingFile: string } {
-  const { facts, steps } = crawlTimed(repoDir);
+export function crawlToFile(repoDir: string, options: CrawlOptions = {}): { facts: Facts; file: string; timing: CrawlTiming; timingFile: string } {
+  const { facts, steps } = crawlTimed(repoDir, options);
   const dir = path.join(path.resolve(repoDir), ".glassbox");
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "facts.json");

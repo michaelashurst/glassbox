@@ -38,7 +38,7 @@ describe("entry points", () => {
   it("reads a pages/ folder, one route per file, skipping _files (proves c1)", () => {
     const facts = crawl(fixture("routes-folder"));
     expect(paths(facts)).toEqual(["/", "/about", "/users/:id"]);
-    expect(facts.entry_points!.map((e) => e.component)).toEqual(
+    expect(facts.entry_points!.map((e) => ("component" in e ? e.component : e.handler))).toEqual(
       ["src/pages/index.ts", "src/pages/about.ts", "src/pages/users/[id].ts"].map((f) => defaultRef(facts, f)),
     );
   });

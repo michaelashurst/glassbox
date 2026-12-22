@@ -92,6 +92,7 @@ export function assembleMap(verified: VerifiedClaims, facts: Pick<Facts, "module
     status: t.status,
     verifies: [...(verified.verifies.get(t.id) ?? [])],
     covers: [...t.covers],
+    ...(t.coverage === "per-class" ? { coverage: "per-class" as const } : {}),
   }));
 
   const gaps: MapGap[] = [...verified.gaps.map((g) => ({ ...g }))];

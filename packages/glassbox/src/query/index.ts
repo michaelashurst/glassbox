@@ -7,6 +7,7 @@ import path from "node:path";
 import type { DeclarationFact } from "../calls.ts";
 import type { SignatureFact } from "../boundary.ts";
 import type { Facts } from "../crawl.ts";
+import type { EndpointFact } from "../dotnet.ts";
 import type { EntryPointFact } from "../entrypoints.ts";
 import { refsByKey } from "../map/claims.ts";
 import type { TestResult, TestResults } from "../tests.ts";
@@ -20,7 +21,7 @@ export interface QueryError {
 export type Answer<T> = T | QueryError;
 
 /** A way into the code: an app's route and the ref of the component it shows, or a library's public export. */
-export type EntryPointBrief = EntryPointFact | { kind: "export"; name: string; entry: string; ref: string };
+export type EntryPointBrief = EntryPointFact | EndpointFact | { kind: "export"; name: string; entry: string; ref: string };
 
 /** A declaration, in brief. */
 export interface DeclarationBrief {
@@ -52,7 +53,7 @@ export interface CallSite {
   /** The calling (or called) declaration's ref; a whole file's (`file#*@hash`) for top-level code. */
   ref: string;
   key: string;
-  kind: "call" | "new" | "getter" | "reference";
+  kind: "call" | "new" | "getter" | "reference" | "dispatch";
   /** The call site. */
   file: string;
   line: number;

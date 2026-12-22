@@ -39,7 +39,7 @@ export function componentPrompt(repo: string, component: GroupedComponent, id: s
     ...component.files.map((f) => `- ${f}`),
     component.clusters.length > 0 ? `The crawler's clusters it is made from: ${component.clusters.join(", ")}` : "It is made from no crawler cluster.",
     "Use the glassbox tools (cluster, get_declaration, callers, callees, tests_for, list_entry_points, code). Read signatures first: call cluster and get_declaration before anything else. Read code with the code tool only for one cited piece at a time, never a whole file.",
-    "Claim only what you found evidence for. Write the component's behaviours (what it does, each cited with the code that does it as `file#symbol` from the tools), its inputs and its outputs (each with a name, a type and evidence). Cite only files of this component. A behaviour may cite tests as {file, test} or {file, group} when tests_for names them.",
+    "Claim only what you found evidence for. Write the component's behaviours (what it does, each cited with the code that does it as `file#symbol` from the tools), its inputs and its outputs (each with a name, a type and evidence). Cite only files of this component, and the `key` exactly as the tools give it (a C# overload keeps its parameter types, such as `Calc.Run(int)`). A behaviour may cite tests as {file, test} or {file, group} when tests_for names them.",
     "Answer with only a JSON object, no other text:",
     `{"components":[{"id":"${id}","name":${JSON.stringify(component.name)},"purpose":"one line","files":["path"],"symbols":["path#symbol"],` +
       '"behaviours":[{"text":"...","status":"unverified","tests":[],"code":["path#symbol"]}],' +

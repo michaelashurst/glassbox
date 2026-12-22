@@ -37,8 +37,11 @@ export interface CallFact {
   to: string;
   /** `to`'s evidence ref when it is a declaration or a class in the repo; null for a library, unresolved or loose callee. */
   toRef: string | null;
-  /** `call`, `new`, `getter` (reading a property that is a getter), `reference` (a function used as a value). */
-  kind: "call" | "new" | "getter" | "reference";
+  /**
+   * `call`, `new`, `getter` (reading a property that is a getter), `reference` (a function used as a value);
+   * `dispatch` (.NET only) from an interface or abstract member to each member that implements it.
+   */
+  kind: "call" | "new" | "getter" | "reference" | "dispatch";
   /** The call site: for `a.b()` the line of `b`, so each call in a multi-line chain has its own line. */
   file: string;
   line: number;

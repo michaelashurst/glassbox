@@ -124,7 +124,11 @@
         "name": { "$ref": "#/definitions/text" },
         "status": { "enum": ["passed", "failed", "skipped"] },
         "verifies": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/behaviourId" } },
-        "covers": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/evidenceRef" } }
+        "covers": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/definitions/evidenceRef" } },
+        "coverage": {
+          "description": "Only \"per-class\": covers are those of every test of the class that ran, as coverage could not tell them apart. Links through this test are weaker.",
+          "const": "per-class"
+        }
       }
     },
     "gap": {

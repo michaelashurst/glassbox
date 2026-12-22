@@ -1,5 +1,6 @@
 // `glassbox view` on a fixture repo: a copy of test/fixtures/refs with test/fixtures/map/geometry.map.yaml
 // as its .glassbox/map.yaml. The server is started on a free port and asked over HTTP.
+import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import type { Server } from "node:http";
@@ -7,6 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { crawl } from "../src/crawl.ts";
 import { main } from "../src/main.ts";
 import { readCitedCode } from "../src/view/code.ts";
 import { viewCommand } from "../src/view/command.ts";
@@ -165,6 +167,15 @@ describe("glassbox view: the server", () => {
     expect((await get(`${url}map.json`, `localhost:${new URL(url).port}`)).status).toBe(200);
   });
 
+  it("answers any host name when started with --share (a sharing proxy sends its own)", async () => {
+    const shared = await startViewer(repo, 0, undefined, true);
+    try {
+      expect((await get(`${shared.url}map.json`, "demo.r3y.example")).status).toBe(200);
+    } finally {
+      shared.server.close();
+    }
+  });
+
   it("GET /map.json gives the map, with each behaviour's refs from coverage", async () => {
     const r = await getJson(`${url}map.json`);
     expect(r.status).toBe(200);
@@ -255,6 +266,96 @@ describe("glassbox view: the server", () => {
       writeFileSync(source, original);
     }
   });
+});
+
+// The viewer on a .NET repo: a small hand-written map over test/fixtures/dotnet, its refs taken from a
+// crawl. Needs the .NET SDK (the Roslyn helper answers where a method is now); skipped without it.
+const hasSdk = (() => {
+  const r = spawnSync("dotnet", ["--list-sdks"], { encoding: "utf8" });
+  return !r.error && r.status === 0 && r.stdout.split("\n").some((l) => Number.parseInt(l, 10) >= 8);
+})();
+
+describe.skipIf(!hasSdk)("glassbox view: C# code", () => {
+  const dotnetFixture = path.join(here, "fixtures", "dotnet");
+  const ADD = "src/Ledger/Account.cs#Account.Add(Money)";
+  const TO_STRING = "src/Ledger/Money.cs#Money.ToString";
+  let repo: string;
+  let server: Server;
+  let url: string;
+  let refs: Record<string, string>;
+  const code = (ref: string) => getJson(`${url}code?ref=${encodeURIComponent(ref)}`);
+
+  beforeAll(async () => {
+    const facts = crawl(dotnetFixture);
+    refs = Object.fromEntries([ADD, TO_STRING].map((k) => [k, facts.declarations.find((d) => d.key === k)!.ref]));
+    repo = path.join(top, "dotnet");
+    cpSync(dotnetFixture, repo, { recursive: true, filter: (s) => !/[\\/](bin|obj)$/.test(s) });
+    const map = `glassbox: 1
+repo: ledger
+commit: 0123456789abcdef0123456789abcdef01234567
+generator:
+  crawler: glassbox 0.1.0 (roslyn 4.0.0)
+  model: claude-opus-5-5
+  prompt: 5f137275d5287f28
+components:
+  - id: ledger
+    name: Ledger
+    summary: Keeps an account's balance.
+    code:
+      - ${refs[ADD]}
+    inputs: []
+    outputs: []
+    behaviours:
+      - id: ledger/adds-money
+        text: Adds money to the balance.
+        evidence:
+          - ${refs[ADD]}
+          - ${refs[TO_STRING]}
+        verified_by: []
+        status: unverified
+connections: []
+tests: []
+unassigned: []
+gaps: []
+`;
+    mkdirSync(path.join(repo, ".glassbox"), { recursive: true });
+    writeFileSync(path.join(repo, ".glassbox", "map.yaml"), map);
+    ({ server, url } = await startViewer(repo, 0));
+  }, 600_000);
+  afterAll(() => server?.close());
+
+  it("GET /code gives the file, lines and text of a cited C# method (proves c1)", async () => {
+    const r = await code(refs[ADD]!);
+    expect(r.status).toBe(200);
+    expect(r.body).toMatchObject({ path: "src/Ledger/Account.cs", startLine: 32, endLine: 35, stale: false });
+    expect(r.body.text.split("\n")).toHaveLength(4);
+    expect(r.body.text).toContain("public void Add(Money amount)");
+    const tostr = await code(refs[TO_STRING]!);
+    expect(tostr.body).toMatchObject({ startLine: 11, endLine: 14, stale: false });
+    expect(tostr.body.text).toContain("public override string ToString()");
+  }, 120_000);
+
+  it("GET /code marks a method changed since the map was built as stale, and gone code as 410 (proves c2)", async () => {
+    const source = path.join(repo, "src", "Ledger", "Account.cs");
+    const original = readFileSync(source, "utf8");
+    const changed = original.replace(/(public void Add\(Money amount\)[\s\S]*?\n\s*\{\n)/, "$1        // edited since the map was built\n");
+    expect(changed).not.toBe(original);
+    writeFileSync(source, changed);
+    try {
+      const r = await code(refs[ADD]!);
+      expect(r.status).toBe(200);
+      expect(r.body.stale).toBe(true);
+      expect(r.body.text).toContain("edited since the map was built");
+      // The method it hasn't touched still matches.
+      expect((await code(refs[TO_STRING]!)).body.stale).toBe(false);
+      writeFileSync(source, changed.replace("public void Add(Money amount)", "public void Plus(Money amount)"));
+      const gone = await code(refs[ADD]!);
+      expect(gone.status).toBe(410);
+      expect(gone.body.error).toContain("no longer declares");
+    } finally {
+      writeFileSync(source, original);
+    }
+  }, 120_000);
 });
 
 describe("readCitedCode", () => {

@@ -11,6 +11,8 @@
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
+import { CrawlInputError, pickDotnetEntry } from "./dotnet.ts";
+import { dotnetTestsToFile } from "./dotnet-tests.ts";
 import { OwnershipError } from "./map/assemble.ts";
 import { MapInputError, mapToFiles } from "./map/command.ts";
 import { ComponentsNotWrittenError, DEFAULT_JOBS, claimsToFiles } from "./map/component-claims.ts";
@@ -23,6 +25,7 @@ import { version } from "./version.ts";
 import { viewCommand } from "./view/command.ts";
 
 const USAGE = `usage: glassbox crawl [--no-tests] <repo>
+       glassbox crawl [--solution <path>] <repo>
        glassbox map <repo> --claims <file>
        glassbox map <repo> --claude [--group-only] [--jobs n]
        glassbox view [repo] [--port n] [--no-open]
@@ -30,6 +33,9 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
                  then run its own Vitest suite and write <repo>/.glassbox/test-results.json
+                 A repo with a .sln, .slnx or .csproj at its top is read as .NET (C#) instead; that needs
+                 the .NET SDK (8 or later), and the crawl stops with exit 2 without it
+  --solution p   crawl only: read the .sln, .slnx or .csproj at p as .NET, wherever it is
   --no-tests     crawl only: don't run the tests
   map <repo>     hold a claims file to facts.json and test-results.json and write
                  <repo>/.glassbox/map.yaml, and what was dropped to map-log.json
@@ -47,6 +53,7 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  and the code it cites on http://127.0.0.1, and open it in the browser
   --port n       view only: the port (default 4400, or any free one when that is taken)
   --no-open      view only: print the URL, don't open the browser
+  --share        view only: answer to any host name (for a viewer reached through a sharing link)
   tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
                  get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
                  for a client such as Claude Code (run crawl first)
@@ -75,18 +82,52 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   if (command === "map") return map(rest, out, err, sync);
   if (command === "view") return viewCommand(rest, out, err);
   if (command === "tools") return toolsCommand(rest, USAGE, err);
-  const flags = rest.filter((a) => a.startsWith("--"));
-  const positional = rest.filter((a) => !a.startsWith("--"));
-  if (command !== "crawl" || positional.length !== 1 || flags.some((f) => f !== "--no-tests")) {
+  const flags: string[] = [];
+  const positional: string[] = [];
+  let solution: string | undefined;
+  let badFlag = false;
+  for (let i = 0; i < rest.length; i++) {
+    const a = rest[i]!;
+    if (a === "--solution" && solution === undefined && i + 1 < rest.length) solution = rest[++i];
+    else if (a.startsWith("--solution=") && solution === undefined) solution = a.slice("--solution=".length);
+    else if (a === "--no-tests") flags.push(a);
+    else if (a.startsWith("--")) badFlag = true;
+    else positional.push(a);
+  }
+  if (command !== "crawl" || positional.length !== 1 || badFlag) {
     err(USAGE);
     return 2;
   }
-  const repo = path.resolve(positional[0]);
+  const repo = path.resolve(positional[0]!);
   if (!existsSync(repo) || !statSync(repo).isDirectory()) {
     err(`glassbox: no such folder: ${positional[0]}`);
     return 2;
   }
-  const { facts, file, timing } = crawlToFile(repo);
+  let crawled: ReturnType<typeof crawlToFile>;
+  try {
+    crawled = crawlToFile(repo, { solution });
+  } catch (e) {
+    if (!(e instanceof CrawlInputError)) throw e;
+    err(e.message);
+    return e.exitCode;
+  }
+  const { facts, file, timing } = crawled;
+  if (facts.language === "csharp") {
+    out(
+      `glassbox: wrote ${file}: ${facts.modules.length} files (${facts.modules.filter((m) => m.generated).length} generated), ` +
+        `${facts.declarations.length} declarations` +
+        (facts.commit ? ` (commit ${facts.commit.slice(0, 7)})` : " (not in a git repo)"),
+    );
+    out(`glassbox: took ${timing.steps.total} ms; times per step in crawl-timing.json`);
+    if (flags.includes("--no-tests")) {
+      out("glassbox: tests not run (--no-tests)");
+      return 0;
+    }
+    const entry = pickDotnetEntry(repo, solution);
+    if (!entry) throw new CrawlInputError("no .NET solution or project found to run the tests of");
+    const run = dotnetTestsToFile(repo, entry, facts.declarations);
+    return reportTests(run, facts.declarations.length, out);
+  }
   const imports = facts.modules.reduce((n, m) => n + m.imports.length, 0);
   const exports = facts.modules.reduce((n, m) => n + m.exports.length, 0);
   out(
@@ -100,7 +141,11 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
     out("glassbox: tests not run (--no-tests)");
     return 0;
   }
-  const run = testsToFile(repo, facts.declarations);
+  return reportTests(testsToFile(repo, facts.declarations), facts.declarations.length, out);
+}
+
+/** Says what a test run wrote, or why it wrote nothing. */
+function reportTests(run: ReturnType<typeof testsToFile>, declarations: number, out: (s: string) => void): number {
   if (!run.results) {
     out(`glassbox: tests not run, no test-results.json: ${run.reason}`);
     return 0;
@@ -111,8 +156,11 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   out(
     `glassbox: wrote ${run.file}: ${tests.length} tests, ${count("passed")} passed, ` +
       `${count("failed")} failed, ${count("skipped")} skipped (${runner.name} ${runner.version}); ` +
-      `${covered} of ${facts.declarations.length} declarations run by a test`,
+      `${covered} of ${declarations} declarations run by a test`,
   );
+  if (run.results.coverage === "per-class") {
+    out("glassbox: coverage is per class: tests in one class can't be told apart, and say so in test-results.json");
+  }
   out(`glassbox: the test run took ${run.times.total} ms; in crawl-timing.json as tests`);
   return 0;
 }

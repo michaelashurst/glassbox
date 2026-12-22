@@ -200,3 +200,42 @@ describe("resolving the claims against the facts", () => {
     expect(resolved.gaps.filter((g) => g.kind === "open-question")).toEqual([{ kind: "open-question", note: "Nothing says whether pick is tested." }]);
   });
 });
+
+describe("resolving citations in a C# repo", () => {
+  const decl = (key: string) => ({ key, ref: `${key}@abc123` });
+  const csharp = {
+    language: "csharp",
+    modules: [{ file: "src/Plan.cs", ref: "src/Plan.cs#*@aaaaaa", exports: [] }],
+    declarations: [decl("src/Plan.cs#Calc.Run(int)"), decl("src/Plan.cs#Calc.Run(string)"), decl("src/Plan.cs#Calc.Add"), decl("src/Plan.cs#Other.Go")],
+    boundary: { entries: [], exports: [] },
+  } as unknown as Facts;
+  const cite = (symbols: string[], f: Facts) =>
+    resolveClaims(parseClaims({ components: [{ name: "Plan", purpose: "p", files: [], symbols, behaviours: [] }] }), f).components[0]?.code ?? [];
+
+  it("takes a bare method name for all its overloads, and a type name for the members it has code for", () => {
+    expect(cite(["src/Plan.cs#Calc.Run"], csharp)).toEqual(["src/Plan.cs#Calc.Run(int)@abc123", "src/Plan.cs#Calc.Run(string)@abc123"]);
+    expect(cite(["src/Plan.cs#Calc"], csharp)).toEqual(["src/Plan.cs#Calc.Run(int)@abc123", "src/Plan.cs#Calc.Run(string)@abc123", "src/Plan.cs#Calc.Add@abc123"]);
+    expect(cite(["src/Plan.cs#Calc.Add"], csharp)).toEqual(["src/Plan.cs#Calc.Add@abc123"]);
+  });
+
+  it("keeps a citation of a declared type with no method bodies, and drops one the file doesn't declare", () => {
+    const withUser = {
+      ...csharp,
+      modules: [{ file: "src/Plan.cs", ref: "src/Plan.cs#*@aaaaaa", exports: [{ name: "User", kind: "class", ref: "src/Plan.cs#User@bbbbbb" }] }],
+    } as unknown as Facts;
+    expect(cite(["src/Plan.cs#User"], withUser)).toEqual(["src/Plan.cs#User@bbbbbb"]);
+    expect(cite(["src/Plan.cs#Invented"], withUser)).toEqual([]);
+    expect(cite(["src/Plan.cs#User"], csharp)).toEqual([]);
+    expect(cite(["src/Plan.cs#user.x"], csharp)).toEqual([]);
+    expect(cite(["src/Nope.cs#User"], csharp)).toEqual([]);
+  });
+
+  it("takes top-level statements cited as `file#<module>` for the file's own ref", () => {
+    expect(cite(["src/Plan.cs#<module>"], csharp)).toEqual(["src/Plan.cs#*@aaaaaa"]);
+    expect(cite(["src/Nope.cs#<module>"], csharp)).toEqual([]);
+  });
+
+  it("leaves a TypeScript repo's citations exact: a name that is not a symbol is dropped", () => {
+    expect(cite(["src/Plan.cs#Calc"], { ...csharp, language: undefined } as unknown as Facts)).toEqual([]);
+  });
+});

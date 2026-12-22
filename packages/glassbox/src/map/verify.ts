@@ -74,7 +74,7 @@ export function holdTestsToCoverage(resolved: ResolvedClaims, results: Pick<Test
       if (links.some((l) => l.ref === ref)) continue;
       if (cite.group !== undefined) {
         const prefix = `${cite.group} › `;
-        const tests = results.tests.filter((t) => t.file === cite.file && t.name.startsWith(prefix));
+        const tests = results.tests.filter((t) => t.file === cite.file && (t.name.startsWith(prefix) || t.name.startsWith(`${cite.group}(`)));
         if (tests.length > 0) links.push({ ref, tests });
         else log.push({ rule: 3, action: "dropped", what: "test", at: b.id, ref, note: `no test in test-results.json is in the group ${cite.group} of ${cite.file}` });
       } else {

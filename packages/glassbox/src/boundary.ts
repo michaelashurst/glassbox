@@ -50,6 +50,15 @@ export interface MemberFact {
   kind: "property" | "method" | "getter" | "setter" | "constructor" | "other";
   type: string | null;
   optional: boolean;
+  /** C# only: the declaration without its body, as a caller sees it. */
+  signature?: string;
+  /** C# only: the first paragraph of its `<summary>`. */
+  summary?: string | null;
+  /** C# only: the line it starts on, and its evidence ref (null when it has no code, as an interface member). */
+  line?: number;
+  ref?: string | null;
+  /** C# only: `throw`s in its own body. */
+  throws?: ThrowFact[];
 }
 
 export interface BoundaryExport {
@@ -65,6 +74,8 @@ export interface BoundaryExport {
   /** The first paragraph of its doc comment, on one line. */
   summary: string | null;
   tags: DocTagFact[];
+  /** C# only: the type's declaration without its body, `public class Transfer : IThing`. */
+  signature?: string;
   /** Every overload, or the one signature: for functions and consts that hold a function. */
   signatures?: SignatureFact[];
   /** An overloaded function's implementation signature, which callers don't see but which holds its defaults. */
