@@ -22,6 +22,10 @@ That is many runs. When each test class starts its own database (Mavlas starts o
 
 Claude is asked to cite the `key` the tools give. The map also accepts, for a C# repo, a bare method name for all of its overloads (`PlanCalculator.Calculate`) and a type name. A type the file declares is listed as an export of its file in `facts.json`, so an entity type with no method bodies (`User`) resolves to its own text; a type name the file does not declare (`Invented`) is dropped. Anything else that does not resolve is dropped and counted in `map-log.json`; the write-up counts it and does not fail.
 
+## The Mavlas demo
+
+`node tools/demo/mavlas.mjs setup` clones Mavlas into `.trial/mavlas` and restores the saved map from `~/.glassbox/mavlas-saved`. That map is built once, which takes about 82 minutes plus a paid `map --claude` run; `save` copies a fresh `.trial/mavlas/.glassbox` map there. The map stays outside this public repo.
+
 ## Endpoints
 
 Minimal-API routes follow `MapGroup` prefixes through a local variable and through a helper that is handed the group (`MapGoals(app.MapGroup("/goals"))`, or `app.MapGroup("/goals").MapGoals()`). A helper called from several places lists its routes once per prefix.
