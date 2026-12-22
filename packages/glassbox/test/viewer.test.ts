@@ -102,7 +102,7 @@ describe("layout", () => {
     const drawn = layout(ufo, groups);
     expect(drawn.edges.map((e) => `${e.from}>${e.to}`)).toEqual(groups.map((g) => `${g.from}>${g.to}`));
     for (const e of drawn.edges) {
-      expect(e.path).toMatch(/^M[\d.]+,[\d.]+ C[\d.]+,[\d.]+ [\d.]+,[\d.]+ [\d.]+,[\d.]+$/);
+      expect(e.path).toMatch(/^M[\d.]+,[\d.]+( [LQ][\d.]+,[\d.]+( [\d.]+,[\d.]+)?)+$/);
       expect(e.label.x).toBeGreaterThan(0);
       expect(e.label.x).toBeLessThan(drawn.width);
       expect(e.label.y).toBeGreaterThan(0);
