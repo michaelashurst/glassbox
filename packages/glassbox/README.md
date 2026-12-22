@@ -191,6 +191,10 @@ Claude's meaning comes in as a claims file, `--claims`: JSON in the shape of the
 
 `test/claims.test.ts` reads the trial's output.json, and resolves [`test/fixtures/claims/geometry.claims.json`](test/fixtures/claims/geometry.claims.json) against a crawl of `test/fixtures/refs`.
 
+`glassbox map --claude` makes paid model calls and leaves `claims.json` behind; `glassbox map <repo> --claims <file>` rebuilds the map from that file without cost.
+
+The map code under `src/map` needs the private r3y UI checkout for some criteria; without it, a real-repo check is not met. Plan that checkout's location before Stories that need it.
+
 ## glassbox view [repo] [--port n] [--no-open]
 
 After `glassbox map`, from the top of this repository:
