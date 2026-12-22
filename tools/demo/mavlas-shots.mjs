@@ -14,7 +14,9 @@ if (!["overview", "service", "callpath"].includes(which) || !out || !base) {
   process.exit(2);
 }
 
-const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => p && existsSync(p));
+const winRoots = [process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"], process.env.LOCALAPPDATA].filter(Boolean);
+const winPaths = winRoots.flatMap((r) => [path.join(r, "Google", "Chrome", "Application", "chrome.exe"), path.join(r, "Microsoft", "Edge", "Application", "msedge.exe")]);
+const chrome = [process.env.CHROME, ...winPaths,"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => p && existsSync(p));
 if (!chrome) {
   console.error("mavlas-shots: no Chrome or Chromium found; set CHROME to its path.");
   process.exit(1);
