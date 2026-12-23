@@ -250,31 +250,45 @@ The page is plain browser modules, CSS and HTML, with no framework, web font or 
 
 ## glassbox diff &lt;old&gt; &lt;new&gt;
 
-Lists the components and behaviours that changed between two maps. Each argument is a map.yaml, or a folder holding `.glassbox/map.yaml`. Components and behaviours are matched by `id`, never by text, and the output is sorted by id, so the same two maps always give the same text. Only a component's name, summary and behaviours are compared; the generator, the tests, the unassigned files and the gaps are ignored, and the commits show only in the first line.
+Lists the components and behaviours that changed between two maps. Each argument is a map.yaml, or a folder holding `.glassbox/map.yaml`. Components and behaviours are matched by `id`, never by text, and the output is sorted by id, so the same two maps always give the same text. Only a component's name, summary, code, inputs, outputs and behaviours, and the connections, are compared; the generator, the tests, the unassigned files and the gaps are ignored, and the commits show only in the first line.
 
 ```
 pnpm glassbox diff packages/glassbox/test/fixtures/diff/old.yaml packages/glassbox/test/fixtures/diff/new.yaml
 ```
 
 ```
-glassbox diff  1111111 → 2222222   4 components changed · 1 unchanged
+glassbox diff  1111111 → 2222222   4 components changed · 1 unchanged · 3 connections changed
 
 + Sign-in   (auth)
 
 − Cache   (cache)
 
 Query strings
-  ~ behaviour  Drops the special keys __proto__ and constructor.   unverified → verified
+  + input  Query object   Record<string, string>
+  ~ input  Query string   string → string (optional)
+  − output  Encoded query string   string
+  ~ behaviour  Drops the special keys __proto__ and constructor.   unverified → verified   tests changed
+  ~ behaviour  Keeps keys in the order they were written.   code changed
   ~ behaviour  Reads the query of a URL. → Reads the query of a full URL as a decoded object.
   + behaviour  Reads ; as a separator as well as &.   unverified
+  ~ behaviour  Skips empty pairs such as a lone &.   tests changed
   − behaviour  Writes an object as a query string.   unverified
 
 URL tools
   ~ name  URL helpers → URL tools
   ~ summary  Joins and cleans URLs. → Joins, cleans and compares URLs.
+  ~ code changed
+
+Connections
+  + Sign-in → Query strings   The caller's identity   string   call
+  − Cache → Query strings   Answers kept for a query   string   call
+  ~ Query strings → URL tools
+      carries  The query part of a URL → The query part of a full URL
+      type  string → object
+      kind  call → event
 ```
 
-`+` and `−` mark a component or behaviour added or removed; `~` marks one whose name, summary, wording or status changed, with the old and the new. Behaviour text is cut to one line. Maps that are alike print `No changes` and exit 0; maps that differ exit 1; a map that is missing or broken prints one `glassbox: <file>: <why>` line and exits 2. The logic is in [`src/diff/`](src/diff/) (`diffMaps` gives the structured result, `format.ts` the text) and `test/diff.test.ts` runs it on [`test/fixtures/diff`](test/fixtures/diff/).
+`+` and `−` mark a component, input, output, behaviour or connection added or removed; `~` marks one whose name, summary, type, wording or status changed, with the old and the new. A component's inputs and outputs are matched by port `id`; connections by `id`, shown after the components as `from → to` by component name with what they carry, its type and kind (a changed one lists each field's old and new). `code changed` under a component means its `code` refs changed, and on a behaviour that its cited `evidence` changed; `tests changed` means its `verified_by` changed. A component with only such changes counts as changed. Behaviour text is cut to one line. Maps that are alike print `No changes` and exit 0; maps that differ exit 1; a map that is missing or broken prints one `glassbox: <file>: <why>` line and exits 2. The logic is in [`src/diff/`](src/diff/) (`diffMaps` gives the structured result, `format.ts` the text) and `test/diff.test.ts` runs it on [`test/fixtures/diff`](test/fixtures/diff/).
 
 ## Tests
 

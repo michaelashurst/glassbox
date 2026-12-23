@@ -20,7 +20,17 @@ components:
     code:
       - src/query.ts#parse@bbbbbb
       - src/query.ts#stringify@bbbbb1
-    inputs: []
+    inputs:
+      - id: query-object
+        name: Query object
+        type: Record<string, string>
+        evidence:
+          - src/query.ts#stringify@bbbbb1
+      - id: query-string
+        name: Query string
+        type: string (optional)
+        evidence:
+          - src/query.ts#parse@bbbbbb
     outputs: []
     behaviours:
       - id: query/drops-special-keys
@@ -29,6 +39,19 @@ components:
           - src/query.ts#parse@bbbbbb
         verified_by:
           - test/query.test.ts::parse › special keys
+        status: verified
+      - id: query/keeps-order
+        text: Keeps keys in the order they were written.
+        evidence:
+          - src/query.ts#parse@bbbbb3
+        verified_by: []
+        status: unverified
+      - id: query/skips-empty-pairs
+        text: Skips empty pairs such as a lone &.
+        evidence:
+          - src/query.ts#parse@bbbbbb
+        verified_by:
+          - test/query.test.ts::parse › empty pairs and lone separators
         status: verified
       - id: query/reads-a-url-query
         text: Reads the query of a full URL as a decoded object.
@@ -60,11 +83,27 @@ components:
     name: URL tools
     summary: Joins, cleans and compares URLs.
     code:
-      - src/url.ts#join@dddddd
+      - src/url.ts#join@dddde1
     inputs: []
     outputs: []
     behaviours: []
-connections: []
+connections:
+  - id: auth--query--check
+    from: auth
+    to: query
+    carries: The caller's identity
+    type: string
+    kind: call
+    evidence:
+      - src/auth.ts#check@eeeeee
+  - id: query--urls--parse
+    from: query
+    to: urls
+    carries: The query part of a full URL
+    type: object
+    kind: event
+    evidence:
+      - src/query.ts#parse@bbbbbb
 tests: []
 unassigned: []
 gaps: []

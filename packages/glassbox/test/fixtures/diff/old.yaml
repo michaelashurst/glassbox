@@ -26,8 +26,18 @@ components:
     code:
       - src/query.ts#parse@bbbbbb
       - src/query.ts#stringify@bbbbb1
-    inputs: []
-    outputs: []
+    inputs:
+      - id: query-string
+        name: Query string
+        type: string
+        evidence:
+          - src/query.ts#parse@bbbbbb
+    outputs:
+      - id: query-text
+        name: Encoded query string
+        type: string
+        evidence:
+          - src/query.ts#stringify@bbbbb1
     behaviours:
       - id: query/drops-special-keys
         text: Drops the special keys __proto__ and constructor.
@@ -35,6 +45,19 @@ components:
           - src/query.ts#parse@bbbbbb
         verified_by: []
         status: unverified
+      - id: query/keeps-order
+        text: Keeps keys in the order they were written.
+        evidence:
+          - src/query.ts#parse@bbbbb2
+        verified_by: []
+        status: unverified
+      - id: query/skips-empty-pairs
+        text: Skips empty pairs such as a lone &.
+        evidence:
+          - src/query.ts#parse@bbbbbb
+        verified_by:
+          - test/query.test.ts::parse › empty pairs
+        status: verified
       - id: query/reads-a-url-query
         text: Reads the query of a URL.
         evidence:
@@ -69,7 +92,23 @@ components:
     inputs: []
     outputs: []
     behaviours: []
-connections: []
+connections:
+  - id: cache--query--read
+    from: cache
+    to: query
+    carries: Answers kept for a query
+    type: string
+    kind: call
+    evidence:
+      - src/cache.ts#get@aaaaaa
+  - id: query--urls--parse
+    from: query
+    to: urls
+    carries: The query part of a URL
+    type: string
+    kind: call
+    evidence:
+      - src/query.ts#parse@bbbbbb
 tests: []
 unassigned: []
 gaps: []
