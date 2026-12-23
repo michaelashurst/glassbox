@@ -1,9 +1,18 @@
 // Where the whole map draws each card and arrow. Layered by connection direction (a component sits
 // below every component that sends to it, cycles broken in id order), each layer ordered by its
 // neighbours' places with ties broken by id, so the same map gives the same layout on every load.
+//
+// Cards sit on one grid of columns. Arrows are routed like wiring: they leave a card by its bottom or
+// top, run along a horizontal "lane" in the channel between two layers, and cross the layers in
+// between down the gap between two columns, so no arrow or label pill ever sits on a card.
 
-/** Card size and spacing, in CSS pixels. */
-export const SIZE = { width: 260, height: 148, gapX: 56, gapY: 150, pad: 48 };
+/** Card size and spacing, in CSS pixels. `gapY` is the least height of the channel between two layers. */
+export const SIZE = { width: 260, height: 148, gapX: 56, gapY: 70, pad: 48 };
+
+/** Half the widest a label pill is drawn (its max-width in style.css), so pills near the edge stay inside. */
+export const LABEL_HALF_WIDTH = 110;
+/** Half the height a one-line pill is given (room for two lines of text). */
+export const LABEL_HALF_HEIGHT = 22;
 
 const compare = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -87,133 +96,254 @@ function orderLayers(layer, edges) {
   return rows;
 }
 
-/** @typedef {"top" | "bottom" | "left" | "right"} Side */
-const NORMAL = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] };
+const LANE_MARGIN = 14; // between two lanes
+const STUB = 14; // least length of the straight run out of a card
+const VLANE = 16; // between two vertical lanes in a column gap
+const CORNER = 10; // corner radius of an arrow's bends
 
 /**
- * The whole layout: the map's `width` and `height`, each card's `x`, `y` (top left) and `layer`, and
- * one `edge` per connection group with its SVG `path` (a cubic Bézier), the `label` point for its pill
- * and the `from` and `to` ids.
+ * The size a group's label pill is drawn at: 220 wide at most, and as tall as its lines (each may wrap).
+ * @param {{ connections?: { carries?: string }[] }} group
+ */
+function pillSize(group) {
+  const lines = (group.connections ?? []).map((c) => String(c.carries ?? ""));
+  if (lines.length === 0) return { w: LABEL_HALF_WIDTH * 2, h: LABEL_HALF_HEIGHT * 2 };
+  const rows = lines.reduce((n, t) => n + Math.max(1, Math.ceil((t.length * 6.4) / (LABEL_HALF_WIDTH * 2 - 24))), 0);
+  return { w: LABEL_HALF_WIDTH * 2, h: Math.ceil(rows * 16 + (lines.length - 1) * 5 + 14) };
+}
+
+/**
+ * The whole layout: the map's `width` and `height`, each card's `x`, `y` (top left), `layer` and
+ * `index` (place in its layer), and one `edge` per connection group with its SVG `path`, the polyline
+ * `points` it follows, the `label` point (centre) and `labelBox` (`w`, `h`) of its pill and the `from`
+ * and `to` ids.
  * @param {{ components: { id: string }[] }} map
- * @param {readonly { from: string, to: string }[]} groups connection groups, one per (from, to) pair
+ * @param {readonly { from: string, to: string, connections?: { carries?: string }[] }[]} groups connection groups, one per (from, to) pair
  */
 export function layout(map, groups) {
   const { width: W, height: H, gapX, gapY, pad } = SIZE;
   const ids = map.components.map((c) => c.id).sort(compare);
   const layer = layers(ids, groups);
   const rows = orderLayers(layer, groups);
-  const widest = Math.max(1, ...rows.map((r) => r.length));
-  const width = pad * 2 + widest * W + (widest - 1) * gapX;
-  const height = pad * 2 + rows.length * H + Math.max(0, rows.length - 1) * gapY;
+  const ncols = Math.max(1, ...rows.map((r) => r.length));
 
-  /** @type {Map<string, { x: number, y: number, layer: number, index: number }>} */
-  const cards = new Map();
+  // Columns: a row with fewer cards is centred on the grid, in whole columns.
+  /** @type {Map<string, { col: number, layer: number, index: number }>} */
+  const grid = new Map();
   rows.forEach((row, r) => {
-    const rowWidth = row.length * W + (row.length - 1) * gapX;
-    const x0 = (width - rowWidth) / 2;
-    row.forEach((id, i) => cards.set(id, { x: x0 + i * (W + gapX), y: pad + r * (H + gapY), layer: r, index: i }));
+    const off = Math.floor((ncols - row.length) / 2);
+    row.forEach((id, i) => grid.set(id, { col: off + i, layer: r, index: i }));
   });
-  const centre = (/** @type {string} */ id) => {
-    const c = /** @type {{ x: number, y: number }} */ (cards.get(id));
-    return { x: c.x + W / 2, y: c.y + H / 2 };
-  };
 
-  // Which side of each card an arrow leaves and enters by.
-  const sides = [...groups]
+  const routes = [...groups]
     .sort((a, b) => compare(a.from, b.from) || compare(a.to, b.to))
-    .filter((g) => cards.has(g.from) && cards.has(g.to) && g.from !== g.to)
-    .map((g) => {
-      const s = /** @type {{ layer: number, index: number }} */ (cards.get(g.from));
-      const t = /** @type {{ layer: number, index: number }} */ (cards.get(g.to));
-      const d = t.layer - s.layer;
-      const dir = centre(g.to).x < centre(g.from).x ? "left" : "right";
-      const away = dir === "left" ? "right" : "left";
-      /** @type {[Side, Side]} */
-      let ends;
-      if (d === 1) ends = ["bottom", "top"];
-      else if (d === -1) ends = ["top", "bottom"];
-      else if (d > 1) ends = [dir, "top"];
-      else if (d < -1) ends = [dir, "bottom"];
-      else if (Math.abs(t.index - s.index) === 1) ends = [dir, away];
-      else ends = ["top", "top"];
-      return { group: g, ends };
+    .filter((g) => grid.has(g.from) && grid.has(g.to) && g.from !== g.to)
+    .map((group, n) => {
+      const s = /** @type {{ col: number, layer: number }} */ (grid.get(group.from));
+      const t = /** @type {{ col: number, layer: number }} */ (grid.get(group.to));
+      // Drawn from the upper card to the lower one (same layer: both along the bottom); an arrow that
+      // runs upwards is that route reversed.
+      const up = t.layer < s.layer;
+      const [a, b] = up ? [t, s] : [s, t];
+      const upper = up ? group.to : group.from;
+      const lower = up ? group.from : group.to;
+      const long = b.layer - a.layer > 1;
+      // A long arrow crosses the layers between in the gap beside its lower card, on the side of its upper card.
+      const gap = !long ? -1 : b.col > a.col ? b.col : b.col + 1;
+      return { n, group, up, a, b, upper, lower, long, gap, size: pillSize(group) };
     });
 
-  // Spread the arrows that share a side of a card along it, ordered by where their other end is.
+  // Vertical lanes: the width of each gap between columns (0 is left of the first, ncols right of the last).
+  const lanesIn = Array.from({ length: ncols + 1 }, () => 0);
+  /** @type {Map<number, number>} */
+  const vlane = new Map();
+  for (const r of routes) if (r.long) vlane.set(r.n, lanesIn[r.gap] = (lanesIn[r.gap] ?? 0) + 1);
+  const gapWidth = lanesIn.map((k, g) => Math.max(g === 0 || g === ncols ? gapX / 2 : gapX, (k + 1) * VLANE));
+  const colX = [];
+  let x = pad + (gapWidth[0] ?? 0);
+  for (let c = 0; c < ncols; c++) {
+    colX.push(x);
+    x += W + (gapWidth[c + 1] ?? 0);
+  }
+  const width = x + pad;
+  const gapLeft = (/** @type {number} */ g) => (g === 0 ? pad : (colX[g - 1] ?? 0) + W);
+  const laneX = (/** @type {number} */ g, /** @type {number} */ k) => gapLeft(g) + (k * (gapWidth[g] ?? 0)) / ((lanesIn[g] ?? 0) + 1);
+
+  // Where each arrow meets its cards: spread along the side, ordered by where its other end is.
   /** @type {Map<string, { key: string, other: number }[]>} */
   const slots = new Map();
-  const slotKey = (/** @type {string} */ id, /** @type {Side} */ side) => `${id}\n${side}`;
-  sides.forEach(({ group, ends }, n) => {
-    for (const [end, id, other] of /** @type {const} */ ([[0, group.from, group.to], [1, group.to, group.from]])) {
-      const side = ends[end];
-      const vertical = side === "left" || side === "right";
-      const list = slots.get(slotKey(id, side)) ?? [];
-      list.push({ key: `${n}:${end}`, other: vertical ? centre(other).y : centre(other).x });
-      slots.set(slotKey(id, side), list);
-    }
-  });
-  /** @type {Map<string, { x: number, y: number }>} */
-  const anchors = new Map();
-  for (const [key, list] of slots) {
-    const [id, side] = /** @type {[string, Side]} */ (key.split("\n"));
-    const c = /** @type {{ x: number, y: number }} */ (cards.get(id));
-    list.sort((a, b) => a.other - b.other || compare(a.key, b.key));
-    list.forEach((s, i) => {
-      const f = (i + 1) / (list.length + 1);
-      const p =
-        side === "top" ? { x: c.x + W * f, y: c.y }
-        : side === "bottom" ? { x: c.x + W * f, y: c.y + H }
-        : side === "left" ? { x: c.x, y: c.y + H * f }
-        : { x: c.x + W, y: c.y + H * f };
-      anchors.set(s.key, p);
+  const cx = (/** @type {string} */ id) => (colX[/** @type {any} */ (grid.get(id)).col] ?? 0) + W / 2;
+  for (const r of routes) {
+    const ends = /** @type {const} */ ([
+      [r.upper, "bottom", r.lower, r.long ? laneX(r.gap, vlane.get(r.n) ?? 1) : cx(r.lower)],
+      [r.lower, r.a.layer === r.b.layer ? "bottom" : "top", r.upper, r.long ? laneX(r.gap, vlane.get(r.n) ?? 1) : cx(r.upper)],
+    ]);
+    ends.forEach(([id, side, , other], end) => {
+      const key = `${id}\n${side}`;
+      const list = slots.get(key) ?? [];
+      list.push({ key: `${r.n}:${end}`, other });
+      slots.set(key, list);
     });
   }
+  /** @type {Map<string, number>} */
+  const anchorX = new Map();
+  for (const [key, list] of slots) {
+    const id = /** @type {string} */ (key.split("\n")[0]);
+    list.sort((p, q) => p.other - q.other || compare(p.key, q.key));
+    list.forEach((s, i) => anchorX.set(s.key, (colX[/** @type {any} */ (grid.get(id)).col] ?? 0) + (W * (i + 1)) / (list.length + 1)));
+  }
 
-  const raw = sides.map(({ group, ends }, n) => {
-    const p0 = /** @type {{ x: number, y: number }} */ (anchors.get(`${n}:0`));
-    const p3 = /** @type {{ x: number, y: number }} */ (anchors.get(`${n}:1`));
-    const dist = Math.hypot(p3.x - p0.x, p3.y - p0.y);
-    const k = Math.min(220, Math.max(48, dist * 0.4));
-    const [n0, n1] = [NORMAL[ends[0]], NORMAL[ends[1]]];
-    const p1 = { x: p0.x + n0[0] * k, y: p0.y + n0[1] * k };
-    const p2 = { x: p3.x + n1[0] * k, y: p3.y + n1[1] * k };
-    const label = { x: (p0.x + 3 * p1.x + 3 * p2.x + p3.x) / 8, y: (p0.y + 3 * p1.y + 3 * p2.y + p3.y) / 8 };
-    return { group, points: [p0, p1, p2, p3], label };
+  // Horizontal runs: each lives in the channel under a layer, on a lane that no other run (or pill) touches.
+  /** @type {{ r: typeof routes[number], ch: number, x0: number, x1: number, pill: boolean, lane: number }[]} */
+  const runs = [];
+  for (const r of routes) {
+    const xu = /** @type {number} */ (anchorX.get(`${r.n}:0`));
+    const xl = /** @type {number} */ (anchorX.get(`${r.n}:1`));
+    if (!r.long) {
+      runs.push({ r, ch: r.a.layer, x0: xu, x1: xl, pill: true, lane: 0 });
+    } else {
+      const v = laneX(r.gap, vlane.get(r.n) ?? 1);
+      const first = { r, ch: r.a.layer, x0: xu, x1: v, pill: false, lane: 0 };
+      const last = { r, ch: r.b.layer - 1, x0: v, x1: xl, pill: false, lane: 0 };
+      (Math.abs(first.x1 - first.x0) > Math.abs(last.x1 - last.x0) ? first : last).pill = true;
+      runs.push(first, last);
+    }
+  }
+  const depth = rows.length;
+  /** @type {number[]} */
+  const channel = Array.from({ length: depth }, () => 0);
+  /** @type {number[][]} */
+  const laneHeights = Array.from({ length: depth }, () => /** @type {number[]} */ ([]));
+  for (let ch = 0; ch < depth; ch++) {
+    const mine = runs
+      .filter((u) => u.ch === ch)
+      .map((u) => {
+        const mid = (u.x0 + u.x1) / 2;
+        const lo = Math.min(u.x0, u.x1);
+        const hi = Math.max(u.x0, u.x1);
+        return { u, lo: u.pill ? Math.min(lo, mid - LABEL_HALF_WIDTH) : lo, hi: u.pill ? Math.max(hi, mid + LABEL_HALF_WIDTH) : hi };
+      })
+      .sort((p, q) => p.lo - q.lo || q.hi - p.hi || p.u.r.n - q.u.r.n);
+    /** @type {number[]} */
+    const ends = [];
+    for (const m of mine) {
+      let k = ends.findIndex((e) => e + 6 <= m.lo);
+      if (k < 0) k = ends.length;
+      ends[k] = m.hi;
+      m.u.lane = k;
+      const hs = /** @type {number[]} */ (laneHeights[ch]);
+      hs[k] = Math.max(hs[k] ?? 0, m.u.pill ? m.u.r.size.h : 0);
+    }
+    const total = (laneHeights[ch] ?? []).reduce((sum, h) => sum + Math.max(h, 4) + LANE_MARGIN, LANE_MARGIN);
+    channel[ch] = ch === depth - 1 && ends.length === 0 ? 0 : Math.max(gapY, total);
+  }
+  const rowY = [];
+  let y = pad;
+  for (let l = 0; l < depth; l++) {
+    rowY.push(y);
+    y += H + (channel[l] ?? 0);
+  }
+  const height = y + pad;
+  const laneY = (/** @type {number} */ ch, /** @type {number} */ k) => {
+    let top = (rowY[ch] ?? 0) + H + LANE_MARGIN;
+    const hs = laneHeights[ch] ?? [];
+    for (let i = 0; i < k; i++) top += Math.max(hs[i] ?? 0, 4) + LANE_MARGIN;
+    return top + Math.max(hs[k] ?? 0, 4) / 2;
+  };
+
+  // The arrows' points, and their pills.
+  const cards = new Map(
+    [...grid].map(([id, g]) => [id, { x: colX[g.col] ?? 0, y: rowY[g.layer] ?? 0, layer: g.layer, index: g.index }]),
+  );
+  const raw = routes.map((r) => {
+    const xu = /** @type {number} */ (anchorX.get(`${r.n}:0`));
+    const xl = /** @type {number} */ (anchorX.get(`${r.n}:1`));
+    const yu = (rowY[r.a.layer] ?? 0) + H;
+    const yl = r.a.layer === r.b.layer ? yu : (rowY[r.b.layer] ?? 0);
+    const mine = runs.filter((u) => u.r === r);
+    /** @type {{ x: number, y: number }[]} */
+    let pts;
+    if (!r.long) {
+      const yy = laneY(r.a.layer, mine[0]?.lane ?? 0);
+      pts = [{ x: xu, y: yu }, { x: xu, y: yy }, { x: xl, y: yy }, { x: xl, y: yl }];
+    } else {
+      const v = laneX(r.gap, vlane.get(r.n) ?? 1);
+      const y1 = laneY(r.a.layer, mine[0]?.lane ?? 0);
+      const y2 = laneY(r.b.layer - 1, mine[1]?.lane ?? 0);
+      pts = [{ x: xu, y: yu }, { x: xu, y: y1 }, { x: v, y: y1 }, { x: v, y: y2 }, { x: xl, y: y2 }, { x: xl, y: yl }];
+    }
+    const run = /** @type {typeof runs[number]} */ (mine.find((u) => u.pill));
+    const ry = laneY(run.ch, run.lane);
+    const label = { x: (run.x0 + run.x1) / 2, y: ry };
+    if (r.up) pts.reverse();
+    return { group: r.group, points: pts, label, size: r.size };
   });
 
-  separateLabels(raw.map((e) => e.label));
-
-  // Arrows that bulge past the cards (long spans, arcs over a layer) and their pills get room: the
-  // whole drawing is moved and grown so that nothing falls outside it.
-  const xs = [0, width];
-  const ys = [0, height];
+  // Pills near the edge may reach past the cards: the drawing is moved and grown so nothing falls outside.
+  let minX = 0;
+  let maxX = width;
   for (const e of raw) {
-    for (const p of e.points) xs.push(p.x - pad / 2, p.x + pad / 2), ys.push(p.y - pad / 2, p.y + pad / 2);
-    xs.push(e.label.x - LABEL_HALF_WIDTH, e.label.x + LABEL_HALF_WIDTH);
-    ys.push(e.label.y - LABEL_HALF_HEIGHT, e.label.y + LABEL_HALF_HEIGHT);
+    minX = Math.min(minX, e.label.x - e.size.w / 2 - 4);
+    maxX = Math.max(maxX, e.label.x + e.size.w / 2 + 4);
   }
-  const dx = -Math.min(...xs);
-  const dy = -Math.min(...ys);
+  const dx = -minX;
   const round = (/** @type {number} */ n) => Math.round(n * 10) / 10;
-  const pt = (/** @type {{ x: number, y: number }} */ p) => `${round(p.x + dx)},${round(p.y + dy)}`;
-  for (const c of cards.values()) (c.x = round(c.x + dx)), (c.y = round(c.y + dy));
-  const edges = raw.map(({ group, points: [p0, p1, p2, p3], label }) => ({
-    from: group.from,
-    to: group.to,
-    path: `M${pt(/** @type {any} */ (p0))} C${pt(/** @type {any} */ (p1))} ${pt(/** @type {any} */ (p2))} ${pt(/** @type {any} */ (p3))}`,
-    label: { x: round(label.x + dx), y: round(label.y + dy) },
-  }));
-  return { width: round(Math.max(...xs) + dx), height: round(Math.max(...ys) + dy), cards, edges };
+  for (const c of cards.values()) (c.x = round(c.x + dx)), (c.y = round(c.y));
+  const edges = raw.map(({ group, points, label, size }) => {
+    const shown = dedupe(points.map((p) => ({ x: round(p.x + dx), y: round(p.y) })));
+    return {
+      from: group.from,
+      to: group.to,
+      path: rounded(shown),
+      points: shown,
+      label: { x: round(label.x + dx), y: round(label.y) },
+      labelBox: size,
+    };
+  });
+  return { width: round(maxX + dx), height: round(height), cards, edges };
 }
 
-/** Half the widest a label pill is drawn (its max-width in style.css), so pills near the edge stay inside. */
-export const LABEL_HALF_WIDTH = 110;
-/** Half the height a pill is given when pills are kept apart (room for two lines of text). */
-export const LABEL_HALF_HEIGHT = 22;
+/** @param {{ x: number, y: number }[]} pts */
+function dedupe(pts) {
+  /** @type {{ x: number, y: number }[]} */
+  const out = [];
+  for (const p of pts) {
+    const q = out[out.length - 1];
+    if (q && q.x === p.x && q.y === p.y) continue;
+    out.push(p);
+  }
+  return out;
+}
 
 /**
- * Moves pills up or down until no two overlap: arrows that run close together put their pills on the
- * same spot. Pills are taken as `2 * LABEL_HALF_WIDTH` wide, so only pills that could touch are moved.
+ * An SVG path through the points with each bend rounded (the radius shrinks on short runs).
+ * @param {{ x: number, y: number }[]} pts
+ */
+function rounded(pts) {
+  const f = (/** @type {number} */ n) => Math.round(n * 10) / 10;
+  const first = /** @type {{ x: number, y: number }} */ (pts[0]);
+  let d = `M${f(first.x)},${f(first.y)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const p = /** @type {{ x: number, y: number }} */ (pts[i]);
+    const prev = /** @type {{ x: number, y: number }} */ (pts[i - 1]);
+    const next = pts[i + 1];
+    if (!next) {
+      d += ` L${f(p.x)},${f(p.y)}`;
+      break;
+    }
+    const l1 = Math.hypot(p.x - prev.x, p.y - prev.y);
+    const l2 = Math.hypot(next.x - p.x, next.y - p.y);
+    const r = Math.min(CORNER, l1 / 2, l2 / 2);
+    const a = { x: p.x - ((p.x - prev.x) / l1) * r, y: p.y - ((p.y - prev.y) / l1) * r };
+    const b = { x: p.x + ((next.x - p.x) / l2) * r, y: p.y + ((next.y - p.y) / l2) * r };
+    d += ` L${f(a.x)},${f(a.y)} Q${f(p.x)},${f(p.y)} ${f(b.x)},${f(b.y)}`;
+  }
+  return d;
+}
+
+/**
+ * Moves pills up or down until no two overlap. The layout above keeps its pills apart by giving each
+ * its own lane, so it no longer needs this; it is kept for callers that place pills by hand.
  * Deterministic: it works in the order given and moves the later pill first. Changes the points in place.
  * @param {{ x: number, y: number }[]} labels
  */
