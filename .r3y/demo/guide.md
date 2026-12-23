@@ -33,7 +33,7 @@ You need the .NET SDK (8 or later), your Mavlas clone, and Claude calls.
 
 ## What the checks save
 
-Each check saves a Chrome screenshot into `R3Y_OUT`, tagged by file name to its criterion: `c6-overview.png` (the whole map), `c7-service.png` (one service opened), `c8-call-path.png` (one behaviour with its cited code and tests). They need Chrome or Chromium (set `CHROME` to its path).
+Each check saves a Chrome screenshot into `R3Y_OUT`, tagged by file name to its criterion: `c6-overview.png` (the whole map), `c7-service.png` (one service opened), `c8-call-path.png` (one behaviour with its cited code and tests). They need Chrome or Chromium (set `CHROME` to its path). Without `CHROME`, `tools/demo/mavlas-shots.mjs` looks for Chrome or Edge under Program Files, Program Files (x86) and LocalAppData on Windows, then the usual Mac and Linux Chrome/Chromium paths.
 
 ## No check can judge
 
