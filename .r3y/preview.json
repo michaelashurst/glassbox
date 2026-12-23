@@ -14,17 +14,25 @@
     ]
   },
   "checks": [
-    { "name": "c6 Mavlas map overview", "argv": ["node", "tools/demo/mavlas-shots.mjs", "overview"], "live": true, "minutes": 1 },
-    { "name": "c7 Mavlas service opened", "argv": ["node", "tools/demo/mavlas-shots.mjs", "service"], "live": true, "minutes": 1 },
-    { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 1 }
+    { "name": "c1 diff names components", "argv": ["node", "tools/demo/diff-demo.mjs", "c1"], "expect": "exit code: 1" },
+    { "name": "c2 diff first line", "argv": ["node", "tools/demo/diff-demo.mjs", "c2"], "expect": "4 components changed" },
+    { "name": "c3 diff behaviours", "argv": ["node", "tools/demo/diff-demo.mjs", "c3"], "expect": "unverified → verified" },
+    { "name": "c4 diff inputs, outputs, connections", "argv": ["node", "tools/demo/diff-demo.mjs", "c4"], "expect": "Connections" },
+    { "name": "c5 diff exit codes 0 and 1", "argv": ["node", "tools/demo/diff-demo.mjs", "c5"], "expect": "No changes" },
+    { "name": "c6 diff missing or broken map exits 2", "argv": ["node", "tools/demo/diff-demo.mjs", "c6"], "expect": "exit code: 2" },
+    { "name": "c7 diff help and README", "argv": ["node", "tools/demo/diff-demo.mjs", "c7"], "expect": "diff <old> <new>" }
   ],
   "run": {
-    "commands": [["pnpm", "glassbox"]],
+    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"]],
     "minutes": 10,
-    "health": [{ "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" }]
+    "health": [
+      { "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" },
+      { "argv": ["pnpm", "glassbox", "diff", "packages/glassbox/test/fixtures/diff/old.yaml", "packages/glassbox/test/fixtures/diff/old.yaml"], "expect": "No changes" }
+    ]
   },
   "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**"] },
   "steps": [
+    "Run `pnpm run demo:diff all`: glassbox diff on the fixture maps, with each exit code shown (1 differ, 0 identical, 2 missing or broken)",
     "Open Map: the overview of Mavlas's components (saved map, no crawl or model call)",
     "Click one component: its behaviours open beside the map",
     "Click a behaviour: the C# code and the tests it cites show with their files and lines",

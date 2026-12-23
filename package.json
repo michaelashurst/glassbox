@@ -18,6 +18,7 @@
     "trial:dotnet:report": "node tools/claude-trial/dotnet-report.mjs --solution services/Mavlas.slnx .trial/mavlas",
     "trial:dotnet:save": "node tools/demo/mavlas.mjs save",
     "demo:mavlas": "node tools/demo/mavlas.mjs setup",
+    "demo:diff": "node tools/demo/diff-demo.mjs",
     "trial:claude:check":"node tools/claude-trial/check.mjs docs/research/map-approach/crawler-trial"
   },
   "dependencies": {

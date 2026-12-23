@@ -1,4 +1,20 @@
-# Demo guide: glassbox on a .NET solution (Mavlas)
+# Demo guide: glassbox diff, and glassbox on a .NET solution (Mavlas)
+
+## glassbox diff (Epic 13)
+
+Run `pnpm run demo:diff all` (or `c1` … `c7` one at a time). It runs `glassbox diff` on `packages/glassbox/test/fixtures/diff/old.yaml` and `new.yaml`, prints each output with its `exit code: N`, and saves transcripts (`c1-components.txt` … `c7-readme.txt`) into `R3Y_OUT` (default `.trial/diff-demo`). It needs no server and no model call; each check fails if the output is not as promised.
+
+- c1: `+ Sign-in`, `− Cache`, and `Query strings` / `URL tools` listed as changed, each by name.
+- c2: first line `glassbox diff  1111111 → 2222222   4 components changed · 1 unchanged · 3 connections changed`.
+- c3: behaviours added, removed, reworded (old → new), and `unverified → verified`.
+- c4: `+ input`, `~ input`, `− output` and a `Connections` section (added, removed, changed).
+- c5: identical maps print `No changes`, exit code 0; differing maps exit code 1.
+- c6: a missing map and a broken map (the README passed as a map) each print one line naming the file, exit code 2.
+- c7: `glassbox --help` lists `diff <old> <new>`; the README's diff section has an example.
+
+Known wording gap: the `--help` text says "components and behaviours" and does not mention inputs, outputs or connections.
+
+# Mavlas map viewer (earlier demo)
 
 ## What the demo shows
 
