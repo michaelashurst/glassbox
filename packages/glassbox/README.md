@@ -248,6 +248,34 @@ A test that verifies nothing stated opens at `#/t/<test id>`: the test's name, f
 
 The page is plain browser modules, CSS and HTML, with no framework, web font or dependency: [`viewer/app.js`](viewer/app.js) draws it, [`viewer/style.css`](viewer/style.css) styles it, and the logic is in [`viewer/lib/`](viewer/lib/): counts, connection groups, gaps, routes and the panels' contents in `model.js`, the code colouring in `code.js`, and the layout in `layout.js`. `test/viewer.test.ts` tests the logic. `test/viewer-page.test.ts` and `test/viewer-detail-page.test.ts` run `app.js` on a small stand-in for the DOM ([`test/fake-dom.ts`](test/fake-dom.ts)) with `/code` answered from a table; the second covers, on the geometry fixture, the failing, skipped, changed-code and code-unavailable states ufo has none of. On ufo, `test/ufo.test.ts` checks that the layout and gaps list cover every component, connection, gap and unassigned file in its map, that Query strings' panel lists its behaviours from map.yaml with the prototype-keys one first and unverified, and that every behaviour's detail loads: each cited ref's code reads from the working copy unchanged, and each test or group is found in the map's tests.
 
+## glassbox diff &lt;old&gt; &lt;new&gt;
+
+Lists the components and behaviours that changed between two maps. Each argument is a map.yaml, or a folder holding `.glassbox/map.yaml`. Components and behaviours are matched by `id`, never by text, and the output is sorted by id, so the same two maps always give the same text. Only a component's name, summary and behaviours are compared; the generator, the tests, the unassigned files and the gaps are ignored, and the commits show only in the first line.
+
+```
+pnpm glassbox diff packages/glassbox/test/fixtures/diff/old.yaml packages/glassbox/test/fixtures/diff/new.yaml
+```
+
+```
+glassbox diff  1111111 → 2222222   4 components changed · 1 unchanged
+
++ Sign-in   (auth)
+
+− Cache   (cache)
+
+Query strings
+  ~ behaviour  Drops the special keys __proto__ and constructor.   unverified → verified
+  ~ behaviour  Reads the query of a URL. → Reads the query of a full URL as a decoded object.
+  + behaviour  Reads ; as a separator as well as &.   unverified
+  − behaviour  Writes an object as a query string.   unverified
+
+URL tools
+  ~ name  URL helpers → URL tools
+  ~ summary  Joins and cleans URLs. → Joins, cleans and compares URLs.
+```
+
+`+` and `−` mark a component or behaviour added or removed; `~` marks one whose name, summary, wording or status changed, with the old and the new. Behaviour text is cut to one line. Maps that are alike print `No changes` and exit 0; maps that differ exit 1; a map that is missing or broken prints one `glassbox: <file>: <why>` line and exits 2. The logic is in [`src/diff/`](src/diff/) (`diffMaps` gives the structured result, `format.ts` the text) and `test/diff.test.ts` runs it on [`test/fixtures/diff`](test/fixtures/diff/).
+
 ## Tests
 
 `pnpm test` at the top of the repository runs them, with the research scripts' tests. To run one file, give its path from the top of the repository, such as `pnpm test tools/claude-trial/check.test.mjs` or `pnpm test packages/glassbox/test/map.test.ts`. `test/viewer-layout-overlap.test.ts` checks the Map layout: no card overlaps a card, no label pill overlaps a card or pill, and no arrow crosses a card. It runs on a dense synthetic map always, and on Mavlas's real map only when `.trial/mavlas/.glassbox/map.yaml` exists (restore it with `node tools/demo/mavlas.mjs setup`). Below 1100px wide the Map page shows the stacked list instead of the drawing. `test/ufo.test.ts` also runs `glassbox map` on ufo with the Claude trial's [`output.json`](../../docs/research/map-approach/claude-trial/output.json) as the claims, after its test run: the map validates against map.schema.json, a second run gives byte-identical map.yaml and map-log.json, every source file is placed once, and every component, behaviour, code citation and test link of output.json that the map doesn't hold has a `dropped` entry in the log. It checks the crawl of unjs/ufo at `f06c800` against the crawler trial's [`modules.json`, `call-graph.json` and `boundary.json`](../../docs/research/map-approach/crawler-trial/) (71 declarations; 277 edges, 133 of them between ufo's own declarations and 9 unresolved; 60 public exports), and its clusters against [`docs/research/map-approach/clusters/`](../../docs/research/map-approach/clusters/); it runs only when ufo is cloned in `.trial/ufo`. Its test-results check (a second crawl giving byte-identical test-results.json, 489 tests, statuses as in the trial's [`vitest-results.json`](../../docs/research/map-approach/crawler-trial/vitest-results.json), 2 `#2` ids; 69 of 71 declarations covered, all but `src/punycode.ts#s` and `src/url.ts#createURL`, as in the trial's [`checks.json`](../../docs/research/map-approach/crawler-trial/checks.json); no anonymous function a test ran left outside a declaration; `$URL › constructor errors › null throw` covering only `$URL`'s declarations) runs the Vitest the crawl finds from ufo: ufo's own once its dependencies are installed, else this workspace's (the clone sits inside it):

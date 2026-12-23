@@ -6,11 +6,13 @@
 //                                          facts.json, test-results.json and a claims file
 //   glassbox view [repo] [--port n] [--no-open]
 //                                          serve the viewer for <repo>/.glassbox/map.yaml on 127.0.0.1
+//   glassbox diff <old> <new>              list what changed between two map.yaml files
 //   glassbox tools <repo>                  the query functions as an MCP server on stdio
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
+import { diffCommand } from "./diff/command.ts";
 import { CrawlInputError, pickDotnetEntry } from "./dotnet.ts";
 import { dotnetTestsToFile } from "./dotnet-tests.ts";
 import { OwnershipError } from "./map/assemble.ts";
@@ -29,6 +31,7 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox map <repo> --claims <file>
        glassbox map <repo> --claude [--group-only] [--jobs n]
        glassbox view [repo] [--port n] [--no-open]
+       glassbox diff <old> <new>
        glassbox tools <repo>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
@@ -54,6 +57,11 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
   --port n       view only: the port (default 4400, or any free one when that is taken)
   --no-open      view only: print the URL, don't open the browser
   --share        view only: answer to any host name (for a viewer reached through a sharing link)
+  diff <old> <new>
+                 list the components and behaviours that changed between two maps, each a map.yaml or a
+                 folder holding .glassbox/map.yaml. Exit 0 and "No changes" when alike, 1 when they
+                 differ, 2 when a map is missing or broken. For example:
+                   glassbox diff main/.glassbox/map.yaml .glassbox/map.yaml
   tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
                  get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
                  for a client such as Claude Code (run crawl first)
@@ -81,6 +89,7 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   }
   if (command === "map") return map(rest, out, err, sync);
   if (command === "view") return viewCommand(rest, out, err);
+  if (command === "diff") return diffCommand(rest, out, err);
   if (command === "tools") return toolsCommand(rest, USAGE, err);
   const flags: string[] = [];
   const positional: string[] = [];
