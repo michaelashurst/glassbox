@@ -12,6 +12,17 @@ Run `pnpm run demo:diff all` (or `c1` … `c7` one at a time). It runs `glassbox
 - c6: a missing map and a broken map (the README passed as a map) each print one line naming the file, exit code 2.
 - c7: `glassbox --help` lists `diff <old> <new>`; the README's diff section has an example.
 
+Show:
+- run: pnpm run demo:diff c1
+- run: pnpm run demo:diff c2
+- run: pnpm run demo:diff c3
+- run: pnpm run demo:diff c4
+- run: pnpm run demo:diff c5
+- run: pnpm run demo:diff c6
+- run: pnpm run demo:diff c7
+
+Live demo: nothing new, because diff prints in a terminal.
+
 Known wording gap: the `--help` text says "components and behaviours" and does not mention inputs, outputs or connections.
 
 # Mavlas map viewer (earlier demo)
