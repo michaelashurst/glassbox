@@ -19,7 +19,7 @@
     { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 2 }
   ],
   "run": {
-    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"]],
+    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"], ["pnpm", "--dir", "packages/glassbox", "test", "test/skill.test.ts"]],
     "minutes": 10,
     "health": [
       { "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" },
