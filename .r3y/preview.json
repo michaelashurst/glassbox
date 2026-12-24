@@ -19,14 +19,14 @@
     { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 2 }
   ],
   "run": {
-    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"]],
+    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"], ["pnpm", "--dir", "packages/glassbox", "test", "test/skill.test.ts"]],
     "minutes": 10,
     "health": [
       { "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" },
       { "argv": ["pnpm", "glassbox", "diff", "packages/glassbox/test/fixtures/diff/old.yaml", "packages/glassbox/test/fixtures/diff/old.yaml"], "expect": "No changes" }
     ]
   },
-  "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**"] },
+  "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**", "packages/glassbox/skill/**"] },
   "steps": [
     "Run `pnpm run demo:diff all`: glassbox diff on the fixture maps, with each exit code shown (1 differ, 0 identical, 2 missing or broken)",
     "Open Map: the overview of Mavlas's components (saved map, no crawl or model call)",
