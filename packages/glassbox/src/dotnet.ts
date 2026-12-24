@@ -52,11 +52,18 @@ const NEEDS_SDK = "glassbox: reading C# needs the .NET SDK (8 or later), and `do
 
 /** Throws a `CrawlInputError` that says the .NET SDK is needed, when `dotnet` is missing or has no SDK of 8 or later. */
 export function requireDotnetSdk(): void {
+  if (sdkChecked) return;
   const r = spawnSync("dotnet", ["--list-sdks"], { encoding: "utf8" });
   if (r.error || r.status !== 0) throw new CrawlInputError(NEEDS_SDK);
   const majors = r.stdout.split(/\r?\n/).map((l) => Number.parseInt(l.trim(), 10)).filter((n) => Number.isFinite(n));
   if (!majors.some((m) => m >= MIN_SDK)) throw new CrawlInputError(NEEDS_SDK);
+  sdkChecked = true;
 }
+
+// A passed SDK check is kept for the process, and once the helper has been built by a run, later span reads skip the build step:
+// a page that cites many files would otherwise pay `dotnet --list-sdks` and a build check for each one.
+let sdkChecked = false;
+let helperBuilt = false;
 
 /** An HTTP endpoint of an ASP.NET project: a controller action or a minimal-API `Map{Get,Post,Put,Delete,Patch}`. */
 export interface EndpointFact {
@@ -143,7 +150,7 @@ export function readDotnetSpans(repo: string, file: string): DotnetSpans | undef
   if (hit && hit.stamp === stamp) return hit.spans;
 
   requireDotnetSdk();
-  const r = spawnSync("dotnet", ["run", "-c", "Release", "--project", helperProject, "--", "--spans", path.resolve(repo), file], {
+  const r = spawnSync("dotnet", ["run", "-c", "Release", ...(helperBuilt ? ["--no-build"] : []), "--project", helperProject, "--", "--spans", path.resolve(repo), file], {
     cwd: helperProject,
     encoding: "utf8",
     maxBuffer: 256 * 1024 * 1024,
@@ -154,6 +161,7 @@ export function readDotnetSpans(repo: string, file: string): DotnetSpans | undef
     const detail = r.error ? r.error.message : `${r.stdout.trim()}\n${r.stderr.trim()}`.trim().split(/\r?\n/).slice(-10).join("\n");
     throw new Error(`the C# reader failed (exit ${r.status}):\n${detail}`);
   }
+  helperBuilt = true;
   const out = JSON.parse(line) as HelperOutput;
   const f = out.files[0];
   const spans = f ? { file: { lines: f.lines, ref: f.ref }, declarations: out.declarations } : undefined;

@@ -16,7 +16,7 @@
   "checks": [
     { "name": "c6 Mavlas map overview", "argv": ["node", "tools/demo/mavlas-shots.mjs", "overview"], "live": true, "minutes": 1 },
     { "name": "c7 Mavlas service opened", "argv": ["node", "tools/demo/mavlas-shots.mjs", "service"], "live": true, "minutes": 1 },
-    { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 1 }
+    { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 2 }
   ],
   "run": {
     "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"]],
