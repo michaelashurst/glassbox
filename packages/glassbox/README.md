@@ -252,6 +252,8 @@ The page is plain browser modules, CSS and HTML, with no framework, web font or 
 
 Lists the components and behaviours that changed between two maps. Each argument is a map.yaml, or a folder holding `.glassbox/map.yaml`. Components and behaviours are matched by `id`, never by text, and the output is sorted by id, so the same two maps always give the same text. Only a component's name, summary, code, inputs, outputs and behaviours, and the connections, are compared; the generator, the tests, the unassigned files and the gaps are ignored, and the commits show only in the first line.
 
+`glassbox --help` prints the usage text in [`src/main.ts`](src/main.ts), one line per command. When a change widens what a command does, its usage line and the first sentence of its section here are updated with it. The diff usage line still says only "components and behaviours", though diff also compares inputs, outputs and connections.
+
 ```
 pnpm glassbox diff packages/glassbox/test/fixtures/diff/old.yaml packages/glassbox/test/fixtures/diff/new.yaml
 ```
