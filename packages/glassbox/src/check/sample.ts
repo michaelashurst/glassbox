@@ -103,7 +103,7 @@ export function buildSheet(map: GlassboxMap, o: SheetOptions): Sheet {
     `- map.yaml sha256: ${createHash("sha256").update(o.mapText).digest("hex")}`,
     `- behaviours on this sheet: ${picked.length} of ${all.length}`,
   ];
-  if (o.size >= all.length) {
+  if (o.size > all.length) {
     lines.push("", `Note: ${o.size} behaviours were asked for but the map has only ${all.length}, so every behaviour is on this sheet.`);
   }
   lines.push(

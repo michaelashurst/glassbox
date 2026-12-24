@@ -2,6 +2,7 @@
 // Exit 0 when written; 2 for bad usage or a map that is missing or broken.
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { parseDocument } from "yaml";
 import { parseMapText, validateMap } from "../map/map.ts";
 import { DEFAULT_SEED, DEFAULT_SIZE, buildSheet } from "./sample.ts";
 
@@ -47,14 +48,16 @@ export function checkSampleCommand(args: string[], out: (s: string) => void, err
   const mapText = readFileSync(mapFile, "utf8");
   let map;
   try {
+    const doc = parseDocument(mapText);
+    if (doc.errors.length > 0) throw new Error(`not YAML: ${doc.errors.map((e) => e.message).join("; ")}`);
+    const problems = validateMap(doc.toJS());
+    if (problems.length > 0) {
+      err(`glassbox: ${mapFile}: does not fit map.schema.json: ${one(problems.join("; "))}`);
+      return 2;
+    }
     map = parseMapText(mapText);
   } catch (e) {
     err(`glassbox: ${mapFile}: ${one((e as Error).message)}`);
-    return 2;
-  }
-  const problems = validateMap(map);
-  if (problems.length > 0) {
-    err(`glassbox: ${mapFile}: does not fit map.schema.json: ${one(problems.join("; "))}`);
     return 2;
   }
   const sheet = buildSheet(map, { repo, mapText, seed: seed ?? DEFAULT_SEED, size: size ?? DEFAULT_SIZE });
