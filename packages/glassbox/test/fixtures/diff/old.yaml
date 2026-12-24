@@ -1,0 +1,114 @@
+glassbox: 1
+repo: shop
+commit: 1111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+generator:
+  crawler: glassbox 0.1.0 (typescript 6.0.2, vitest 5.1.2)
+  model: claude-opus-5-5
+  prompt: 5f137275d5287f28
+components:
+  - id: cache
+    name: Cache
+    summary: Keeps recent answers in memory.
+    code:
+      - src/cache.ts#get@aaaaaa
+    inputs: []
+    outputs: []
+    behaviours:
+      - id: cache/returns-a-kept-answer
+        text: Returns an answer kept earlier.
+        evidence:
+          - src/cache.ts#get@aaaaaa
+        verified_by: []
+        status: unverified
+  - id: query
+    name: Query strings
+    summary: Reads and writes the query part of a URL.
+    code:
+      - src/query.ts#parse@bbbbbb
+      - src/query.ts#stringify@bbbbb1
+    inputs:
+      - id: query-string
+        name: Query string
+        type: string
+        evidence:
+          - src/query.ts#parse@bbbbbb
+    outputs:
+      - id: query-text
+        name: Encoded query string
+        type: string
+        evidence:
+          - src/query.ts#stringify@bbbbb1
+    behaviours:
+      - id: query/drops-special-keys
+        text: Drops the special keys __proto__ and constructor.
+        evidence:
+          - src/query.ts#parse@bbbbbb
+        verified_by: []
+        status: unverified
+      - id: query/keeps-order
+        text: Keeps keys in the order they were written.
+        evidence:
+          - src/query.ts#parse@bbbbb2
+        verified_by: []
+        status: unverified
+      - id: query/skips-empty-pairs
+        text: Skips empty pairs such as a lone &.
+        evidence:
+          - src/query.ts#parse@bbbbbb
+        verified_by:
+          - test/query.test.ts::parse › empty pairs
+        status: verified
+      - id: query/reads-a-url-query
+        text: Reads the query of a URL.
+        evidence:
+          - src/query.ts#parse@bbbbbb
+        verified_by: []
+        status: unverified
+      - id: query/writes-a-query
+        text: Writes an object as a query string.
+        evidence:
+          - src/query.ts#stringify@bbbbb1
+        verified_by: []
+        status: unverified
+  - id: stable
+    name: Stable
+    summary: Never changes.
+    code:
+      - src/stable.ts#same@cccccc
+    inputs: []
+    outputs: []
+    behaviours:
+      - id: stable/stays-put
+        text: Stays put.
+        evidence:
+          - src/stable.ts#same@cccccc
+        verified_by: []
+        status: unverified
+  - id: urls
+    name: URL helpers
+    summary: Joins and cleans URLs.
+    code:
+      - src/url.ts#join@dddddd
+    inputs: []
+    outputs: []
+    behaviours: []
+connections:
+  - id: cache--query--read
+    from: cache
+    to: query
+    carries: Answers kept for a query
+    type: string
+    kind: call
+    evidence:
+      - src/cache.ts#get@aaaaaa
+  - id: query--urls--parse
+    from: query
+    to: urls
+    carries: The query part of a URL
+    type: string
+    kind: call
+    evidence:
+      - src/query.ts#parse@bbbbbb
+tests: []
+unassigned: []
+gaps: []
