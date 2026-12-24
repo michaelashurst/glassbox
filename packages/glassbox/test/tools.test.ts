@@ -48,7 +48,7 @@ describe("glassbox tools", () => {
 
   it("offers each query as a tool with a description and an input schema (proves c1)", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name)).toEqual(["list_clusters", "list_entry_points", "cluster", "list_components", "component", "get_declaration", "callers", "callees", "tests_for", "code"]);
+    expect(tools.map((t) => t.name)).toEqual(["list_clusters", "list_entry_points", "cluster", "list_components", "component", "tests_covering", "list_gaps", "get_declaration", "callers", "callees", "tests_for", "code"]);
     for (const t of tools) {
       expect(t.description?.length).toBeGreaterThan(10);
       expect(t.inputSchema.type).toBe("object");
@@ -203,6 +203,72 @@ describe("glassbox tools", () => {
       expect(bad.isError).toBe(true);
       expect(bad.value.error).toContain("glassbox map");
       expect(call(copyWithMap("code"), "list_clusters").value).toEqual(direct.list_clusters());
+    });
+
+    const withTestsAndGaps = (commit: string): GlassboxMap => ({
+      ...mapAt(commit),
+      tests: [
+        { id: "t.test.ts::a › b", file: "t.test.ts", name: "a › b", status: "passed", verifies: ["points/default-y"], covers: ["src/point.ts#make@aaaaaa"] },
+        { id: "t.test.ts::c", file: "t.test.ts", name: "c", status: "failed", verifies: [], covers: ["src/point.ts#make@aaaaaa"], coverage: "per-class" },
+      ],
+      gaps: [
+        { kind: "unverified-behaviour", ref: "points/other", note: "no test" },
+        { kind: "open-question", note: "why?" },
+      ],
+    });
+
+    it("lists the tests covering a function by full ref, path#symbol or name, with a weaker-link note for per-class (proves c1, c2)", () => {
+      const dir = copyWithMap("covering");
+      writeMap(path.join(dir, ".glassbox", "map.yaml"), withTestsAndGaps("abc1234"));
+      const full = call(dir, "tests_covering", { symbol: "src/point.ts#make@aaaaaa" });
+      expect(full.isError).toBe(false);
+      expect(full.value.tests).toHaveLength(2);
+      const first = full.value.tests.find((t: { id: string }) => t.id === "t.test.ts::a › b");
+      expect(first).toMatchObject({ file: "t.test.ts", name: "a › b", status: "passed", verifies: ["points/default-y"], coverage: null });
+      expect(first.note).toBeUndefined();
+      const weak = full.value.tests.find((t: { id: string }) => t.id === "t.test.ts::c");
+      expect(weak.coverage).toBe("per-class");
+      expect(weak.note).toContain("weaker");
+      expect(call(dir, "tests_covering", { symbol: "src/point.ts#make@bbbbbb" }).value.tests).toHaveLength(2);
+      expect(call(dir, "tests_covering", { symbol: "src/point.ts#make" }).value.tests).toHaveLength(2);
+      expect(call(dir, "tests_covering", { symbol: "make" }).value.tests).toHaveLength(2);
+      expect(call(dir, "tests_covering", { symbol: "src/other.ts#make" }).value.tests).toHaveLength(0);
+    });
+
+    it("answers an empty list with a note when no test covers the function", () => {
+      const dir = copyWithMap("covering-none");
+      writeMap(path.join(dir, ".glassbox", "map.yaml"), withTestsAndGaps("abc1234"));
+      const r = call(dir, "tests_covering", { symbol: "nothing" });
+      expect(r.isError).toBe(false);
+      expect(r.value.tests).toEqual([]);
+      expect(r.value.note).toContain("nothing");
+    });
+
+    it("lists the gaps, optionally of one kind, and rejects an unknown kind (proves c3)", () => {
+      const dir = copyWithMap("gaps");
+      writeMap(path.join(dir, ".glassbox", "map.yaml"), withTestsAndGaps("abc1234"));
+      const all = call(dir, "list_gaps");
+      expect(all.value.gaps).toHaveLength(2);
+      expect(all.value.gaps).toContainEqual({ kind: "unverified-behaviour", ref: "points/other", note: "no test" });
+      expect(call(dir, "list_gaps", { kind: "open-question" }).value.gaps).toEqual([{ kind: "open-question", ref: null, note: "why?" }]);
+      expect(call(dir, "list_gaps", { kind: "stale-evidence" }).value.gaps).toEqual([]);
+      const bad = call(dir, "list_gaps", { kind: "nope" });
+      expect(bad.isError).toBe(true);
+      expect(bad.value.error).toContain("open-question");
+    });
+
+    it("gives the map's commit and a stale warning with both new tools (proves c4)", () => {
+      const dir = copyWithMap("new-git");
+      const git = (...a: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd: dir, stdio: "ignore" });
+      git("init");
+      git("add", "-A");
+      git("commit", "-m", "x", "--no-gpg-sign");
+      writeMap(path.join(dir, ".glassbox", "map.yaml"), withTestsAndGaps("abc1234"));
+      for (const r of [call(dir, "tests_covering", { symbol: "make" }), call(dir, "list_gaps")]) {
+        expect(r.value.map.commit).toBe("abc1234");
+        expect(r.value.map.stale).toBe(true);
+        expect(r.value.map.warning).toContain("Rebuild with glassbox map");
+      }
     });
 
     it("serves the map tools over stdio, reading the map on each call", async () => {
