@@ -6,7 +6,7 @@ import { main } from "../src/main.ts";
 import { TOOLS } from "../src/tools/server.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const skill = readFileSync(path.join(here, "..", "skill", "glassbox", "SKILL.md"), "utf8");
+const skill = readFileSync(path.join(here, "..", "skill", "glassbox", "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
 
 const usage: string[] = [];
 main(["--help"], (s) => usage.push(s));
