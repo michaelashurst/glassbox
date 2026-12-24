@@ -11,10 +11,12 @@ import type { CallToolResult, Tool } from "@modelcontextprotocol/sdk/types.js";
 import { openCrawl } from "../query/index.ts";
 import type { Crawl } from "../query/index.ts";
 import { headCommit } from "../git.ts";
-import type { GlassboxMap } from "../map/map.ts";
+import type { GapKind, GlassboxMap } from "../map/map.ts";
 import { version } from "../version.ts";
 import { CodeGoneError, parseRef, readCitedCode } from "../view/code.ts";
 import { loadMap } from "../view/server.ts";
+
+const GAP_KINDS: readonly GapKind[] = ["unverified-behaviour", "test-verifies-nothing-stated", "uncovered-code", "stale-evidence", "open-question"];
 
 const refProp = {
   type: "string",
@@ -141,6 +143,66 @@ export const TOOLS: ToolDef[] = [
             })),
           },
         };
+      }),
+  },
+  {
+    tool: {
+      name: "tests_covering",
+      description:
+        "The tests of the saved map whose coverage includes a function (map.tests[].covers), each with its status and the behaviours it verifies. " +
+        "Unlike tests_for (the crawl's facts.json, by declaration ref), this reads the map and takes a ref, `path#symbol` or a bare symbol name; " +
+        "a test with per-class coverage is marked, as its link to the function is weaker.",
+      inputSchema: {
+        type: "object",
+        properties: { symbol: { type: "string", description: "An evidence ref (`src/a.ts#f@1a2b3c`), `src/a.ts#f`, or a bare symbol name `f`." } },
+        required: ["symbol"],
+        additionalProperties: false,
+      },
+    },
+    run: (x, a) =>
+      overMap(x.repo, (map, info) => {
+        const want = a.symbol as string;
+        const bare = want.replace(/@[0-9a-f]{6}$/, "");
+        const hashAt = bare.indexOf("#");
+        const wantPath = hashAt < 0 ? null : bare.slice(0, hashAt);
+        const wantSymbol = hashAt < 0 ? bare : bare.slice(hashAt + 1);
+        const covers = (ref: string): boolean => {
+          if (ref === want) return true;
+          const p = /^([^#]+)#([^@]+)(@[0-9a-f]{6})?$/.exec(ref);
+          if (!p) return false;
+          // Path and symbol only: a different @hash is the same function at another version.
+          return p[2] === wantSymbol && (wantPath === null || p[1] === wantPath);
+        };
+        const tests = map.tests
+          .filter((t) => t.covers.some(covers))
+          .map((t) => ({
+            id: t.id,
+            file: t.file,
+            name: t.name,
+            status: t.status,
+            verifies: t.verifies,
+            coverage: t.coverage ?? null,
+            ...(t.coverage === "per-class" ? { note: "Coverage is per class: it can't tell this test from its neighbours, so its link to this function is weaker." } : {}),
+          }));
+        return { map: info, tests, ...(tests.length === 0 ? { note: `No test in the map covers "${want}".` } : {}) };
+      }),
+  },
+  {
+    tool: {
+      name: "list_gaps",
+      description: `The gaps of the saved map: each one's kind, what it points at (ref) and its note. Optionally only one kind: ${GAP_KINDS.join(", ")}.`,
+      inputSchema: {
+        type: "object",
+        properties: { kind: { type: "string", description: `Only gaps of this kind: ${GAP_KINDS.join(", ")}.` } },
+        additionalProperties: false,
+      },
+    },
+    run: (x, a) =>
+      overMap(x.repo, (map, info) => {
+        const kind = a.kind as string | undefined;
+        if (kind !== undefined && !(GAP_KINDS as readonly string[]).includes(kind)) return { error: `unknown gap kind "${kind}": the kinds are ${GAP_KINDS.join(", ")}`, map: info };
+        const gaps = map.gaps.filter((g) => kind === undefined || g.kind === kind).map((g) => ({ kind: g.kind, ref: g.ref ?? null, note: g.note }));
+        return { map: info, gaps };
       }),
   },
   refTool("get_declaration", "One function, method or class in full: signature, doc, callers, callees, and the tests that ran it.", (c, r) => c.get_declaration(r)),
