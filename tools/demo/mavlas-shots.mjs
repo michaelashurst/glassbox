@@ -50,7 +50,7 @@ if (!t.hash) {
 }
 mkdirSync(out, { recursive: true });
 const file = path.join(out, t.file);
-const r = spawnSync(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--window-size=1400,1000", "--virtual-time-budget=8000", `--screenshot=${file}`, `${base}/${t.hash}`], { stdio: "inherit", timeout: 90000 });
+const r = spawnSync(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--window-size=1400,1000", "--virtual-time-budget=8000", `--screenshot=${file}`, `${base}/${t.hash}`], { stdio: "inherit", timeout: 100000 });
 if (r.status !== 0 || !existsSync(file)) {
   console.error("mavlas-shots: the browser did not save a picture");
   process.exit(1);
