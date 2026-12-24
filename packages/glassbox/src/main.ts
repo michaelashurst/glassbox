@@ -7,11 +7,14 @@
 //   glassbox view [repo] [--port n] [--no-open]
 //                                          serve the viewer for <repo>/.glassbox/map.yaml on 127.0.0.1
 //   glassbox diff <old> <new>              list what changed between two map.yaml files
+//   glassbox check-sample <repo> [--seed n] [--size n] [--out file]
+//                                          draw a fixed-seed sample of behaviours into a hand-check sheet
 //   glassbox tools <repo>                  the query functions as an MCP server on stdio
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
+import { checkSampleCommand } from "./check/command.ts";
 import { diffCommand } from "./diff/command.ts";
 import { CrawlInputError, pickDotnetEntry } from "./dotnet.ts";
 import { dotnetTestsToFile } from "./dotnet-tests.ts";
@@ -32,6 +35,7 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox map <repo> --claude [--group-only] [--jobs n]
        glassbox view [repo] [--port n] [--no-open]
        glassbox diff <old> <new>
+       glassbox check-sample <repo> [--seed n] [--size n] [--out file]
        glassbox tools <repo>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
@@ -62,6 +66,10 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  folder holding .glassbox/map.yaml. Exit 0 and "No changes" when alike, 1 when they
                  differ, 2 when a map is missing or broken. For example:
                    glassbox diff main/.glassbox/map.yaml .glassbox/map.yaml
+  check-sample <repo>
+                 draw a fixed-seed sample of the behaviours in <repo>/.glassbox/map.yaml into a Markdown
+                 hand-check sheet, <repo>/.glassbox/check-sheet.md or --out file. --seed n (default 1) and
+                 --size n (default 50): the same seed gives the same sheet. Exit 2 when the map is missing
   tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
                  get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
                  for a client such as Claude Code (run crawl first)
@@ -90,6 +98,7 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   if (command === "map") return map(rest, out, err, sync);
   if (command === "view") return viewCommand(rest, out, err);
   if (command === "diff") return diffCommand(rest, out, err);
+  if (command === "check-sample") return checkSampleCommand(rest, out, err);
   if (command === "tools") return toolsCommand(rest, USAGE, err);
   const flags: string[] = [];
   const positional: string[] = [];

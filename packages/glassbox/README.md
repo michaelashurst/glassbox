@@ -1,6 +1,6 @@
 # glassbox (command line)
 
-The glassbox tool. Its commands: `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results; `map`, which holds a claims file (the meaning, from Claude) to those facts and writes the map, or asks Claude for the claims with `--claude`; `view`, which shows the map in a browser; `diff`, which compares two maps; and `tools`, which serves code-level queries as an MCP server. A [Claude Code skill](#claude-code-skill) lets Claude Code answer questions from the map. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
+The glassbox tool. Its commands: `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results; `map`, which holds a claims file (the meaning, from Claude) to those facts and writes the map, or asks Claude for the claims with `--claude`; `view`, which shows the map in a browser; `diff`, which compares two maps; `check-sample`, which draws a hand-check sheet of behaviours; and `tools`, which serves code-level queries as an MCP server. A [Claude Code skill](#claude-code-skill) lets Claude Code answer questions from the map. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
 
 It is written in TypeScript on the compiler API that ts-morph bundles (TypeScript 6; the `typescript` package's 7.x has no JavaScript API). Node 22.18 or later runs the source directly, so there is no build step.
 
@@ -293,6 +293,16 @@ Connections
 ```
 
 `+` and `−` mark a component, input, output, behaviour or connection added or removed; `~` marks one whose name, summary, type, wording or status changed, with the old and the new. A component's inputs and outputs are matched by port `id`; connections by `id`, shown after the components as `from → to` by component name with what they carry, its type and kind (a changed one lists each field's old and new). `code changed` under a component means its `code` refs changed, and on a behaviour that its cited `evidence` changed; `tests changed` means its `verified_by` changed. A component with only such changes counts as changed. Behaviour text is cut to one line. Maps that are alike print `No changes` and exit 0; maps that differ exit 1; a map that is missing or broken prints one `glassbox: <file>: <why>` line and exits 2. The logic is in [`src/diff/`](src/diff/) (`diffMaps` gives the structured result, `format.ts` the text) and `test/diff.test.ts` runs it on [`test/fixtures/diff`](test/fixtures/diff/).
+
+## glassbox check-sample &lt;repo&gt; [--seed n] [--size n] [--out file]
+
+Draws a fixed-seed sample of a map's behaviours into a Markdown sheet a person checks by hand. It reads `<repo>/.glassbox/map.yaml` and writes `<repo>/.glassbox/check-sheet.md` (or `--out file`). The default seed is 1 and the default size 50. A missing or broken map exits 2 with a message.
+
+Every behaviour is listed as `component.id/behaviour.id` in map order, shuffled with a small seeded PRNG (mulberry32, in [`src/check/sample.ts`](src/check/sample.ts)), and the first `size` are kept. The sheet keeps map order, so the same map, seed and size give a byte-identical sheet. When `size` is at least the number of behaviours, every behaviour is on the sheet and the sheet and the command say so.
+
+The sheet starts with a header (repo, commit, model, seed, size, the sha256 of map.yaml, how many behaviours are on it). Then one `###` section per behaviour, headed by its id, with `Claim:`, `Status:` (verified, unverified, failing or skipped), `Code:` (each cited ref as `file:start-end` with its code in a fenced block, read as the viewer's `/code` lookup reads it; a ref that can't be read says why, and one whose code changed since the map says so) and `Tests:`. Under those are the verdict lines, each on its own line so a later command can read them line by line: `- [ ] right`, `- [ ] wrong`, `- [ ] invented`, `- [ ] real gap` (unverified behaviours only), and `Notes:`. A person marks a box with an `x` and writes after `Notes:`.
+
+`test/check-sample.test.ts` runs it on [`ufo-query-strings.map.yaml`](test/fixtures/map/ufo-query-strings.map.yaml) with a small `src/query.ts` written beside it.
 
 ## Claude Code skill
 
