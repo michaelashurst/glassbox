@@ -1,6 +1,6 @@
 # glassbox (command line)
 
-The glassbox tool. It has two commands: `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results; and `map`, which holds a claims file (the meaning, from Claude) to those facts and writes the map. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
+The glassbox tool. Its commands: `crawl`, which reads a TypeScript repo and writes the facts the map is built from, then runs the repo's tests and writes their results; `map`, which holds a claims file (the meaning, from Claude) to those facts and writes the map, or asks Claude for the claims with `--claude`; `view`, which shows the map in a browser; `diff`, which compares two maps; and `tools`, which serves code-level queries as an MCP server. A [Claude Code skill](#claude-code-skill) lets Claude Code answer questions from the map. See [the recommendation](../../docs/recommendation/decision.md) for where it is going.
 
 It is written in TypeScript on the compiler API that ts-morph bundles (TypeScript 6; the `typescript` package's 7.x has no JavaScript API). Node 22.18 or later runs the source directly, so there is no build step.
 
@@ -289,6 +289,47 @@ Connections
 ```
 
 `+` and `−` mark a component, input, output, behaviour or connection added or removed; `~` marks one whose name, summary, type, wording or status changed, with the old and the new. A component's inputs and outputs are matched by port `id`; connections by `id`, shown after the components as `from → to` by component name with what they carry, its type and kind (a changed one lists each field's old and new). `code changed` under a component means its `code` refs changed, and on a behaviour that its cited `evidence` changed; `tests changed` means its `verified_by` changed. A component with only such changes counts as changed. Behaviour text is cut to one line. Maps that are alike print `No changes` and exit 0; maps that differ exit 1; a map that is missing or broken prints one `glassbox: <file>: <why>` line and exits 2. The logic is in [`src/diff/`](src/diff/) (`diffMaps` gives the structured result, `format.ts` the text) and `test/diff.test.ts` runs it on [`test/fixtures/diff`](test/fixtures/diff/).
+
+## Claude Code skill
+
+The skill, [`skill/glassbox/SKILL.md`](skill/glassbox/SKILL.md), tells Claude Code to answer questions about a repo from its glassbox map, and to build the map first when it is missing. It runs the `glassbox` command, so three things are needed: `glassbox` on your PATH, the skill in Claude Code's skills folder, and (for code-level questions) the tools added to Claude Code. You need Node 22.18 or later and `claude` on PATH.
+
+**1. Put `glassbox` on your PATH.** From this repository:
+
+```
+pnpm install
+cd packages/glassbox
+pnpm link --global
+```
+
+Check it from a folder outside this repository: `glassbox --version` should print the version. Node won't strip TypeScript types from files under `node_modules`, so a copy of the package installed into some `node_modules` (such as `npm install -g` of a packed tarball) may fail to run. A link (`pnpm link --global`) points at this folder, outside `node_modules`, and is the way that is meant to work. If `pnpm link --global` can't find a global bin folder, run `pnpm setup` once and open a new terminal.
+
+**2. Add the skill.** Copy or link the `glassbox` skill folder into your personal skills, for every project:
+
+```
+mkdir -p ~/.claude/skills
+cp -r packages/glassbox/skill/glassbox ~/.claude/skills/glassbox
+```
+
+or into one repo's `.claude/skills/` to use it there only (`<repo>/.claude/skills/glassbox`). A link instead of a copy keeps the skill up to date when this repository changes. Start a new Claude Code session (or restart it) in the repo you want to ask about: `glassbox` is then listed among the available skills (ask Claude "what skills do you have?"), and Claude uses it when your question fits its description.
+
+**3. Add the tools.** For callers, callees, the code of a function and the tests of a function, Claude Code needs glassbox's MCP server, which reads the crawl's `facts.json`. From the repo you want to ask about, after `glassbox crawl .`:
+
+```
+claude mcp add glassbox -- glassbox tools /path/to/repo
+```
+
+Check with `claude mcp list`. Without the tools the skill still answers from the map, and says so for code-level questions.
+
+**Ask it things like:**
+
+- "What does this repo do?"
+- "Where is query-string parsing handled?"
+- "What tests check that `__proto__` keys are dropped?"
+- "Which behaviours are unverified?"
+- "Who calls `encodeQuery`?" (uses the tools)
+
+**It costs Claude calls to build a map.** If the repo has no `.glassbox/map.yaml`, the skill tells you first, then runs `glassbox crawl <repo>` and `glassbox map <repo> --claude`. `map --claude` needs `claude` on PATH and makes one call to group the code, then one or more per component: it spends tokens and takes minutes. The tokens, cost and time of every call are written to `<repo>/.glassbox/map-run.json`. Once the map exists, questions are answered from the file and cost nothing extra. If the repo has moved on since the map's commit, the skill says the answer may be out of date and offers to rebuild; it rebuilds only if you say yes. `glassbox map <repo> --claims <file>` rebuilds from an existing claims file without calls.
 
 ## Tests
 
