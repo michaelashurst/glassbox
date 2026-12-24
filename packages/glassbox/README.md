@@ -357,3 +357,5 @@ pnpm --dir .trial/ufo install
 `test/tests.test.ts` runs the Vitest fixture in `test/fixtures/vitest` (passing, failing, skipped, to-do and repeated-name tests, and a class with a constructor, getter, setter and method for `covers`) in place, with this workspace's Vitest, and the fixture in `test/fixtures/arrows`, built from arrow callbacks, for placing functions through the source maps.
 
 Tests that read a committed text file (a fixture map, SKILL.md, a source file) normalise its line endings with `.replace(/\r\n/g, "\n")` before matching, because a Windows checkout gives CRLF; see `map.test.ts`, `view.test.ts` and `skill.test.ts`.
+
+No test may start the real `claude`, which is signed in and spends its owner's allowance. A test writes a stand-in, a node script named `claude`, to a folder it puts first on `PATH`; `test/setup.ts` runs that with node on every system, and makes starting `claude` without one an error.
