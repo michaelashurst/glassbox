@@ -54,11 +54,16 @@ describe("the glassbox skill", () => {
 
   it("names only tools that glassbox serves, and the ones for code questions (proves c4, c5)", () => {
     const names = new Set(TOOLS.map((t) => t.tool.name));
-    const mapFields = new Set(["verified_by"]); // map.yaml field names, not tools
-    const named = [...skill.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1]!).filter((n) => !mapFields.has(n));
-    expect(named.length).toBeGreaterThan(0);
+    const sentence = skill.match(/The tools are ([^\n]*?\.)(?:\s|$)/);
+    expect(sentence, "a 'The tools are ...' sentence").not.toBeNull();
+    const named = [...sentence![1]!.matchAll(/`([a-z_]+)`/g)].map((m) => m[1]!);
+    for (const n of ["callers", "callees", "tests_for", "code"]) expect(named, `skill names ${n}`).toContain(n);
     for (const n of named) expect(names.has(n), `tool ${n}`).toBe(true);
-    for (const n of ["callers", "callees", "tests_for", "code"]) expect(skill).toContain(`\`${n}\``);
+    // Any other snake_case name in backticks must also be a tool, unless it is a map field.
+    const mapFields = new Set(["verified_by"]);
+    for (const m of skill.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)) {
+      if (!mapFields.has(m[1]!)) expect(names.has(m[1]!), `tool ${m[1]}`).toBe(true);
+    }
   });
 
   it("cites components, behaviours, status, and compares commit to HEAD (proves c2, c3)", () => {
