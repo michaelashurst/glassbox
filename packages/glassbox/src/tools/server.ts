@@ -47,7 +47,10 @@ function mapInfo(repo: string, commit: string): { commit: string; head: string |
 /** Runs `answer` over the map read now from the repo; with no usable map, an error saying why and how to build it. */
 function overMap(repo: string, answer: (map: GlassboxMap, info: ReturnType<typeof mapInfo>) => unknown): unknown {
   const loaded = loadMap(repo);
-  if ("problem" in loaded) return { error: loaded.message };
+  if ("problem" in loaded) {
+    const how = " Rebuild it with `glassbox crawl` and `glassbox map`.";
+    return { error: loaded.message.includes("glassbox map") ? loaded.message : loaded.message + how };
+  }
   return answer(loaded.map, mapInfo(repo, loaded.map.commit));
 }
 

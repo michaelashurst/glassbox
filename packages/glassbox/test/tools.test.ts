@@ -198,8 +198,10 @@ describe("glassbox tools", () => {
       const broken = call(copyWithMap("broken", "glassbox: [unclosed"), "component", { id: "x" });
       expect(broken.isError).toBe(true);
       expect(broken.value.error).toContain("can't be read");
+      expect(broken.value.error).toContain("glassbox map");
       const bad = call(copyWithMap("badshape", "glassbox: 2\n"), "list_components");
       expect(bad.isError).toBe(true);
+      expect(bad.value.error).toContain("glassbox map");
       expect(call(copyWithMap("code"), "list_clusters").value).toEqual(direct.list_clusters());
     });
 
