@@ -337,13 +337,22 @@ cp -r packages/glassbox/skill/glassbox ~/.claude/skills/glassbox
 
 or into one repo's `.claude/skills/` to use it there only (`<repo>/.claude/skills/glassbox`). A link instead of a copy keeps the skill up to date when this repository changes. Start a new Claude Code session (or restart it) in the repo you want to ask about: `glassbox` is then listed among the available skills (ask Claude "what skills do you have?"), and Claude uses it when your question fits its description.
 
-**3. Add the tools.** For callers, callees, the code of a function and the tests of a function, Claude Code needs glassbox's MCP server, which reads the crawl's `facts.json`. From the repo you want to ask about, after `glassbox crawl .`:
+**3. Add the tools.** For the map's components, tests and gaps, and for callers, callees and the code of a function, Claude Code needs glassbox's MCP server. It reads the crawl's `facts.json` and the map's `map.yaml`, so run both `glassbox crawl .` and `glassbox map` on the repo first (the server won't start without the crawl; the map tools say how to rebuild when the map is missing). Then:
 
 ```
 claude mcp add glassbox -- glassbox tools /path/to/repo
 ```
 
-Check with `claude mcp list`. Without the tools the skill still answers from the map, and says so for code-level questions.
+Check with `claude mcp list`. The map tools read the saved map on every call and name its commit, with a warning when the repo has moved on:
+
+| Tool | Answers |
+| --- | --- |
+| `list_components` | What the components of the map are: id, name, summary, number of behaviours. |
+| `component` | One component in full (by id or name): its behaviours with status, verifying tests, and the files and lines each cites (no code: use `code`). |
+| `tests_covering` | Which tests cover a function (a ref, `path#symbol` or a bare name), with their status and the behaviours they verify. |
+| `list_gaps` | The map's gaps: kind, what they point at and why; optionally one kind only. |
+
+The crawl's tools (`list_clusters`, `list_entry_points`, `cluster`, `get_declaration`, `callers`, `callees`, `tests_for`, `code`) answer the code-level questions. Without the tools the skill still answers from `map.yaml`, and says so for code-level questions. To see the map tools answer, run `pnpm run demo:mcp` at the top of this repository: an MCP client asks the server for the components, one component, a function's tests and the gaps of a saved map (Mavlas's, or a small fixture when that is not restored).
 
 **Ask it things like:**
 
@@ -368,3 +377,5 @@ pnpm --dir .trial/ufo install
 `test/tests.test.ts` runs the Vitest fixture in `test/fixtures/vitest` (passing, failing, skipped, to-do and repeated-name tests, and a class with a constructor, getter, setter and method for `covers`) in place, with this workspace's Vitest, and the fixture in `test/fixtures/arrows`, built from arrow callbacks, for placing functions through the source maps.
 
 Tests that read a committed text file (a fixture map, SKILL.md, a source file) normalise its line endings with `.replace(/\r\n/g, "\n")` before matching, because a Windows checkout gives CRLF; see `map.test.ts`, `view.test.ts` and `skill.test.ts`.
+
+No test may start the real `claude`, which is signed in and spends its owner's allowance. A test writes a stand-in, a node script named `claude`, to a folder it puts first on `PATH`; `test/setup.ts` runs that with node on every system, and makes starting `claude` without one an error.
