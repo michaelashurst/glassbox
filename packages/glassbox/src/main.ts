@@ -9,12 +9,15 @@
 //   glassbox diff <old> <new>              list what changed between two map.yaml files
 //   glassbox check-sample <repo> [--seed n] [--size n] [--out file]
 //                                          draw a fixed-seed sample of behaviours into a hand-check sheet
+//   glassbox check-score <sheet> [--json]
+//                                          score a filled hand-check sheet against the 9 in 10 target
 //   glassbox tools <repo>                  the query functions as an MCP server on stdio
 //   glassbox --version
 import { existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { crawlToFile } from "./crawl.ts";
 import { checkSampleCommand } from "./check/command.ts";
+import { checkScoreCommand } from "./check/score-command.ts";
 import { diffCommand } from "./diff/command.ts";
 import { CrawlInputError, pickDotnetEntry } from "./dotnet.ts";
 import { dotnetTestsToFile } from "./dotnet-tests.ts";
@@ -36,6 +39,7 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
        glassbox view [repo] [--port n] [--no-open]
        glassbox diff <old> <new>
        glassbox check-sample <repo> [--seed n] [--size n] [--out file]
+       glassbox check-score <sheet> [--json]
        glassbox tools <repo>
 
   crawl <repo>   read a TypeScript repo and write <repo>/.glassbox/facts.json,
@@ -70,6 +74,11 @@ const USAGE = `usage: glassbox crawl [--no-tests] <repo>
                  draw a fixed-seed sample of the behaviours in <repo>/.glassbox/map.yaml into a Markdown
                  hand-check sheet, <repo>/.glassbox/check-sheet.md or --out file. --seed n (default 1) and
                  --size n (default 50): the same seed gives the same sheet. Exit 2 when the map is missing
+  check-score <sheet>
+                 score a filled hand-check sheet: how many behaviours were checked, the percentage right,
+                 the wrong and invented ones with their notes, whether 9 in 10 is met, and the real gaps.
+                 --json prints the same as JSON. Exit 0 when scored, 1 when a behaviour is unmarked or
+                 marked twice (it is named), 2 when the sheet is missing or unreadable
   tools <repo>   serve the queries over <repo>/.glassbox/facts.json (list_clusters, cluster,
                  get_declaration, callers, callees, tests_for, code) as an MCP server on stdio,
                  for a client such as Claude Code (run crawl first)
@@ -99,6 +108,7 @@ function run(args: string[], out: (s: string) => void, err: (s: string) => void,
   if (command === "view") return viewCommand(rest, out, err);
   if (command === "diff") return diffCommand(rest, out, err);
   if (command === "check-sample") return checkSampleCommand(rest, out, err);
+  if (command === "check-score") return checkScoreCommand(rest, out, err);
   if (command === "tools") return toolsCommand(rest, USAGE, err);
   const flags: string[] = [];
   const positional: string[] = [];
