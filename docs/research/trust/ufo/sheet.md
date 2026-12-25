@@ -1074,7 +1074,7 @@ Tests:
 - [x] wrong
 - [ ] invented
 
-Notes: Claim says it can remove the fragment, but withFragment returns the input unchanged for an empty hash (src/utils.ts:387-389), so the `hash === ""` branch at src/utils.ts:391 can never run; removal is withoutFragment (src/utils.ts:395-397).
+Notes: Claim says it can remove the fragment, but withFragment returns the input unchanged for an empty hash (src/utils.ts:737-739), so the `hash === ""` branch at src/utils.ts:741 can never run; removal is withoutFragment (src/utils.ts:757-759).
 
 ### url-manipulation/collapses-runs-of-slashes-into-one-while-leaving
 

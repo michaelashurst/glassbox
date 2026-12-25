@@ -8,7 +8,7 @@
   "wrong": [
     {
       "id": "url-manipulation/adds-or-replaces-a-url-s-fragment-encoding-the",
-      "note": "Claim says it can remove the fragment, but withFragment returns the input unchanged for an empty hash (src/utils.ts:387-389), so the `hash === \"\"` branch at src/utils.ts:391 can never run; removal is withoutFragment (src/utils.ts:395-397)."
+      "note": "Claim says it can remove the fragment, but withFragment returns the input unchanged for an empty hash (src/utils.ts:737-739), so the `hash === \"\"` branch at src/utils.ts:741 can never run; removal is withoutFragment (src/utils.ts:757-759)."
     }
   ],
   "invented": [],

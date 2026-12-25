@@ -26,7 +26,7 @@ The two are not a like-for-like comparison: the one-call trial checked every beh
 
 ## The wrong one
 
-`url-manipulation/adds-or-replaces-a-url-s-fragment-encoding-the` says `withFragment` can also remove the fragment. It can't: an empty hash returns the input unchanged (`src/utils.ts:387-389`), so the branch that would clear it (`src/utils.ts:391`) never runs. Removal is `withoutFragment`. As in the one-call trial, the wrong claim states a wider rule than the code follows, and it cites the right code.
+`url-manipulation/adds-or-replaces-a-url-s-fragment-encoding-the` says `withFragment` can also remove the fragment. It can't: an empty hash returns the input unchanged (`src/utils.ts:737-739`), so the branch that would clear it (`src/utils.ts:741`) never runs. Removal is `withoutFragment`. As in the one-call trial, the wrong claim states a wider rule than the code follows, and it cites the right code.
 
 ## Real gaps
 
@@ -40,4 +40,4 @@ Of the 9 unverified behaviours in the sample, 1 is marked a real gap: `createURL
 - [`sheet.md`](sheet.md): the filled sheet, with a reason beside each wrong behaviour.
 - [`score.json`](score.json): `glassbox check-score --json`.
 
-To draw the sample again: `glassbox check-sample .trial/ufo --seed 1` after putting `map.yaml` in `.trial/ufo/.glassbox/`.
+To draw the sample again, first clone ufo at f06c800 into `.trial/ufo`, then run `glassbox check-sample .trial/ufo --seed 1` after putting `map.yaml` in `.trial/ufo/.glassbox/`.
