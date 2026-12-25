@@ -32,7 +32,9 @@ Compare the map's `commit` with `git rev-parse HEAD`. If they differ:
 
 ## 2. Answer from the map
 
-Read `map.yaml` directly. Use `components` (name, summary, code, inputs, outputs, behaviours), `connections` (who calls whom), `tests` and `gaps`.
+If glassbox's tools are available in this session, ask them about the map: `list_components` for what the components are, `component` for one in full (behaviours, status, verifying tests, cited files and lines), `tests_covering` for the tests that cover a function, and `list_gaps` for the gaps (optionally one kind). They read the saved map and say which commit it is from; handle a stale map as in section 1 (say the commit, rebuild only on a yes). If the tools are not available, read `map.yaml` directly.
+
+Reading `map.yaml` directly, use `components` (name, summary, code, inputs, outputs, behaviours), `connections` (who calls whom), `tests` and `gaps`.
 
 - Name the components and behaviours you used.
 - For each behaviour give its `status`, and the file and line refs the map gives as `evidence` and `verified_by`, exactly as written.
@@ -40,13 +42,13 @@ Read `map.yaml` directly. Use `components` (name, summary, code, inputs, outputs
 
 ## 3. Code-level questions
 
-The map does not hold every function. For callers, callees, the code of a function, or the tests for a function, use glassbox's tools (an MCP server over the crawl's `facts.json`). Start it with:
+The map does not hold every function. For callers, callees, the code of a function, or the tests for a function, use glassbox's tools (an MCP server over the crawl's `facts.json` and the saved map). Start it with:
 
 ```
 glassbox tools <repo>
 ```
 
-The tools are `list_clusters`, `list_entry_points`, `cluster`, `get_declaration`, `callers`, `callees`, `tests_for` and `code`. Use `callers` and `callees` for who calls what, `tests_for` for what tests a function, and `code` for its source. Cite what they return.
+The tools are `list_components`, `component`, `tests_covering`, `list_gaps`, `list_clusters`, `list_entry_points`, `cluster`, `get_declaration`, `callers`, `callees`, `tests_for` and `code`. Use `callers` and `callees` for who calls what, `tests_for` for what tests a function, and `code` for its source. Cite what they return.
 
 If the tools are not available in this session, say so; do not answer code-level questions by guessing.
 

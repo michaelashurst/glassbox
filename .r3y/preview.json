@@ -19,7 +19,7 @@
     { "name": "c8 Mavlas call path", "argv": ["node", "tools/demo/mavlas-shots.mjs", "callpath"], "live": true, "minutes": 2 }
   ],
   "run": {
-    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"], ["pnpm", "--dir", "packages/glassbox", "test", "test/skill.test.ts"]],
+    "commands": [["pnpm", "glassbox"], ["pnpm", "run", "demo:diff"], ["pnpm", "run", "demo:mcp"],["pnpm", "--dir", "packages/glassbox", "test", "test/skill.test.ts"]],
     "minutes": 10,
     "health": [
       { "argv": ["pnpm", "glassbox", "--help"], "expect": "glassbox crawl" },
@@ -29,6 +29,7 @@
   "files": { "show": [".glassbox/**", "packages/glassbox/test/fixtures/dotnet/.glassbox/**", "docs/research/**", "packages/glassbox/skill/**"] },
   "steps": [
     "Run `pnpm run demo:diff all`: glassbox diff on the fixture maps, with each exit code shown (1 differ, 0 identical, 2 missing or broken)",
+    "Run `pnpm run demo:mcp`: an MCP client asks glassbox's server about Mavlas's map (a small fixture when Mavlas's saved map is not restored): components, one component, a function's tests, the gaps",
     "Open Map: the overview of Mavlas's components (saved map, no crawl or model call)",
     "Click one component: its behaviours open beside the map",
     "Click a behaviour: the C# code and the tests it cites show with their files and lines",
