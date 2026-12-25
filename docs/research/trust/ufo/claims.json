@@ -1,0 +1,2110 @@
+{
+  "components": [
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/parse.ts#parseURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › https://test.com"
+            },
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › http://test.com?foo=bar"
+            },
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › Https://domain.test:3000#owo"
+            }
+          ],
+          "text": "Splits a URL that has a protocol, or starts with `//`, into protocol, auth, host, pathname, search and hash. The protocol is lowercased and the trailing `@` is dropped from auth."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseURL",
+            "src/parse.ts#ParsedURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › //test"
+            }
+          ],
+          "text": "Marks a URL without an explicit protocol, such as `//test`, as protocol-relative through a `protocolRelative` keyed flag on the result."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › javascript:alert('hello')"
+            },
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › data:image/png;base64,aaa//bbbbbb/ccc"
+            },
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › blob:https://video_url"
+            }
+          ],
+          "text": "Handles `blob:`, `data:`, `javascript:` and `vbscript:` inputs separately, ignoring case and leading whitespace or null characters: everything after the protocol becomes the pathname, `href` is set, and auth, host, search and hash are empty."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseURL",
+            "src/parse.ts#parsePath"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › /test"
+            }
+          ],
+          "text": "When the input has no protocol, prepends `defaultProto` and parses again if one was given; otherwise parses the input as a path only, returning just pathname, search and hash."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › https://host.name\\@foo.bar/meme3.php?url=http://0.0.0.0/2.svg"
+            }
+          ],
+          "text": "Converts backslashes to forward slashes before splitting a URL with a protocol or leading `//`, so a backslash ends the host."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseURL › file:///C:/home/user"
+            }
+          ],
+          "text": "For `file:` URLs, removes the slash before a drive letter in the path, so `/C:/home/user` becomes `C:/home/user`."
+        },
+        {
+          "code": [
+            "src/parse.ts#parsePath"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Splits a path string into pathname, search and hash, keeping the leading `?` and `#` and using empty strings for missing parts."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseAuth"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Splits a `username:password` string at colons and decodes the first two pieces as username and password."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseHost"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseHost › localhost:3000"
+            },
+            {
+              "file": "test/parse.test.ts",
+              "test": "parseHost › google.com"
+            }
+          ],
+          "text": "Splits a host string into a decoded hostname and a numeric port string; the port is undefined when absent."
+        },
+        {
+          "code": [
+            "src/parse.ts#stringifyParsedURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "stringifyParsedURL"
+            }
+          ],
+          "text": "Joins parsed parts into a URL string, treating missing parts as empty, adding `?` to search if needed, `@` after auth, and `//` after the protocol or for protocol-relative URLs."
+        },
+        {
+          "code": [
+            "src/parse.ts#parseFilename"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/parse.test.ts",
+              "group": "parseFilename"
+            }
+          ],
+          "text": "Extracts a filename from the pathname of a URL, choosing a separate matching pattern when `strict` is set, and returns undefined when nothing matches."
+        }
+      ],
+      "files": [
+        "src/parse.ts"
+      ],
+      "id": "url-parsing",
+      "inputs": [
+        {
+          "evidence": [
+            "src/parse.ts#parseURL",
+            "src/parse.ts#parsePath",
+            "src/parse.ts#parseAuth",
+            "src/parse.ts#parseHost",
+            "src/parse.ts#parseFilename"
+          ],
+          "name": "input",
+          "type": "string (default \"\")"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parseURL"
+          ],
+          "name": "defaultProto",
+          "type": "string | undefined"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#stringifyParsedURL"
+          ],
+          "name": "parsed",
+          "type": "Partial<ParsedURL>"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parseFilename"
+          ],
+          "name": "opts",
+          "type": "{ strict?: boolean } | undefined"
+        }
+      ],
+      "name": "URL Parsing",
+      "outputs": [
+        {
+          "evidence": [
+            "src/parse.ts#parseURL",
+            "src/parse.ts#ParsedURL"
+          ],
+          "name": "parsed URL",
+          "type": "ParsedURL"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parsePath",
+            "src/parse.ts#ParsedPath"
+          ],
+          "name": "parsed path",
+          "type": "ParsedPath"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parseAuth",
+            "src/parse.ts#ParsedAuth"
+          ],
+          "name": "parsed auth",
+          "type": "ParsedAuth"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parseHost",
+            "src/parse.ts#ParsedHost"
+          ],
+          "name": "parsed host",
+          "type": "ParsedHost"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#stringifyParsedURL"
+          ],
+          "name": "URL string",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/parse.ts#parseFilename"
+          ],
+          "name": "filename",
+          "type": "string | undefined"
+        }
+      ],
+      "purpose": "Splits URL strings into protocol, auth, host, path, search and hash parts, and turns parsed parts back into a string.",
+      "symbols": [
+        "src/parse.ts#parseURL",
+        "src/parse.ts#parsePath",
+        "src/parse.ts#parseAuth",
+        "src/parse.ts#parseHost",
+        "src/parse.ts#stringifyParsedURL",
+        "src/parse.ts#parseFilename",
+        "src/parse.ts#ParsedURL",
+        "src/parse.ts#ParsedPath",
+        "src/parse.ts#ParsedAuth",
+        "src/parse.ts#ParsedHost"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/foo?test=123&unicode=%E5%A5%BD"
+            }
+          ],
+          "text": "Parses a query string into an object by splitting it on \"&\" and decoding each key and value."
+        },
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Ignores a single leading \"?\" when parsing."
+        },
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/?param=3&param="
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/?param=&param=3"
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/?param=&param=2&param=3"
+            }
+          ],
+          "text": "Collects the values of a repeated key into an array, in order of appearance and including empty values."
+        },
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/?param="
+            }
+          ],
+          "text": "Gives a parameter an empty string value when it has no value or no \"=\" sign."
+        },
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Skips parameters whose decoded key is \"__proto__\" or \"constructor\"."
+        },
+        {
+          "code": [
+            "src/query.ts#parseQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/?toString=foo"
+            }
+          ],
+          "text": "Returns an object with no prototype, so a key such as \"toString\" is stored like any other parameter."
+        },
+        {
+          "code": [
+            "src/query.ts#stringifyQuery",
+            "src/query.ts#encodeQueryItem"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › / with {\"key with space\":\"spaced value\"}"
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › http://a.com?v=1 with {\"x\":2}"
+            }
+          ],
+          "text": "Serializes a query object by encoding each entry and joining the results with \"&\", without adding a leading \"?\"."
+        },
+        {
+          "code": [
+            "src/query.ts#stringifyQuery"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Leaves out entries whose value is undefined when serializing."
+        },
+        {
+          "code": [
+            "src/query.ts#stringifyQuery",
+            "src/query.ts#encodeQueryItem"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › / with {\"a\":\"X\",\"b[]\":[],\"c\":\"Y\"}"
+            }
+          ],
+          "text": "Leaves out entries whose value is an empty array, because they encode to an empty string that is then filtered out."
+        },
+        {
+          "code": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › / with {\"param\":[\"3\",\"\"]}"
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › / with {\"param\":[\"\",\"3\"]}"
+            }
+          ],
+          "text": "Encodes an array value as one key=value pair per element, repeating the key."
+        },
+        {
+          "code": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › /?test with {\"foo\":0}"
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › /?foo=1 with {\"foo\":true,\"bar\":false}"
+            }
+          ],
+          "text": "Converts top-level number and boolean values to strings first, so 0 and false are written as values."
+        },
+        {
+          "code": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › /?foo=1 with {\"foo\":null}"
+            },
+            {
+              "file": "test/query.test.ts",
+              "test": "withQuery › /?test with {}"
+            }
+          ],
+          "text": "Encodes an entry with a null or empty string value as the key alone, with no \"=\" sign."
+        }
+      ],
+      "files": [
+        "src/query.ts"
+      ],
+      "id": "query-strings",
+      "inputs": [
+        {
+          "evidence": [
+            "src/query.ts#parseQuery"
+          ],
+          "name": "parametersString",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/query.ts#stringifyQuery"
+          ],
+          "name": "query",
+          "type": "QueryObject"
+        },
+        {
+          "evidence": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "name": "value",
+          "type": "QueryValue | QueryValue[]"
+        }
+      ],
+      "name": "Query Strings",
+      "outputs": [
+        {
+          "evidence": [
+            "src/query.ts#parseQuery"
+          ],
+          "name": "parsed query object",
+          "type": "T extends ParsedQuery"
+        },
+        {
+          "evidence": [
+            "src/query.ts#stringifyQuery"
+          ],
+          "name": "query string",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/query.ts#encodeQueryItem"
+          ],
+          "name": "encoded query item",
+          "type": "string"
+        }
+      ],
+      "purpose": "Parses query strings into objects and serializes objects back into encoded query strings.",
+      "symbols": [
+        "src/query.ts#parseQuery",
+        "src/query.ts#encodeQueryItem",
+        "src/query.ts#stringifyQuery"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/encoding.ts#encode"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encode"
+            }
+          ],
+          "text": "Provides the base encoding shared by the path, query and hash encoders: turns the input into a string, runs encodeURI on it, and restores the pipe character to a literal `|`."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeHash"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodeHash"
+            }
+          ],
+          "text": "Encodes a hash with the base encoding, then restores `{`, `}` and `^` to literal characters."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeQueryValue"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodeQueryValue"
+            }
+          ],
+          "text": "Encodes a query value so that a space becomes `+` and a literal `+` becomes `%2B`; also escapes `#`, `&` and `/`, and keeps backtick and `^` literal."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeQueryValue"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodeQueryValue"
+            }
+          ],
+          "text": "Converts non-string query values with JSON.stringify before encoding them."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeQueryKey"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodeQueryKey"
+            }
+          ],
+          "text": "Encodes a query key like a query value, and additionally escapes `=` as `%3D`."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodePath"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodePath"
+            }
+          ],
+          "text": "Encodes a path by applying the base encoding and also escaping `#`, `?`, `&` and `+`, while leaving `/` separators as they are."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeParam"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "encodeParam"
+            }
+          ],
+          "text": "Encodes a single path param like a path, and additionally escapes `/` as `%2F`."
+        },
+        {
+          "code": [
+            "src/encoding.ts#encodeHost"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › http://✪df.ws/123"
+            },
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › http://例子.测试"
+            }
+          ],
+          "text": "Encodes a host name with punycode by passing it to toASCII; a missing name is treated as an empty string."
+        },
+        {
+          "code": [
+            "src/encoding.ts#decode"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "decode"
+            },
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › /%"
+            }
+          ],
+          "text": "Decodes text with decodeURIComponent and returns the original text, as a string, instead of throwing when decoding fails."
+        },
+        {
+          "code": [
+            "src/encoding.ts#decodePath"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › http://localhost/abc/deg%2F%2Ftest?email=some+v1@email.com"
+            }
+          ],
+          "text": "Decodes a path while keeping encoded slashes encoded, by rewriting them to `%252F` before decoding, so they are not mistaken for path separators."
+        },
+        {
+          "code": [
+            "src/encoding.ts#decodeQueryKey"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/encoding.test.ts",
+              "group": "decodeQueryKey"
+            }
+          ],
+          "text": "Decodes a query key by turning `+` into a space before percent-decoding, so an encoded `%2B` still decodes to a plus sign."
+        },
+        {
+          "code": [
+            "src/encoding.ts#decodeQueryValue"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "test": "getQuery › http://foo.com/foo?test=123&unicode=%E5%A5%BD"
+            },
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › http://localhost/?email=some+v1@email.com"
+            }
+          ],
+          "text": "Decodes a query value the same way: `+` becomes a space, then the text is percent-decoded."
+        }
+      ],
+      "files": [
+        "src/encoding.ts"
+      ],
+      "id": "encoding-and-decoding",
+      "inputs": [
+        {
+          "evidence": [
+            "src/encoding.ts#encode",
+            "src/encoding.ts#encodePath",
+            "src/encoding.ts#encodeParam",
+            "src/encoding.ts#encodeQueryKey"
+          ],
+          "name": "text to encode (general, path, param or query key)",
+          "type": "string | number"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#encodeHash"
+          ],
+          "name": "hash text to encode",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#encodeQueryValue"
+          ],
+          "name": "query value to encode",
+          "type": "QueryValue"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#encodeHost"
+          ],
+          "name": "host name",
+          "type": "string (default \"\")"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#decode"
+          ],
+          "name": "text to decode",
+          "type": "string | number (default \"\")"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#decodePath",
+            "src/encoding.ts#decodeQueryKey",
+            "src/encoding.ts#decodeQueryValue"
+          ],
+          "name": "encoded path, query key or query value",
+          "type": "string"
+        }
+      ],
+      "name": "Encoding and Decoding",
+      "outputs": [
+        {
+          "evidence": [
+            "src/encoding.ts#encode",
+            "src/encoding.ts#encodeHash",
+            "src/encoding.ts#encodeQueryValue",
+            "src/encoding.ts#encodeQueryKey",
+            "src/encoding.ts#encodePath",
+            "src/encoding.ts#encodeParam"
+          ],
+          "name": "encoded URL part",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#encodeHost"
+          ],
+          "name": "ASCII host name",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/encoding.ts#decode",
+            "src/encoding.ts#decodePath",
+            "src/encoding.ts#decodeQueryKey",
+            "src/encoding.ts#decodeQueryValue"
+          ],
+          "name": "decoded text",
+          "type": "string"
+        }
+      ],
+      "purpose": "Percent-encodes and decodes each URL part (path, param, query key and value, hash) by its own rules, and encodes hosts to ASCII.",
+      "symbols": [
+        "src/encoding.ts#encode",
+        "src/encoding.ts#encodeHash",
+        "src/encoding.ts#encodeQueryValue",
+        "src/encoding.ts#encodeQueryKey",
+        "src/encoding.ts#encodePath",
+        "src/encoding.ts#encodeParam",
+        "src/encoding.ts#encodeHost",
+        "src/encoding.ts#decode",
+        "src/encoding.ts#decodePath",
+        "src/encoding.ts#decodeQueryKey",
+        "src/encoding.ts#decodeQueryValue"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › xn--nxa.β: Mixed"
+            },
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › x..β"
+            }
+          ],
+          "text": "Replaces matched separator characters with \".\", splits the host into labels, converts each label independently and rejoins them with dots, so ASCII and non-ASCII labels can be mixed and empty labels are kept."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › a†--"
+            },
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › -†"
+            },
+            {
+              "file": "test/normalize.test.ts",
+              "test": "normalizeURL › http://例子.测试"
+            }
+          ],
+          "text": "Encodes each label that matches its detection pattern as punycode with an \"xn--\" prefix: the label's ASCII characters come first, then a \"-\" delimiter if there were any, then the encoded remaining code points."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › xn--nxa.xn--nxa: Valid Punycode"
+            },
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › ab--c"
+            }
+          ],
+          "text": "Returns labels that do not match the detection pattern unchanged, including labels already in \"xn--\" form."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Combines UTF-16 surrogate pairs into single code points before encoding; an unpaired high surrogate is kept as its own value."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII",
+            "src/punycode.ts#c",
+            "src/punycode.ts#u"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › نامه‌ای"
+            }
+          ],
+          "text": "Writes code point deltas as variable-length base-36 integers, mapping each digit to a character code and adapting the bias after each encoded code point."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "When the input contains \"@\", keeps the part before the first \"@\" unconverted and converts only the part after it; anything after a second \"@\" is dropped."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII",
+            "src/punycode.ts#s"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Throws a RangeError if the delta calculation would exceed 2147483647."
+        },
+        {
+          "code": [
+            "src/punycode.ts#toASCII"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › x01234567890123456789012345678901234567890123456789012345678901x: Label longer than 63 code points"
+            },
+            {
+              "file": "test/punycode.test.ts",
+              "test": "punycode (toASCII) › x01234567890123456789012345678901234567890123456789012345678901†"
+            }
+          ],
+          "text": "Performs no label or domain length check in the conversion code, so over-long names are converted rather than rejected."
+        }
+      ],
+      "files": [
+        "src/punycode.ts"
+      ],
+      "id": "punycode-host-conversion",
+      "inputs": [
+        {
+          "evidence": [
+            "src/punycode.ts#toASCII"
+          ],
+          "name": "o",
+          "type": "string (inferred from use; the parameter has no type annotation)"
+        }
+      ],
+      "name": "Punycode Host Conversion",
+      "outputs": [
+        {
+          "evidence": [
+            "src/punycode.ts#toASCII"
+          ],
+          "name": "ASCII host",
+          "type": "string (inferred; no declared return type)"
+        },
+        {
+          "evidence": [
+            "src/punycode.ts#s",
+            "src/punycode.ts#toASCII"
+          ],
+          "name": "overflow error",
+          "type": "RangeError (thrown)"
+        }
+      ],
+      "purpose": "Converts an internationalized host name to its ASCII form by punycode-encoding the labels that need it, for use in host encoding.",
+      "symbols": [
+        "src/punycode.ts#toASCII",
+        "src/punycode.ts#c",
+        "src/punycode.ts#s",
+        "src/punycode.ts#u"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/url.ts#$URL.constructor"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Parses the input string and stores decoded protocol, host, auth, pathname and hash, plus the query as a parsed object; the input defaults to an empty string."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.constructor"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › constructor errors › null throw"
+            },
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › constructor errors › 123 throw"
+            },
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › constructor errors › [object Object] throw"
+            }
+          ],
+          "text": "Throws a TypeError naming the received type when the input is not a string."
+        },
+        {
+          "code": [
+            "src/url.ts#createURL"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "createURL returns a new $URL for the given string; it is marked deprecated in favour of native URL or parseURL."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.hostname",
+            "src/url.ts#$URL.port"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Derives hostname and port from the stored host, giving an empty string when there is no port."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.username",
+            "src/url.ts#$URL.password"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Derives username and password from the stored auth, giving an empty string when there is no password."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.hasProtocol",
+            "src/url.ts#$URL.isAbsolute"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Reports whether a protocol is present as the protocol's length (a number, not a boolean), and treats a URL as absolute if it has a protocol or its pathname starts with a slash."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.search"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Serialises the query object to a search string with a leading question mark, or an empty string when the result is empty."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.searchParams"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Builds a new URLSearchParams on each access, adding one entry per array item and JSON-stringifying non-array values that are not strings."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.origin"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Builds origin from the protocol, if any, and the encoded host, leaving out credentials."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.fullpath"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Builds fullpath by joining the encoded pathname, the search string and the encoded hash."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.encodedAuth"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "Percent-encodes the username and, when present, the password for use in the URL; returns an empty string when there is no auth."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.href"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "href returns protocol, credentials, encoded host and full path when a protocol is present; without a protocol it returns only the full path."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.append"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › append"
+            }
+          ],
+          "text": "append changes the instance in place: it merges the other URL's query over its own, joins a non-empty pathname with a slash, and replaces the hash if the other URL has one."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.append"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › throws error if appending with another url with protocol"
+            }
+          ],
+          "text": "append throws an Error when the URL to append has a protocol."
+        },
+        {
+          "code": [
+            "src/url.ts#$URL.toString",
+            "src/url.ts#$URL.toJSON"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/url.test.ts",
+              "test": "$URL › getters"
+            }
+          ],
+          "text": "String conversion and JSON serialisation both yield href."
+        }
+      ],
+      "files": [
+        "src/url.ts"
+      ],
+      "id": "url-object",
+      "inputs": [
+        {
+          "evidence": [
+            "src/url.ts#$URL.constructor",
+            "src/url.ts#createURL"
+          ],
+          "name": "input",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.append"
+          ],
+          "name": "url (the URL to append)",
+          "type": "$URL"
+        }
+      ],
+      "name": "URL Object",
+      "outputs": [
+        {
+          "evidence": [
+            "src/url.ts#createURL",
+            "src/url.ts#$URL.constructor"
+          ],
+          "name": "URL object",
+          "type": "$URL"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.href",
+            "src/url.ts#$URL.toString",
+            "src/url.ts#$URL.toJSON"
+          ],
+          "name": "href",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.origin"
+          ],
+          "name": "origin",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.fullpath"
+          ],
+          "name": "fullpath",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.search"
+          ],
+          "name": "search",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.searchParams"
+          ],
+          "name": "searchParams",
+          "type": "URLSearchParams"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.hostname"
+          ],
+          "name": "hostname",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.port"
+          ],
+          "name": "port",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.username"
+          ],
+          "name": "username",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.password"
+          ],
+          "name": "password",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.encodedAuth"
+          ],
+          "name": "encodedAuth",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.hasProtocol"
+          ],
+          "name": "hasProtocol",
+          "type": "number"
+        },
+        {
+          "evidence": [
+            "src/url.ts#$URL.isAbsolute"
+          ],
+          "name": "isAbsolute",
+          "type": "number | boolean"
+        }
+      ],
+      "purpose": "A mutable URL-like class ($URL) and its deprecated factory createURL, which parse absolute or relative URL strings and expose, combine and re-serialise their parts.",
+      "symbols": [
+        "src/url.ts#$URL",
+        "src/url.ts#createURL",
+        "src/url.ts#$URL.constructor",
+        "src/url.ts#$URL.hostname",
+        "src/url.ts#$URL.port",
+        "src/url.ts#$URL.username",
+        "src/url.ts#$URL.password",
+        "src/url.ts#$URL.hasProtocol",
+        "src/url.ts#$URL.isAbsolute",
+        "src/url.ts#$URL.search",
+        "src/url.ts#$URL.searchParams",
+        "src/url.ts#$URL.origin",
+        "src/url.ts#$URL.fullpath",
+        "src/url.ts#$URL.encodedAuth",
+        "src/url.ts#$URL.href",
+        "src/url.ts#$URL.append",
+        "src/url.ts#$URL.toJSON",
+        "src/url.ts#$URL.toString"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/utils.ts#isRelative"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "isRelative"
+            }
+          ],
+          "text": "Tells whether a path is relative, meaning it starts with `./` or `../`."
+        },
+        {
+          "code": [
+            "src/utils.ts#hasProtocol"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "hasProtocol"
+            }
+          ],
+          "text": "Detects whether a string has a protocol, with a `strict` option for a stricter pattern and an `acceptRelative` option that also accepts protocol-relative URLs such as `//example.com`."
+        },
+        {
+          "code": [
+            "src/utils.ts#isScriptProtocol"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "isScriptProtocol"
+            }
+          ],
+          "text": "Flags the dangerous script protocols `blob:`, `data:`, `javascript:` and `vbscript:`."
+        },
+        {
+          "code": [
+            "src/utils.ts#withTrailingSlash",
+            "src/utils.ts#withoutTrailingSlash",
+            "src/utils.ts#hasTrailingSlash"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/trailing-slash.test.ts",
+              "group": "withTrailingSlash, queryParams: false"
+            },
+            {
+              "file": "test/trailing-slash.test.ts",
+              "group": "withTrailingSlash, queryParams: true"
+            },
+            {
+              "file": "test/trailing-slash.test.ts",
+              "group": "withoutTrailingSlash, queryParams: false"
+            },
+            {
+              "file": "test/trailing-slash.test.ts",
+              "group": "withoutTrailingSlash, queryParams: true"
+            }
+          ],
+          "text": "Adds or removes a trailing slash. By default it looks only at the end of the string; when asked to respect query and fragment, it changes the path part and keeps `?...` and `#...` in place. Removing the slash from `/` or an empty string gives `/`."
+        },
+        {
+          "code": [
+            "src/utils.ts#withLeadingSlash",
+            "src/utils.ts#withoutLeadingSlash",
+            "src/utils.ts#hasLeadingSlash"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Ensures a leading slash or removes one; removal returns `/` when nothing would be left."
+        },
+        {
+          "code": [
+            "src/utils.ts#cleanDoubleSlashes"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/double-slash.test.ts",
+              "group": "cleanDoubleSlashes"
+            }
+          ],
+          "text": "Collapses runs of slashes into one while leaving every `://` separator intact."
+        },
+        {
+          "code": [
+            "src/utils.ts#withBase"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/base.test.ts",
+              "group": "withBase"
+            }
+          ],
+          "text": "Prefixes a path with a base, but returns the input unchanged when the base is empty or `/`, the input has a protocol, or the input already has that base. A base matches only at a path boundary, so `/admin-dashboard` does not count as being under `/admin`."
+        },
+        {
+          "code": [
+            "src/utils.ts#withoutBase"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/base.test.ts",
+              "group": "withoutBase"
+            },
+            {
+              "file": "test/base.test.ts",
+              "test": "withoutBase › \"/legacy//evil.com\"-\"/legacy\""
+            }
+          ],
+          "text": "Strips a matching base from a path and collapses the remaining leading slashes to one, so the result cannot become a protocol-relative URL such as `//evil.com`. Inputs that do not have the base are returned unchanged."
+        },
+        {
+          "code": [
+            "src/utils.ts#withQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "group": "withQuery"
+            }
+          ],
+          "text": "Merges a query object into a URL's existing query, with the new values overriding existing keys."
+        },
+        {
+          "code": [
+            "src/utils.ts#filterQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "group": "filterQuery"
+            }
+          ],
+          "text": "Keeps only the query parameters for which a caller's predicate returns true; a URL without `?` is returned untouched."
+        },
+        {
+          "code": [
+            "src/utils.ts#getQuery"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/query.test.ts",
+              "group": "getQuery"
+            }
+          ],
+          "text": "Parses and decodes a URL's query into an object."
+        },
+        {
+          "code": [
+            "src/utils.ts#joinURL",
+            "src/utils.ts#isNonEmptyURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/join.test.ts",
+              "group": "joinURL"
+            }
+          ],
+          "text": "Joins URL segments with single slashes between them, skipping empty and `/` segments after the base. It does not resolve `..`."
+        },
+        {
+          "code": [
+            "src/utils.ts#joinRelativeURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/join.test.ts",
+              "group": "joinRelativeURL"
+            }
+          ],
+          "text": "Joins segments while resolving `.` and `..`. A `..` does not remove a sole remaining segment that has a protocol, and the last input's trailing slash is preserved."
+        },
+        {
+          "code": [
+            "src/utils.ts#resolveURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/resolve.test.ts",
+              "group": "resolveURL"
+            },
+            {
+              "file": "test/resolve.test.ts",
+              "test": "resolveURL › invalid URL (null)"
+            }
+          ],
+          "text": "Resolves several URLs onto a base by appending paths, merging queries and letting later fragments override earlier ones. It throws a `TypeError` when the base is not a string."
+        },
+        {
+          "code": [
+            "src/utils.ts#withProtocol",
+            "src/utils.ts#withHttp",
+            "src/utils.ts#withHttps",
+            "src/utils.ts#withoutProtocol"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withProtocol"
+            },
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withHttp"
+            },
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withHttps"
+            },
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withoutProtocol"
+            }
+          ],
+          "text": "Adds or replaces a URL's protocol, including a leading `//`, with shortcuts for HTTP and HTTPS; removing the protocol is the same operation with an empty replacement."
+        },
+        {
+          "code": [
+            "src/utils.ts#normalizeURL"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/normalize.test.ts",
+              "group": "normalizeURL"
+            }
+          ],
+          "text": "Normalizes a URL by decoding and re-encoding its path, fragment and host, and by parsing and re-serializing its query."
+        },
+        {
+          "code": [
+            "src/utils.ts#isSamePath"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/is-same.test.ts",
+              "group": "isSamePath"
+            }
+          ],
+          "text": "Compares two paths while ignoring trailing-slash and encoding differences."
+        },
+        {
+          "code": [
+            "src/utils.ts#isEqual"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "isEqual"
+            }
+          ],
+          "text": "Compares two URLs while ignoring trailing slash, leading slash and encoding differences by default; setting an option to true makes that difference count."
+        },
+        {
+          "code": [
+            "src/utils.ts#withFragment",
+            "src/utils.ts#withoutFragment"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withFragment"
+            },
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withoutFragment"
+            }
+          ],
+          "text": "Adds or replaces a URL's fragment, encoding the new value, or removes the fragment. An empty or `#` value leaves the URL unchanged."
+        },
+        {
+          "code": [
+            "src/utils.ts#withoutHost"
+          ],
+          "status": "unverified",
+          "tests": [
+            {
+              "file": "test/utilities.test.ts",
+              "group": "withoutHost"
+            }
+          ],
+          "text": "Drops the protocol and host from a URL, returning its path (or `/`), query and fragment."
+        }
+      ],
+      "files": [
+        "src/utils.ts"
+      ],
+      "id": "url-manipulation",
+      "inputs": [
+        {
+          "evidence": [
+            "src/utils.ts#normalizeURL",
+            "src/utils.ts#withBase",
+            "src/utils.ts#withQuery",
+            "src/utils.ts#withProtocol"
+          ],
+          "name": "input",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#withBase",
+            "src/utils.ts#withoutBase",
+            "src/utils.ts#joinURL",
+            "src/utils.ts#resolveURL"
+          ],
+          "name": "base",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#joinURL",
+            "src/utils.ts#joinRelativeURL",
+            "src/utils.ts#resolveURL"
+          ],
+          "name": "URL segments",
+          "type": "string[]"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#withQuery"
+          ],
+          "name": "query",
+          "type": "QueryObject"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#filterQuery"
+          ],
+          "name": "predicate",
+          "type": "(key: string, value: string | string[]) => boolean"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#withProtocol",
+            "src/utils.ts#isScriptProtocol"
+          ],
+          "name": "protocol",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#withFragment"
+          ],
+          "name": "hash",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#hasTrailingSlash",
+            "src/utils.ts#withTrailingSlash",
+            "src/utils.ts#withoutTrailingSlash"
+          ],
+          "name": "respectQueryAndFragment",
+          "type": "boolean"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#hasProtocol"
+          ],
+          "name": "protocol check options",
+          "type": "boolean | HasProtocolOptions"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#isEqual"
+          ],
+          "name": "comparison options",
+          "type": "CompareURLOptions"
+        }
+      ],
+      "name": "URL Manipulation",
+      "outputs": [
+        {
+          "evidence": [
+            "src/utils.ts#withBase",
+            "src/utils.ts#joinURL",
+            "src/utils.ts#resolveURL",
+            "src/utils.ts#normalizeURL",
+            "src/utils.ts#withQuery"
+          ],
+          "name": "transformed URL",
+          "type": "string"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#isRelative",
+            "src/utils.ts#hasProtocol",
+            "src/utils.ts#isScriptProtocol",
+            "src/utils.ts#isSamePath",
+            "src/utils.ts#isEqual"
+          ],
+          "name": "check or comparison result",
+          "type": "boolean"
+        },
+        {
+          "evidence": [
+            "src/utils.ts#getQuery"
+          ],
+          "name": "parsed query",
+          "type": "T extends ParsedQuery"
+        }
+      ],
+      "purpose": "Checks, compares, joins, resolves and normalizes URL strings, and adds or removes their slashes, base, protocol, query or fragment.",
+      "symbols": [
+        "src/utils.ts#isRelative",
+        "src/utils.ts#hasProtocol",
+        "src/utils.ts#isScriptProtocol",
+        "src/utils.ts#hasTrailingSlash",
+        "src/utils.ts#withoutTrailingSlash",
+        "src/utils.ts#withTrailingSlash",
+        "src/utils.ts#hasLeadingSlash",
+        "src/utils.ts#withoutLeadingSlash",
+        "src/utils.ts#withLeadingSlash",
+        "src/utils.ts#cleanDoubleSlashes",
+        "src/utils.ts#withBase",
+        "src/utils.ts#withoutBase",
+        "src/utils.ts#withQuery",
+        "src/utils.ts#filterQuery",
+        "src/utils.ts#getQuery",
+        "src/utils.ts#isEmptyURL",
+        "src/utils.ts#isNonEmptyURL",
+        "src/utils.ts#joinURL",
+        "src/utils.ts#joinRelativeURL",
+        "src/utils.ts#withHttp",
+        "src/utils.ts#withHttps",
+        "src/utils.ts#withoutProtocol",
+        "src/utils.ts#withProtocol",
+        "src/utils.ts#normalizeURL",
+        "src/utils.ts#resolveURL",
+        "src/utils.ts#isSamePath",
+        "src/utils.ts#isEqual",
+        "src/utils.ts#withFragment",
+        "src/utils.ts#withoutFragment",
+        "src/utils.ts#withoutHost"
+      ]
+    },
+    {
+      "behaviours": [
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Re-exports everything exported by ./encoding: encode, encodeHash, encodeHost, encodeParam, encodePath, encodeQueryKey, encodeQueryValue, decode, decodePath, decodeQueryKey and decodeQueryValue."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Re-exports everything exported by ./parse: parseURL, parseAuth, parseHost, parsePath, parseFilename and stringifyParsedURL, plus the types ParsedURL, ParsedAuth, ParsedHost and ParsedPath."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Re-exports everything exported by ./query: parseQuery, stringifyQuery and encodeQueryItem, plus the types ParsedQuery, QueryObject and QueryValue."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Re-exports everything exported by ./url: the $URL class and the createURL function."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Re-exports everything exported by ./utils: URL helpers such as joinURL, withBase, withQuery, normalizeURL, resolveURL, hasProtocol and isEqual, plus the HasProtocolOptions type."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Declares no functions or logic of its own; the file consists only of five `export *` statements."
+        },
+        {
+          "code": [
+            "src/index.ts#*"
+          ],
+          "status": "unverified",
+          "tests": [],
+          "text": "Does not re-export ./punycode, so that module's toASCII function is not available from the package entry point."
+        }
+      ],
+      "files": [
+        "src/index.ts"
+      ],
+      "id": "public-api",
+      "inputs": [
+        {
+          "evidence": [
+            "src/index.ts#*"
+          ],
+          "name": "Re-exported source modules",
+          "type": "ES modules ./encoding, ./parse, ./query, ./url and ./utils"
+        }
+      ],
+      "name": "Public API",
+      "outputs": [
+        {
+          "evidence": [
+            "src/index.ts#*"
+          ],
+          "name": "Public functions",
+          "type": "named function exports"
+        },
+        {
+          "evidence": [
+            "src/index.ts#*"
+          ],
+          "name": "$URL",
+          "type": "class export"
+        },
+        {
+          "evidence": [
+            "src/index.ts#*"
+          ],
+          "name": "Public types",
+          "type": "type exports (HasProtocolOptions, ParsedAuth, ParsedHost, ParsedPath, ParsedQuery, ParsedURL, QueryObject, QueryValue)"
+        }
+      ],
+      "purpose": "The package entry point: a five-line barrel file that re-exports the library's public functions, class and types from its source modules.",
+      "symbols": [
+        "src/index.ts#*"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "carries": "Percent-encoded pieces of a URL (the username and password from the auth part, and the hostname from the host part) go out to be decoded, and plain text comes back",
+      "evidence": [
+        "src/parse.ts#parseAuth@268f33",
+        "src/encoding.ts#decode@a503c3",
+        "src/parse.ts#parseHost@7f9b07"
+      ],
+      "from": "url-parsing",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "The input URL string goes out to be checked for a protocol, and a yes/no answer comes back that decides how the URL is parsed",
+      "evidence": [
+        "src/parse.ts#parseURL@524bab",
+        "src/utils.ts#hasProtocol@af8de3"
+      ],
+      "from": "url-parsing",
+      "kind": "call",
+      "to": "url-manipulation",
+      "type": "call"
+    },
+    {
+      "carries": "Plain query parameter names and values, sent to be percent-encoded and returned as URL-safe text for building a query string",
+      "evidence": [
+        "src/query.ts#encodeQueryItem@eb7a9b",
+        "src/encoding.ts#encodeQueryKey@c35cab",
+        "src/encoding.ts#encodeQueryValue@1110bd"
+      ],
+      "from": "query-strings",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "Encoded parameter names and values taken from a query string, sent to be decoded and returned as plain text for the parsed query object",
+      "evidence": [
+        "src/query.ts#parseQuery@0331a7",
+        "src/encoding.ts#decodeQueryKey@42288e",
+        "src/encoding.ts#decodeQueryValue@ef0fc6"
+      ],
+      "from": "query-strings",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "A host name string, passed in to be converted to its ASCII (Punycode) form, which comes back as the encoded host",
+      "evidence": [
+        "src/encoding.ts#encodeHost@8cd1f2",
+        "src/punycode.ts#toASCII@107b2d"
+      ],
+      "from": "encoding-and-decoding",
+      "kind": "call",
+      "to": "punycode-host-conversion",
+      "type": "call"
+    },
+    {
+      "carries": "The raw input URL string, which comes back split into protocol, auth, host, pathname, search and hash",
+      "evidence": [
+        "src/url.ts#$URL.constructor@1862e8",
+        "src/parse.ts#parseURL@524bab"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "url-parsing",
+      "type": "call"
+    },
+    {
+      "carries": "The URL's host string, which comes back split into hostname and port",
+      "evidence": [
+        "src/url.ts#$URL.hostname@cad28c",
+        "src/parse.ts#parseHost@7f9b07",
+        "src/url.ts#$URL.port@bbda40"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "url-parsing",
+      "type": "call"
+    },
+    {
+      "carries": "The URL's auth string, which comes back split into username and password",
+      "evidence": [
+        "src/url.ts#$URL.encodedAuth@f4d62a",
+        "src/parse.ts#parseAuth@268f33",
+        "src/url.ts#$URL.password@a7b3a0",
+        "src/url.ts#$URL.username@e10a61"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "url-parsing",
+      "type": "call"
+    },
+    {
+      "carries": "The parsed, still-encoded protocol, host, auth, pathname and hash, which come back as decoded text to store on the object",
+      "evidence": [
+        "src/url.ts#$URL.constructor@1862e8",
+        "src/encoding.ts#decode@a503c3",
+        "src/encoding.ts#decodePath@618d05"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "The stored host, pathname and hash, which come back encoded for building the origin, full path and href strings",
+      "evidence": [
+        "src/url.ts#$URL.fullpath@93d9b5",
+        "src/encoding.ts#encodeHash@579538",
+        "src/encoding.ts#encodePath@acb585",
+        "src/url.ts#$URL.href@416631",
+        "src/encoding.ts#encodeHost@8cd1f2",
+        "src/url.ts#$URL.origin@e939b1"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "The search string from the parsed URL, which comes back as an object of query parameters",
+      "evidence": [
+        "src/url.ts#$URL.constructor@1862e8",
+        "src/query.ts#parseQuery@0331a7"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "query-strings",
+      "type": "call"
+    },
+    {
+      "carries": "The stored query parameters object, which comes back as an encoded query string for the search part",
+      "evidence": [
+        "src/url.ts#$URL.search@f51190",
+        "src/query.ts#stringifyQuery@3d1a9c"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "query-strings",
+      "type": "call"
+    },
+    {
+      "carries": "The current pathname and the appended URL's pathname, which come back with their slashes adjusted so they can be joined",
+      "evidence": [
+        "src/url.ts#$URL.append@5046f0",
+        "src/utils.ts#withTrailingSlash@d35542",
+        "src/utils.ts#withoutLeadingSlash@c9757b"
+      ],
+      "from": "url-object",
+      "kind": "call",
+      "to": "url-manipulation",
+      "type": "call"
+    },
+    {
+      "carries": "URL strings to be split into their parts (protocol, host, path, query, hash)",
+      "evidence": [
+        "src/utils.ts#filterQuery@b6d1ee",
+        "src/parse.ts#parseURL@524bab",
+        "src/utils.ts#getQuery@9d790f",
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/utils.ts#resolveURL@75aa73",
+        "src/utils.ts#withFragment@eb46be",
+        "src/utils.ts#withQuery@82a7de",
+        "src/utils.ts#withoutFragment@184451",
+        "src/utils.ts#withoutHost@727fc0"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "url-parsing",
+      "type": "call"
+    },
+    {
+      "carries": "Parsed URL parts, usually after changes, to be joined back into a URL string",
+      "evidence": [
+        "src/utils.ts#filterQuery@b6d1ee",
+        "src/parse.ts#stringifyParsedURL@314e49",
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/utils.ts#resolveURL@75aa73",
+        "src/utils.ts#withFragment@eb46be",
+        "src/utils.ts#withQuery@82a7de",
+        "src/utils.ts#withoutFragment@184451"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "url-parsing",
+      "type": "call"
+    },
+    {
+      "carries": "The query string of a URL, to be turned into an object of parameters",
+      "evidence": [
+        "src/utils.ts#filterQuery@b6d1ee",
+        "src/query.ts#parseQuery@0331a7",
+        "src/utils.ts#getQuery@9d790f",
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/utils.ts#resolveURL@75aa73",
+        "src/utils.ts#withQuery@82a7de"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "query-strings",
+      "type": "call"
+    },
+    {
+      "carries": "Filtered, merged or normalized query parameters, to be turned back into a query string",
+      "evidence": [
+        "src/utils.ts#filterQuery@b6d1ee",
+        "src/query.ts#stringifyQuery@3d1a9c",
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/utils.ts#resolveURL@75aa73",
+        "src/utils.ts#withQuery@82a7de"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "query-strings",
+      "type": "call"
+    },
+    {
+      "carries": "Percent-encoded URLs, paths, hosts and hashes to be decoded, for comparison or before re-encoding",
+      "evidence": [
+        "src/utils.ts#isEqual@f2ebb0",
+        "src/encoding.ts#decode@a503c3",
+        "src/utils.ts#isSamePath@0b3199",
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/encoding.ts#decodePath@618d05"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    },
+    {
+      "carries": "Plain path, host and hash text to be encoded so it is safe in a URL",
+      "evidence": [
+        "src/utils.ts#normalizeURL@edbd3b",
+        "src/encoding.ts#encodeHash@579538",
+        "src/encoding.ts#encodeHost@8cd1f2",
+        "src/encoding.ts#encodePath@acb585",
+        "src/utils.ts#withFragment@eb46be"
+      ],
+      "from": "url-manipulation",
+      "kind": "call",
+      "to": "encoding-and-decoding",
+      "type": "call"
+    }
+  ],
+  "gaps": [
+    "The regular expressions behind parseFilename's strict and non-strict modes were not read, so the exact difference between them is not described.",
+    "stringifyParsedURL always adds `//` after a protocol and does not read `href`, so parsed `javascript:`, `data:`, `blob:` and `vbscript:` URLs would not come back in their original form; is this intended?",
+    "parseHost's pattern stops the hostname at the first colon, so bracketed IPv6 hosts appear not to be split correctly; no parseHost test named by the tools covers this.",
+    "No test named by the tools clearly exercises the defaultProto argument of parseURL.",
+    "The tests listed for these functions reach them through callers such as withQuery, getQuery and normalizeURL; none of the listed test names target parseQuery, encodeQueryItem or stringifyQuery directly.",
+    "No listed test name shows the skipping of \"__proto__\" and \"constructor\" keys or the omission of undefined values being checked.",
+    "The definitions of the QueryValue, QueryObject and ParsedQuery types were not inspected.",
+    "The exact character encoding and decoding rules, and how nested object values are written, are handled by functions in src/encoding.ts and were not examined.",
+    "The regular expression constants (such as ENC_SLASH_RE and ENC_ENC_SLASH_RE) are not listed as declarations by the tools, so their exact patterns were inferred from their names and use.",
+    "encodeQueryValue passes non-string input through JSON.stringify, which returns undefined for undefined; whether callers always filter that out was not checked.",
+    "No test group in test/encoding.test.ts was reported for encodeHost, decodePath or decodeQueryValue; the tools only list tests that reach them through other functions.",
+    "The module-level constants for the non-ASCII detection pattern, the separator pattern and the error messages are not members of the cluster, so their exact values were not inspected.",
+    "The tools report no tests that ran the overflow error path (src/punycode.ts#s).",
+    "No test names found clearly target the \"@\" handling or surrogate pairs inside toASCII.",
+    "Test assertions were not read; tests are cited from their names, passed status and the tools' record that they ran the code.",
+    "No recorded test runs createURL.",
+    "href omits the host when there is no protocol, even if a host is set; whether this is intended for protocol-relative input is not established by the evidence read.",
+    "The test bodies were not read, so the cited tests are known to run the code but not which results they assert.",
+    "`joinURL` carries a TODO to handle `..`; it is unclear whether that is still planned given that `joinRelativeURL` exists.",
+    "`filterQuery`'s doc summary says it removes the query section, but the code only filters parameters by predicate.",
+    "`withBase` and `withoutBase` accept only the end of the string, `/` or `?` after the base, so an input such as `/base#hash` is not recognised as having the base; it is unclear whether this is intended.",
+    "`joinRelativeURL` can return a relative result for an absolute first segment: the tests expect `/a` joined with `../../../d` to give `../d`, while `../../d` gives `/d`. The reason is not documented in the evidence read.",
+    "The tools report no calls or tests for the entry file because it is not a function or method, so no test evidence is cited for the re-exports.",
+    "The code does not say whether leaving ./punycode out of the public exports is intentional."
+  ],
+  "generator": {
+    "model": "claude-opus-5-6",
+    "prompt": "glassbox map --claude: one claude -p call per component, through the glassbox tools"
+  },
+  "unassigned": [],
+  "unlinkedTests": []
+}

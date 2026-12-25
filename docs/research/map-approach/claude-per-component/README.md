@@ -64,4 +64,4 @@ Read the comparison with care:
 
 ## Hand check (c3)
 
-[`hand-check.md`](hand-check.md) lists all 7 components and all 71 behaviours with a right / wrong / invented column to fill in. The person who reviews fills it in; this run has not been hand-checked.
+[`hand-check.md`](hand-check.md) lists all 7 components and all 71 behaviours with a right / wrong / invented column to fill in. The person who reviews fills it in; this run has not been hand-checked. A later map of ufo was hand-checked: [49 of 50 right](../../trust/ufo/README.md).
