@@ -1,0 +1,24 @@
+{
+  "repo": "unjs/ufo",
+  "commit": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+  "seed": "1",
+  "mapHash": "bb8809b9e99b35748d9d8a6a649738cbe59eb9bb08ef1d2601631526690e0ab2",
+  "checked": 50,
+  "right": 49,
+  "wrong": [
+    {
+      "id": "url-manipulation/adds-or-replaces-a-url-s-fragment-encoding-the",
+      "note": "Claim says it can remove the fragment, but withFragment returns the input unchanged for an empty hash (src/utils.ts:387-389), so the `hash === \"\"` branch at src/utils.ts:391 can never run; removal is withoutFragment (src/utils.ts:395-397)."
+    }
+  ],
+  "invented": [],
+  "percent": 98,
+  "met": true,
+  "unverified": 9,
+  "realGaps": [
+    {
+      "id": "url-object/createurl-returns-a-new-url-for-the-given-string",
+      "note": "Claim matches src/url.ts:143-148. No test in test/ calls createURL."
+    }
+  ]
+}
