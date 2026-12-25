@@ -21,7 +21,7 @@ export function mulberry32(seed: number): () => number {
 }
 
 export interface SampledBehaviour {
-  /** `component.id/behaviour.id` as the map lists them. */
+  /** The behaviour's own id, `<component-id>/<slug>`, as the map lists it. */
   key: string;
   component: MapComponent;
   behaviour: MapBehaviour;
@@ -30,7 +30,7 @@ export interface SampledBehaviour {
 /** Every behaviour in map order. */
 export function listBehaviours(map: GlassboxMap): SampledBehaviour[] {
   return map.components.flatMap((component) =>
-    component.behaviours.map((behaviour) => ({ key: `${component.id}/${behaviour.id}`, component, behaviour })),
+    component.behaviours.map((behaviour) => ({ key: behaviour.id, component, behaviour })),
   );
 }
 

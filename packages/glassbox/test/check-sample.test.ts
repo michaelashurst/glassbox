@@ -58,6 +58,7 @@ describe("glassbox check-sample", () => {
     expect(text).toContain("- model: claude-opus-5-5");
     expect(text).toMatch(/- map\.yaml sha256: [0-9a-f]{64}/);
     expect(text).toContain("### query-strings/bare-key-and-undefined-values");
+    expect(text).not.toMatch(/^### ([^/\n]+)\/\1\//m);
     expect(text).toContain("Claim: Keys with no value are written as a bare key");
     expect(text).toContain("Status: verified");
     expect(text).toContain("- `src/query.ts:4-6`");
