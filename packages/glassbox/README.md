@@ -117,6 +117,8 @@ pnpm run glassbox crawl path/to/repo
 pnpm run glassbox map path/to/repo --claims path/to/claims.json
 ```
 
+The trust check's ufo map is kept in [`docs/research/trust/ufo/`](../../docs/research/trust/ufo/): its `map.yaml` (85 behaviours, commit f06c800), `claims.json` and `map-run.json`. On a fresh crawl of ufo at f06c800, `glassbox map <repo> --claims claims.json` rebuilds the map with no Claude call.
+
 It reads the crawl's `<repo>/.glassbox/facts.json` and `test-results.json` (it doesn't crawl or run tests itself) and the claims file below, holds every claim to them by the rules of [the map file, §2](../../docs/recommendation/map-file.md#rules-the-generator-enforces-before-it-writes-the-file), and writes `<repo>/.glassbox/map.yaml` and, beside it, `<repo>/.glassbox/map-log.json`. In order:
 
 1. The claims' code citations are resolved to evidence refs (`resolveClaims`, below): what doesn't resolve is dropped (rule 1), a component with no code left is dropped (rule 2).
